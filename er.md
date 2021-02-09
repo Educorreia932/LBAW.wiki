@@ -4,11 +4,13 @@
 
 ## A1: Project Name
 
-> Goals, business context and environment.  
-> Motivation.  
-> Main features.  
-> User profiles.
+This project intends to specify, develop and promote an online auction platform for users to buy and sell all kinds of products through a bidding system.
 
+Currently, most websites that provide auction services focus on physical items that must be transported from the seller to the buyer, which entails various complications such as creating false addresses to bypass shipping costs and using built-in or third party messaging applications to transfer the item bought. We seek to explore this untapped market and create a web platform that supports both 
+
+Our platform will provide an array of useful features for the users, such as tracking, saving, planning, searching and creating auctions, with a fluent, responsive, straightforward design in mind, focusing on the ease of use and the general user experience.
+
+Users will be categorized by groups with different permissions, such as unregistered, registered and admin. The unregistered users are only allowed the browse the website, without participating, whereas registered users might both buy and sell product for sale. The admins are required to manage the platform and take care of any anomaly or discrepancy.
 
 ---
 
