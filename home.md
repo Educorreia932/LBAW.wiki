@@ -11,14 +11,13 @@
 
 ## Artefacts Checklist
 
-* The artefacts checklist is available at: <docs.google.com/spreadsheets @ g.uporto>
-
+* The artefacts checklist is available at: https://docs.google.com/spreadsheets/d/1vKh5NXUUAig19GdhE3tgZ0V0acCAd5oXmdUijWTntAI/
 ## Team
 
-* Group member 1 name, email
-* Group member 2 name, email
-* Group member 3 name, email
-* Group member 4 name, email
+* Eduardo Correia, up201806433@fe.up.pt
+* Ivo Saavedra, up201707093@fe.up.pt
+* Telmo Baptista, up201806554@fe.up.pt
+* Tiago Silva, up201806516@fe.up.pt
 
 ***
-GROUP21gg, DD/MM/2021
+GROUP2112, 09/02/2021
