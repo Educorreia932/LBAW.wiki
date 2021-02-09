@@ -2,7 +2,7 @@
 
 > Project vision
 
-## A1: Project Name
+## A1: Trade-a-Bid
 
 This project intends to specify, develop and promote an online auction platform for users to buy and sell all kinds of products through a bidding system.
 
@@ -102,8 +102,9 @@ Changes made to the first submission:
 1. ...
 
 ***
-GROUP21gg, DD/MM/2021
+GROUP2112, 09/02/2021
 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* Eduardo Correia, up201806433@fe.up.pt
+* Ivo Saavedra, up201707093@fe.up.pt
+* Telmo Baptista, up201806554@fe.up.pt
+* Tiago Silva, up201806516@fe.up.pt
