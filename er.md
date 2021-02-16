@@ -4,13 +4,13 @@
 
 ## A1: Trade-a-Bid
 
-This project intends to specify, develop and promote an online auction platform for users to buy and sell all kinds of products through a bidding system.
+This project intends to specify, develop and promote an online auction platform for users to buy and sell all kinds of digital products, such as e-Books, digital keys or subscriptions, through a bidding system.
 
-Currently, most websites that provide auction services focus on physical items that must be transported from the seller to the buyer, which entails various complications such as creating false addresses to bypass shipping costs and using built-in or third party messaging applications to transfer the item bought. We seek to explore this untapped market and create a web platform that supports both 
+Currently, most websites that provide auction services focus on physical items that must be transported from the seller to the buyer, which entails various complications such as creating false addresses to bypass shipping costs and using built-in or third party messaging applications to transfer the item bought. Therefore we seek to explore this untapped market and create a web platform to auction exclusively digital products.
 
-Our platform will provide an array of useful features for the users, such as tracking, saving, planning, searching (with different criteria) and creating auctions, with a fluent, responsive, straightforward design in mind, focusing on the ease of use and the general user experience.
+Our platform will provide an array of useful features for the users, such as tracking, saving, planning, searching (with different criteria) and creating auctions, with a fluent, responsive, straightforward design in mind, focusing on the ease of use and the general user experience. Users will be able to rate and review each other in order to build their reputations and allow other users to feel safer on the platform.
 
-Users will be categorized by groups with different permissions, such as unregistered, registered and admin. The unregistered users are only allowed the browse the website, without participating, whereas registered users might both buy and sell product for sale. The admins are required to manage the platform and take care of any anomaly or discrepancy.
+Users will be categorized by groups with different permissions, such as unregistered, registered and admin. The unregistered users are only allowed the browse the website, without participating, whereas registered users might both sell products or bid on open auctions. The admins are superuser accounts whose role is to manage and regulate any anomaly or discrepancy within the platform. As these accounts' sole purpose is management, they are not allowed to participate in auctions. Registered users might have their account linked to an external OAuth API.
 
 ---
 
