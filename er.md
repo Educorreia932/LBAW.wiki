@@ -27,15 +27,15 @@ For the **Trade-a-Bid** system, the actors are represented in *Figure 1* and des
 
 Figure 1: Actors.
 
-| Name                 | Description                                                                                                                 | Examples         |     |     |     |
-| -------------------- |:--------------------------------------------------------------------------------------------------------------------------- | ---------------- | --- | --- | --- |
-| User                 | Generic user that has access to public information and can perform actions such as search, view auctions, and user profiles | N/A              |     |     |     |
-| Guest                | Unauthenticated member that can register itself (sign-up) or login (sign-in) in the system                                  | N/A              |     |     |     |
-| Authenticated Member | Authenticated member that is logged in its personal account                                                                 | janedoe          |     |     |     |
-| Bidder               | Authenticated member that participates or intends to participate in an auction as a bidder                                  | janedoe          |     |     |     |
-| Seller               | Authenticated member that posts or intends to post an auction to sell an item                                 | janedoe          |     |     |     |
-| Admin                | Authenticated user that is responsible for the management, supervision, and moderation of users and auctions                | admin            |     |     |     |
-| OAuth API            | External OAuth API that is used to manage the registration and authentication into the system                               | Github OAuth API |     |     |     |
+| Name                 | Description                                                                                                                 | Examples         |
+| -------------------- |:--------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| User                 | Generic user that has access to public information and can perform actions such as search, view auctions, and user profiles | N/A              |
+| Guest                | Unauthenticated member that can register itself (sign-up) or login (sign-in) in the system                                  | N/A              |
+| Authenticated Member | Authenticated member that is logged in its personal account                                                                 | janedoe          |
+| Bidder               | Authenticated member that participates or intends to participate in an auction as a bidder                                  | janedoe          |
+| Seller               | Authenticated member that posts or intends to post an auction to sell an item                                               | janedoe          |
+| Admin                | Authenticated user that is responsible for the management, supervision, and moderation of users and auctions                | admin            |
+| OAuth API            | External OAuth API that is used to manage the registration and authentication into the system                               | Github OAuth API |
 
 Table 1: Actor's description
 
