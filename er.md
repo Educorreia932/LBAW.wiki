@@ -1,6 +1,6 @@
 # ER: Requirements Specification Component
 
-The project Trade-a-Bid is an online auction system available over the Web for users to buy and sell digital products.
+The project **Trade-a-Bid** is an online auction system available over the Web for users to buy and sell digital products.
 
 ## A1: Trade-a-Bid
 
@@ -127,9 +127,9 @@ Table 6: Seller's user stories
 | US503      | Ban user                | High     | As an *Admin*, I want to ban users who do not comply with the rules of the site, so they cannot access the site's functionalities |
 | US504      | Unban user              | High     | As an *Admin*, I want to unban previously banned users, so they can access the site's functionalities                             |
 | US505      | Cancel auction          | High     | As an *Admin*, I want to cancel an auction, so I can prevent fraudulent auctions                                                  |
-| US506      | Check reported auctions | Medium   | As an *Admin*, I want to see all the reported auctions, so I can take the most appropriate measures                               |
-| US507      | Check reported users    | Medium   | As an *Admin*, I want to have access to all the reported users, so I can take the most appropriate action                         |
-| US508      | Sign-out                | High     | As an *Admin*, I want to log out from the system, so that my session is terminated                                 |
+| US506      | Sign-out                | High     | As an *Admin*, I want to log out from the system, so that my session is terminated                                                |
+| US507      | Check reported auctions | Medium   | As an *Admin*, I want to see all the reported auctions, so I can take the most appropriate measures                               |
+| US508      | Check reported users    | Medium   | As an *Admin*, I want to have access to all the reported users, so I can take the most appropriate action                         |
 
 Table 7: Administrator's user stories
 
