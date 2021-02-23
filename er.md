@@ -27,15 +27,15 @@ For the **Trade-a-Bid** system, the actors are represented in *Figure 1* and des
 
 Figure 1: Actors.
 
-| Name                 | Description                                                                                                                 | Examples         |
-| -------------------- |:--------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| User                 | Generic user that has access to public information and can perform actions such as search, view auctions, and user profiles | N/A              |
-| Guest                | Unauthenticated member that can register itself (sign-up) or login (sign-in) in the system                                  | N/A              |
-| Authenticated Member | Authenticated member that is logged in its personal account                                                                 | janedoe          |
-| Bidder               | Authenticated member that participates or intends to participate in an auction as a bidder                                  | janedoe          |
+| Name                 | Description                                                                                                                 | Examples         |     |     |     |
+| -------------------- |:--------------------------------------------------------------------------------------------------------------------------- | ---------------- | --- | --- | --- |
+| User                 | Generic user that has access to public information and can perform actions such as search, view auctions, and user profiles | N/A              |     |     |     |
+| Guest                | Unauthenticated member that can register itself (sign-up) or login (sign-in) in the system                                  | N/A              |     |     |     |
+| Authenticated Member | Authenticated member that is logged in its personal account                                                                 | janedoe          |     |     |     |
+| Bidder               | Authenticated member that participates or intends to participate in an auction as a bidder                                  | janedoe          |     |     |     |
 | Seller               | Authenticated member that posts or intends to post an auction to sell an item                                 | janedoe          |     |     |     |
-| Admin                | Authenticated user that is responsible for the management, supervision, and moderation of users and auctions                | admin            |
-| OAuth API            | External OAuth API that is used to manage the registration and authentication into the system                               | Github OAuth API |
+| Admin                | Authenticated user that is responsible for the management, supervision, and moderation of users and auctions                | admin            |     |     |     |
+| OAuth API            | External OAuth API that is used to manage the registration and authentication into the system                               | Github OAuth API |     |     |     |
 
 Table 1: Actor's description
 
@@ -121,14 +121,15 @@ Table 6: Seller's user stories
 #### 2.6. Admin
 
 | Identifier | Name                    | Priority | Description                                                                                                                       |
-| ---------- |:----------------------- | -------- |:--------------------------------------------------------------------------------------------------------------------------------- |
-| US501      | Restrict user           | High     | As an *Admin*, I want to restrict users, so that they are prohibited from participating in auctions or create new ones             |
-| US502      | Unrestrict user         | High     | As an *Admin*, I want to unrestrict users, so that they readquire all of their rights that were restricted                         |
+| ---------- | ----------------------- | -------- |:--------------------------------------------------------------------------------------------------------------------------------- |
+| US501      | Restrict user           | High     | As an *Admin*, I want to restrict users, so that they are prohibited from participating in auctions or create new ones            |
+| US502      | Unrestrict user         | High     | As an *Admin*, I want to unrestrict users, so that they readquire all of their rights that were restricted                        |
 | US503      | Ban user                | High     | As an *Admin*, I want to ban users who do not comply with the rules of the site, so they cannot access the site's functionalities |
 | US504      | Unban user              | High     | As an *Admin*, I want to unban previously banned users, so they can access the site's functionalities                             |
 | US505      | Cancel auction          | High     | As an *Admin*, I want to cancel an auction, so I can prevent fraudulent auctions                                                  |
 | US506      | Check reported auctions | Medium   | As an *Admin*, I want to see all the reported auctions, so I can take the most appropriate measures                               |
 | US507      | Check reported users    | Medium   | As an *Admin*, I want to have access to all the reported users, so I can take the most appropriate action                         |
+| US508      | Sign-out                | High     | As an *Admin*, I want to log out from the system, so that my session is terminated                                 |
 
 Table 7: Administrator's user stories
 
