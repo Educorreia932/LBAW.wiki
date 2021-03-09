@@ -190,53 +190,140 @@ From these technical requirements, the three most important would be the followi
 
 ## A3: User Interface Prototype
 
-> Brief presentation of the product.
-> Brief presentation of the artefact goals.
+**Trade-a-Bid** is a web application based on HTML5, CSS3 and JavaScript. The user interface was implemented using the [Bootstrap 5.0 framework](https://getbootstrap.com/).
 
+This user interfaces prototype (or horizontal prototype) has the following goals:
+
+1. Help to identify and describe the user requirements, and raise new ones.
+2. Preview and empirically test the user interface of the product to be developed.
+3. Enable quick and multiple iterations on the design of the user interface.
+
+This artefact includes three elements:
+
+1. Overview of the interface elements and features common to all pages;
+2. Overview of the information architecture from the viewpoint of the users (sitemap); and
+3. Identification and description of the main interactions with the system (at least two), organized as sequences of screens (wireflows).
+
+The interface's descriptions are presented on the end of the document.
+
+[Invision Project](https://projects.invisionapp.com/freehand/document/xMVEdo5Fm)
 
 ### 1. Interface and common features
 
-> Screenshots highlighting the main elements of the interface, for desktop and mobile.
+![Interface Desktop](https://i.imgur.com/5OpMRgK.png)
 
+1. Logotype and name
+2. Navigation bar
+3. Page content
+4. Footer
+
+Figure 1. Interface's guidelines.
+
+In this figure some characteristics common to all pages are highlighted:
+
+- The web design implemented is has a responsive flow which allows the web page layout to suit most screen sizes and resolutions, from a 15'' laptop to a 4'' smartphone.
+- The common links and buttons thaat give access to the several website pages, mainly the ones placed in the navigation bar and footer, maitain their position to deliver a consistent user experience.
+- TODO: Contrast
+- TODO: User feedback (on hover...)
 
 ### 2. Sitemap
 
-> Sitemap presenting the overall structure of the web application.  
-> Each screen must be identified in the sitemap.  
-> Multiple pages of the same screen (e.g. student profile in SIGARRA) are presented as page stacks.
+A sitemap is a visual representation of the relationship between the different pages of a website that shows how all the information fits together.
 
+The sitemap gives the project team an idea of how the website is going to be build by helping to clarify the information hierarchy.
+
+![Sitemap](https://i.imgur.com/MTf1uCb.png)
+
+Figure 2. Sitemap.
 
 ### 3. Storyboards
 
-> Storyboards for the main use cases of the system.  
-> Do not include trivial use cases.
+The presented storyboards represent some of the main interactions with the system using a sequence of interfaces and explaining how navigation is done between them.
 
+- Wireflow: Create bid
+- Wireflow: Participate bid
+- Wireflow: Search
+- Wireflow: Report
+- Wireflow: Rate user
+- Wireflow: Admin
 
 ### 4. Interfaces
 
-> Screenshots, structured in subsections, including a reference, a description, and a URL to the working version.
+The following interfaces describe the main content of the web pages and their relative priority and help the project team previewing the features and behaviour of the final product's different screens, both their desktop (left) and mobile (right) versions.
 
 #### UI01: Home
 
+![Home page](https://i.imgur.com/4q64jhX.png)
+
+Figure 9: [Home page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/home.php)
+
 #### UI02: About
 
+![About page](https://i.imgur.com/mz3Q9ul.jpg)
 
-### 4. Hand-made materials
+Figure 10: [About page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/home.php)
 
-> Include digitization of the hand-made materials, particularly the wire flows. 
+#### UI03: FAQ
 
+![FAQ](https://i.imgur.com/juZDUdP.png)
+
+Figure 11: [FAQ page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/faq.php)
+
+#### UI04: Sign-In
+
+![Sign-In page](https://i.imgur.com/dXCDPFx.png)
+
+Figure 12: [Sign-In page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/signin.php)
+
+#### UI05: Sign-Up
+
+![Sign-Up page](https://i.imgur.com/1bq8LyB.png)
+
+Figure 13: [Sign-Up page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/signup.php)
+
+#### UI06: Search Results
+
+![Search Results page](https://i.imgur.com/nwIQzag.png)
+
+Figure 14: [Search Results page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/search_results.php)
+
+#### UI07: Auction
+
+![Auction page](https://i.imgur.com/fRU3qoU.png)
+
+Figure 15: [Auction page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/auction.php)
+
+#### UI08: Create Auction
+
+![Create Auction page](https://i.imgur.com/RgdgrJk.png)
+
+Figure 16: [Create Auction page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/create_auction.php)
+
+#### UI09: Dashboard
+
+![Dashboard page](https://i.imgur.com/QhWDjoT.png)
+
+Figure 17: [Dashboard page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/dashboard.php)
+
+#### UI10: Public Profile
+
+![Public Profile page](https://i.imgur.com/sBz9qqC.png)
+
+Figure 18: [Public Profile page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/user_profile.php)
+
+#### UI11: Settings
+
+![Settings page](https://i.imgur.com/Yq5hqou.png)
+
+Figure 19: [Settings page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/settings.php)
 
 ---
 
-
 ## Revision history
 
-Changes made to the first submission:
-1. Item 1
-1. ...
-
 ***
-GROUP2112, 23/02/2021
+
+GROUP2112, 07/03/2021
 
 * Eduardo Correia, up201806433@fe.up.pt (Editor)
 * Ivo Saavedra, up201707093@fe.up.pt
