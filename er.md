@@ -23,7 +23,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 For the **Trade-a-Bid** system, the actors are represented in *Figure 1* and described in *Table 1*.
 
-![Actors Diagram](Actors.svg)
+![Actors Diagram](images/Actors.svg)
 
 Figure 1: Actors.
 
@@ -210,7 +210,7 @@ The interface's descriptions are presented on the end of the document.
 
 ### 1. Interface and common features
 
-![Interface Desktop](https://i.imgur.com/5OpMRgK.png)
+![Interface Desktop](images/home_common_small.jpg)
 
 1. Logotype and name
 2. Navigation bar
@@ -220,17 +220,12 @@ The interface's descriptions are presented on the end of the document.
 Figure 1. Interface's guidelines.
 
 In this figure some characteristics common to all pages are highlighted:
-
-- The web design implemented is has a responsive flow which allows the web page layout to suit most screen sizes and resolutions, from a 15'' laptop to a 4'' smartphone.
-- The common links and buttons thaat give access to the several website pages, mainly the ones placed in the navigation bar and footer, maitain their position to deliver a consistent user experience.
-- TODO: Contrast
-- TODO: User feedback (on hover...)
+- The web design implemented has a responsive flow which allows the web page layout to suit most screen sizes and resolutions, from a 15'' laptop down to a 4'' smartphone.
+- The common links and buttons that give access to the several website pages, mainly the ones placed in the navigation bar and footer, maintain their position to deliver a consistent user experience.
+- The most important sections are displayed in a darker color relative to the rest of the page to better convey their importance and assist with the visual flow of the page.
+- Various hover events were applied to buttons and cards which alter their scale or perform small transitions in order to make each page feel more interactive and fluid.
 
 ### 2. Sitemap
-
-A sitemap is a visual representation of the relationship between the different pages of a website that shows how all the information fits together.
-
-The sitemap gives the project team an idea of how the website is going to be build by helping to clarify the information hierarchy.
 
 ![Sitemap](https://i.imgur.com/MTf1uCb.png)
 
@@ -253,69 +248,85 @@ The following interfaces describe the main content of the web pages and their re
 
 #### UI01: Home
 
-![Home page](https://i.imgur.com/4q64jhX.png)
+[![Home page](images/home_small.png)](images/home.png)
+![Home page - phone](images/home_phone.png)
 
 Figure 9: [Home page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/home.php)
 
 #### UI02: About
 
-![About page](https://i.imgur.com/mz3Q9ul.jpg)
+[![About page](images/about_small.png)](images/about_page.png)
+![About page - phone](images/about_phone.png)
 
 Figure 10: [About page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/home.php)
 
 #### UI03: FAQ
 
-![FAQ](https://i.imgur.com/juZDUdP.png)
+[![FAQ](images/faq_small.png)](images/faq_page.png)
+![FAQ - phone](images/faq_phone.png)
 
 Figure 11: [FAQ page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/faq.php)
 
 #### UI04: Sign-In
 
-![Sign-In page](https://i.imgur.com/dXCDPFx.png)
+[![Sign-In page](images/signin_small.png)](images/signin.png)
+![Sign-In - phone](images/signin_phone.png)
 
 Figure 12: [Sign-In page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/signin.php)
 
 #### UI05: Sign-Up
 
-![Sign-Up page](https://i.imgur.com/1bq8LyB.png)
+[![Sign-Up page](images/signup_small.png)](images/signup.png)
+![Sign-Up phone](images/signup_phone.png)
 
 Figure 13: [Sign-Up page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/signup.php)
 
 #### UI06: Search Results
 
-![Search Results page](https://i.imgur.com/nwIQzag.png)
+[![Search Results Auctions page](images/search_results_auctions_small.png)](images/search_results_auctions.png)
+![Search Results Auctions - phone](images/search_results_auctions_phone.png)
 
-Figure 14: [Search Results page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/search_results.php)
+Figure 14: [Search Results page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/search_results.php?subpage=auctions)
+
+[![Search Results Users page](images/search_results_users_small.png)](images/search_results_users.png)
+![Search Results Users - phone](images/search_results_users_phone.png)
+
+Figure 15: [Search Results page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/search_results.php?subpage=users)
 
 #### UI07: Auction
 
-![Auction page](https://i.imgur.com/fRU3qoU.png)
+[![Auction page](images/auction_small.png)](images/auction.png)]
+![Auction - phone](images/auction_phone.png)
 
-Figure 15: [Auction page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/auction.php)
+Figure 16: [Auction page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/auction.php)
 
 #### UI08: Create Auction
 
-![Create Auction page](https://i.imgur.com/RgdgrJk.png)
+[![Create Auction page](images/create_auction_small.png)](images/create_auction.png)
+![Create Auction - phone](images/create_auction_phone.png)
 
-Figure 16: [Create Auction page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/create_auction.php)
+Figure 17: [Create Auction page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/create_auction.php)
 
 #### UI09: Dashboard
 
-![Dashboard page](https://i.imgur.com/QhWDjoT.png)
+[![Dashboard page](images/dashboard_small.png)](images/dashboard.png)
+![Dashboard - phone](images/dashboard_phone.png)
 
-Figure 17: [Dashboard page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/dashboard.php)
+Figure 18: [Dashboard page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/dashboard.php)
 
 #### UI10: Public Profile
 
-![Public Profile page](https://i.imgur.com/sBz9qqC.png)
+[![Public Profile page](images/user_profile_small.png)](images/user_profile.png)
+![Public Profile - phone](images/user_profile_phone.png)
 
-Figure 18: [Public Profile page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/user_profile.php)
+Figure 19: [Public Profile page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/user_profile.php)
 
 #### UI11: Settings
 
-![Settings page](https://i.imgur.com/Yq5hqou.png)
+[![Settings page](images/settings_small.png)](images/settings.png)
+![Settings - phone](images/settings_phone.png)
 
-Figure 19: [Settings page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/settings.php)
+Figure 20: [Settings page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/settings.php)
 
 ---
 
