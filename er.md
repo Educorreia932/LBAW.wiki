@@ -336,7 +336,7 @@ Figure 20: [Settings page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/settings
 
 GROUP2112, 07/03/2021
 
-* Eduardo Correia, up201806433@fe.up.pt (Editor)
-* Ivo Saavedra, up201707093@fe.up.pt
+* Eduardo Correia, up201806433@fe.up.pt 
+* Ivo Saavedra, up201707093@fe.up.pt (Editor)
 * Telmo Baptista, up201806554@fe.up.pt
 * Tiago Silva, up201806516@fe.up.pt
