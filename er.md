@@ -227,7 +227,7 @@ In this figure some characteristics common to all pages are highlighted:
 
 ### 2. Sitemap
 
-![Sitemap](images/sitemap.png)
+[![Sitemap](images/preview/sitemap.png)](images/original/sitemap.png)
 
 Figure 2. Sitemap.
 
@@ -235,7 +235,7 @@ Figure 2. Sitemap.
 
 The presented storyboards represent some of the main interactions with the system using a sequence of interfaces and explaining how navigation is done between them.
 
-![Wireflow](images/wireflow.png)
+[![Wireflow](images/preview/wireflow.png)](images/original/wireflow.png)
 
 ### 4. Interfaces
 
