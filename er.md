@@ -249,82 +249,82 @@ The following interfaces describe the main content of the web pages and their re
 #### UI01: Home
 
 [![Home page](images/preview/home.png)](images/original/home.png)
-![Home page - phone](images/home_phone.png)
+[![Home page - phone](images/preview/home_phone.png)](images/original/home_phone.png)
 
 Figure 9: [Home page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/home.php)
 
 #### UI02: About
 
 [![About page](images/preview/about_page.png)](images/original/about_page.png)
-![About page - phone](images/about_phone.png)
+[![About page - phone](images/preview/about_phone.png)](images/original/about_phone.png)
 
 Figure 10: [About page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/home.php)
 
 #### UI03: FAQ
 
 [![FAQ](images/preview/faq_page.png)](images/original/faq_page.png)
-![FAQ - phone](images/faq_phone.png)
+[![FAQ - phone](images/preview/faq_phone.png)](images/original/faq_phone.png)
 
 Figure 11: [FAQ page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/faq.php)
 
 #### UI04: Sign-In
 
 [![Sign-In page](images/preview/signin.png)](images/original/signin.png)
-![Sign-In - phone](images/signin_phone.png)
+[![Sign-In - phone](images/preview/signin_phone.png)](images/original/signin_phone.png)
 
 Figure 12: [Sign-In page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/signin.php)
 
 #### UI05: Sign-Up
 
 [![Sign-Up page](images/preview/signup.png)](images/original/signup.png)
-![Sign-Up phone](images/signup_phone.png)
+[![Sign-Up phone](images/preview/signup_phone.png)](images/original/signup_phone.png)
 
 Figure 13: [Sign-Up page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/signup.php)
 
 #### UI06: Search Results
 
 [![Search Results Auctions page](images/preview/search_results_auctions.png)](images/original/search_results_auctions.png)
-![Search Results Auctions - phone](images/search_results_auctions_phone.png)
+[![Search Results Auctions - phone](images/preview/search_results_auctions_phone.png)](images/original/search_results_auctions_phone.png)
 
 Figure 14: [Search Results page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/search_results.php?subpage=auctions)
 
 [![Search Results Users page](images/preview/search_results_users.png)](images/original/search_results_users.png)
-![Search Results Users - phone](images/search_results_users_phone.png)
+[![Search Results Users - phone](images/preview/search_results_users_phone.png)](images/original/search_results_users_phone.png)
 
 Figure 15: [Search Results page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/search_results.php?subpage=users)
 
 #### UI07: Auction
 
 [![Auction page](images/preview/auction.png)](images/original/auction.png)]
-![Auction - phone](images/auction_phone.png)
+[![Auction - phone](images/preview/auction_phone.png)](images/original/auction_phone.png)
 
 Figure 16: [Auction page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/auction.php)
 
 #### UI08: Create Auction
 
 [![Create Auction page](images/preview/create_auction.png)](images/original/create_auction.png)
-![Create Auction - phone](images/create_auction_phone.png)
+[![Create Auction - phone](images/preview/create_auction_phone.png)](images/original/create_auction_phone.png)
 
 Figure 17: [Create Auction page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/create_auction.php)
 
 #### UI09: Dashboard
 
 [![Dashboard page](images/preview/dashboard.png)](images/original/dashboard.png)
-![Dashboard - phone](images/dashboard_phone.png)
+[![Dashboard - phone](images/preview/dashboard_phone.png)](images/original/dashboard_phone.png)
 
 Figure 18: [Dashboard page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/dashboard.php)
 
 #### UI10: Public Profile
 
 [![Public Profile page](images/preview/user_profile.png)](images/original/user_profile.png)
-![Public Profile - phone](images/user_profile_phone.png)
+[![Public Profile - phone](images/preview/user_profile_phone.png)](images/original/user_profile_phone.png)
 
 Figure 19: [Public Profile page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/user_profile.php)
 
 #### UI11: Settings
 
 [![Settings page](images/preview/settings.png)](images/original/settings.png)
-![Settings - phone](images/settings_phone.png)
+[![Settings - phone](images/preview/settings_phone.png)](images/original/settings_phone.png)
 
 Figure 20: [Settings page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/settings.php)
 
