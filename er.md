@@ -248,82 +248,82 @@ The following interfaces describe the main content of the web pages and their re
 
 #### UI01: Home
 
-[![Home page](images/home_small.png)](images/home.png)
+[![Home page](images/home_small.png)](images/home.png)  
 ![Home page - phone](images/home_phone.png)
 
 Figure 9: [Home page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/home.php)
 
 #### UI02: About
 
-[![About page](images/about_small.png)](images/about_page.png)
+[![About page](images/about_small.png)](images/about_page.png)  
 ![About page - phone](images/about_phone.png)
 
 Figure 10: [About page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/home.php)
 
 #### UI03: FAQ
 
-[![FAQ](images/faq_small.png)](images/faq_page.png)
+[![FAQ](images/faq_small.png)](images/faq_page.png)  
 ![FAQ - phone](images/faq_phone.png)
 
 Figure 11: [FAQ page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/faq.php)
 
 #### UI04: Sign-In
 
-[![Sign-In page](images/signin_small.png)](images/signin.png)
+[![Sign-In page](images/signin_small.png)](images/signin.png)  
 ![Sign-In - phone](images/signin_phone.png)
 
 Figure 12: [Sign-In page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/signin.php)
 
 #### UI05: Sign-Up
 
-[![Sign-Up page](images/signup_small.png)](images/signup.png)
+[![Sign-Up page](images/signup_small.png)](images/signup.png)  
 ![Sign-Up phone](images/signup_phone.png)
 
 Figure 13: [Sign-Up page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/signup.php)
 
 #### UI06: Search Results
 
-[![Search Results Auctions page](images/search_results_auctions_small.png)](images/search_results_auctions.png)
+[![Search Results Auctions page](images/search_results_auctions_small.png)](images/search_results_auctions.png)  
 ![Search Results Auctions - phone](images/search_results_auctions_phone.png)
 
 Figure 14: [Search Results page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/search_results.php?subpage=auctions)
 
-[![Search Results Users page](images/search_results_users_small.png)](images/search_results_users.png)
+[![Search Results Users page](images/search_results_users_small.png)](images/search_results_users.png)  
 ![Search Results Users - phone](images/search_results_users_phone.png)
 
 Figure 15: [Search Results page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/search_results.php?subpage=users)
 
 #### UI07: Auction
 
-[![Auction page](images/auction_small.png)](images/auction.png)]
+[![Auction page](images/auction_small.png)](images/auction.png)]  
 ![Auction - phone](images/auction_phone.png)
 
 Figure 16: [Auction page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/auction.php)
 
 #### UI08: Create Auction
 
-[![Create Auction page](images/create_auction_small.png)](images/create_auction.png)
+[![Create Auction page](images/create_auction_small.png)](images/create_auction.png)  
 ![Create Auction - phone](images/create_auction_phone.png)
 
 Figure 17: [Create Auction page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/create_auction.php)
 
 #### UI09: Dashboard
 
-[![Dashboard page](images/dashboard_small.png)](images/dashboard.png)
+[![Dashboard page](images/dashboard_small.png)](images/dashboard.png)  
 ![Dashboard - phone](images/dashboard_phone.png)
 
 Figure 18: [Dashboard page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/dashboard.php)
 
 #### UI10: Public Profile
 
-[![Public Profile page](images/user_profile_small.png)](images/user_profile.png)
+[![Public Profile page](images/user_profile_small.png)](images/user_profile.png)  
 ![Public Profile - phone](images/user_profile_phone.png)
 
 Figure 19: [Public Profile page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/user_profile.php)
 
 #### UI11: Settings
 
-[![Settings page](images/settings_small.png)](images/settings.png)
+[![Settings page](images/settings_small.png)](images/settings.png)  
 ![Settings - phone](images/settings_phone.png)
 
 Figure 20: [Settings page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/settings.php)
