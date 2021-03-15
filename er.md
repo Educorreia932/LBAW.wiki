@@ -235,12 +235,7 @@ Figure 2. Sitemap.
 
 The presented storyboards represent some of the main interactions with the system using a sequence of interfaces and explaining how navigation is done between them.
 
-- Wireflow: Create bid
-- Wireflow: Participate bid
-- Wireflow: Search
-- Wireflow: Report
-- Wireflow: Rate user
-- Wireflow: Admin
+![Wireflow](images/wireflow.png)
 
 ### 4. Interfaces
 
