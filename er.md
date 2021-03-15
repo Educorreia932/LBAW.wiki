@@ -227,7 +227,7 @@ In this figure some characteristics common to all pages are highlighted:
 
 ### 2. Sitemap
 
-![Sitemap](https://i.imgur.com/MTf1uCb.png)
+![Sitemap](images/sitemap.png)
 
 Figure 2. Sitemap.
 
