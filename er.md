@@ -210,7 +210,7 @@ The interface's descriptions are presented on the end of the document.
 
 ### 1. Interface and common features
 
-![Interface Desktop](images/home_common_small.jpg)
+![Interface Desktop](images/original/home_common.jpg)
 
 1. Logotype and name
 2. Navigation bar
