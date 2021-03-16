@@ -1,0 +1,2 @@
+# EBD: Database Specification Component
+
