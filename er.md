@@ -239,44 +239,56 @@ The presented storyboards represent some of the main interactions with the syste
 
 ### 4. Interfaces
 
+- [UI01: Home](#ui01-home)
+- [UI02: About](#ui02-about)
+- [UI03: FAQ](#ui03-faq)
+- [UI04: Sign-In](#ui04-sign-in)
+- [UI05: Sign-Up](#ui05-sign-up)
+- [UI06: Search Results](#ui06-search-results)
+- [UI07: Auctions](#ui07-auctions)
+- [UI08: Create Auction](#ui08-create-auction)
+- [UI09: Dashboard](#ui09-dashboard)
+- [UI10: Public Profile](#ui10-public-profile)
+- [UI11: Settings](#ui11-settings)
+
 The following interfaces describe the main content of the web pages and their relative priority and help the project team previewing the features and behaviour of the final product's different screens, both their desktop (left) and mobile (right) versions.
 
-#### UI01: Home
+#### UI01 Home
 
 [![Home page](images/preview/home.png)](images/original/home.png)
 [![Home page - phone](images/preview/home_phone.png)](images/original/home_phone.png)
 
 Figure 9: [Home page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/home.php)
 
-#### UI02: About
+#### UI02 About
 
 [![About page](images/preview/about_page.png)](images/original/about_page.png)
 [![About page - phone](images/preview/about_phone.png)](images/original/about_phone.png)
 
 Figure 10: [About page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/home.php)
 
-#### UI03: FAQ
+#### UI03 FAQ
 
 [![FAQ](images/preview/faq_page.png)](images/original/faq_page.png)
 [![FAQ - phone](images/preview/faq_phone.png)](images/original/faq_phone.png)
 
 Figure 11: [FAQ page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/faq.php)
 
-#### UI04: Sign-In
+#### UI04 Sign-In
 
 [![Sign-In page](images/preview/signin.png)](images/original/signin.png)
 [![Sign-In - phone](images/preview/signin_phone.png)](images/original/signin_phone.png)
 
 Figure 12: [Sign-In page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/signin.php)
 
-#### UI05: Sign-Up
+#### UI05 Sign-Up
 
 [![Sign-Up page](images/preview/signup.png)](images/original/signup.png)
 [![Sign-Up phone](images/preview/signup_phone.png)](images/original/signup_phone.png)
 
 Figure 13: [Sign-Up page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/signup.php)
 
-#### UI06: Search Results
+#### UI06 Search Results
 
 [![Search Results Auctions page](images/preview/search_results_auctions.png)](images/original/search_results_auctions.png)
 [![Search Results Auctions - phone](images/preview/search_results_auctions_phone.png)](images/original/search_results_auctions_phone.png)
@@ -288,35 +300,35 @@ Figure 14: [Search Results page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/se
 
 Figure 15: [Search Results page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/search_results.php?subpage=users)
 
-#### UI07: Auction
+#### UI07 Auction
 
 [![Auction page](images/preview/auction.png)](images/original/auction.png)]
 [![Auction - phone](images/preview/auction_phone.png)](images/original/auction_phone.png)
 
 Figure 16: [Auction page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/auction.php)
 
-#### UI08: Create Auction
+#### UI08 Create Auction
 
 [![Create Auction page](images/preview/create_auction.png)](images/original/create_auction.png)
 [![Create Auction - phone](images/preview/create_auction_phone.png)](images/original/create_auction_phone.png)
 
 Figure 17: [Create Auction page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/create_auction.php)
 
-#### UI09: Dashboard
+#### UI09 Dashboard
 
 [![Dashboard page](images/preview/dashboard.png)](images/original/dashboard.png)
 [![Dashboard - phone](images/preview/dashboard_phone.png)](images/original/dashboard_phone.png)
 
 Figure 18: [Dashboard page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/dashboard.php)
 
-#### UI10: Public Profile
+#### UI10 Public Profile
 
 [![Public Profile page](images/preview/user_profile.png)](images/original/user_profile.png)
 [![Public Profile - phone](images/preview/user_profile_phone.png)](images/original/user_profile_phone.png)
 
 Figure 19: [Public Profile page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/user_profile.php)
 
-#### UI11: Settings
+#### UI11 Settings
 
 [![Settings page](images/preview/settings.png)](images/original/settings.png)
 [![Settings - phone](images/preview/settings_phone.png)](images/original/settings_phone.png)
