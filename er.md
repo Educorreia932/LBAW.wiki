@@ -23,7 +23,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 For the **Trade-a-Bid** system, the actors are represented in *Figure 1* and described in *Table 1*.
 
-![Actors Diagram](images/Actors.svg)
+![Actors Diagram](A2/Actors.svg)
 
 Figure 1: Actors.
 
@@ -210,7 +210,7 @@ The interface's descriptions are presented on the end of the document.
 
 ### 1. Interface and common features
 
-![Interface Desktop](images/original/home_common.jpg)
+![Interface Desktop](A3/original/home_common.jpg)
 
 1. Logotype and name
 2. Navigation bar
@@ -227,7 +227,7 @@ In this figure some characteristics common to all pages are highlighted:
 
 ### 2. Sitemap
 
-[![Sitemap](images/preview/sitemap.png)](images/original/sitemap.png)
+[![Sitemap](A3/preview/sitemap.png)](A3/original/sitemap.png)
 
 Figure 2. Sitemap.
 
@@ -235,7 +235,7 @@ Figure 2. Sitemap.
 
 The presented storyboards represent some of the main interactions with the system using a sequence of interfaces and explaining how navigation is done between them.
 
-[![Wireflow](images/preview/wireflow.png)](images/original/wireflow.png)
+[![Wireflow](A3/preview/wireflow.png)](A3/original/wireflow.png)
 
 ### 4. Interfaces
 
@@ -255,83 +255,83 @@ The following interfaces describe the main content of the web pages and their re
 
 #### UI01 Home
 
-[![Home page](images/preview/home.png)](images/original/home.png)
-[![Home page - phone](images/preview/home_phone.png)](images/original/home_phone.png)
+[![Home page](A3/preview/home.png)](A3/original/home.png)
+[![Home page - phone](A3/preview/home_phone.png)](A3/original/home_phone.png)
 
 Figure 9: [Home page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/home.php)
 
 #### UI02 About
 
-[![About page](images/preview/about_page.png)](images/original/about_page.png)
-[![About page - phone](images/preview/about_phone.png)](images/original/about_phone.png)
+[![About page](A3/preview/about_page.png)](A3/original/about_page.png)
+[![About page - phone](A3/preview/about_phone.png)](A3/original/about_phone.png)
 
 Figure 10: [About page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/home.php)
 
 #### UI03 FAQ
 
-[![FAQ](images/preview/faq_page.png)](images/original/faq_page.png)
-[![FAQ - phone](images/preview/faq_phone.png)](images/original/faq_phone.png)
+[![FAQ](A3/preview/faq_page.png)](A3/original/faq_page.png)
+[![FAQ - phone](A3/preview/faq_phone.png)](A3/original/faq_phone.png)
 
 Figure 11: [FAQ page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/faq.php)
 
 #### UI04 Sign-In
 
-[![Sign-In page](images/preview/signin.png)](images/original/signin.png)
-[![Sign-In - phone](images/preview/signin_phone.png)](images/original/signin_phone.png)
+[![Sign-In page](A3/preview/signin.png)](A3/original/signin.png)
+[![Sign-In - phone](A3/preview/signin_phone.png)](A3/original/signin_phone.png)
 
 Figure 12: [Sign-In page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/signin.php)
 
 #### UI05 Sign-Up
 
-[![Sign-Up page](images/preview/signup.png)](images/original/signup.png)
-[![Sign-Up phone](images/preview/signup_phone.png)](images/original/signup_phone.png)
+[![Sign-Up page](A3/preview/signup.png)](A3/original/signup.png)
+[![Sign-Up phone](A3/preview/signup_phone.png)](A3/original/signup_phone.png)
 
 Figure 13: [Sign-Up page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/signup.php)
 
 #### UI06 Search Results
 
-[![Search Results Auctions page](images/preview/search_results_auctions.png)](images/original/search_results_auctions.png)
-[![Search Results Auctions - phone](images/preview/search_results_auctions_phone.png)](images/original/search_results_auctions_phone.png)
+[![Search Results Auctions page](A3/preview/search_results_auctions.png)](A3/original/search_results_auctions.png)
+[![Search Results Auctions - phone](A3/preview/search_results_auctions_phone.png)](A3/original/search_results_auctions_phone.png)
 
 Figure 14: [Search Results page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/search_results.php?subpage=auctions)
 
-[![Search Results Users page](images/preview/search_results_users.png)](images/original/search_results_users.png)
-[![Search Results Users - phone](images/preview/search_results_users_phone.png)](images/original/search_results_users_phone.png)
+[![Search Results Users page](A3/preview/search_results_users.png)](A3/original/search_results_users.png)
+[![Search Results Users - phone](A3/preview/search_results_users_phone.png)](A3/original/search_results_users_phone.png)
 
 Figure 15: [Search Results page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/search_results.php?subpage=users)
 
 #### UI07 Auction
 
-[![Auction page](images/preview/auction.png)](images/original/auction.png)]
-[![Auction - phone](images/preview/auction_phone.png)](images/original/auction_phone.png)
+[![Auction page](A3/preview/auction.png)](A3/original/auction.png)]
+[![Auction - phone](A3/preview/auction_phone.png)](A3/original/auction_phone.png)
 
 Figure 16: [Auction page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/auction.php)
 
 #### UI08 Create Auction
 
-[![Create Auction page](images/preview/create_auction.png)](images/original/create_auction.png)
-[![Create Auction - phone](images/preview/create_auction_phone.png)](images/original/create_auction_phone.png)
+[![Create Auction page](A3/preview/create_auction.png)](A3/original/create_auction.png)
+[![Create Auction - phone](A3/preview/create_auction_phone.png)](A3/original/create_auction_phone.png)
 
 Figure 17: [Create Auction page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/create_auction.php)
 
 #### UI09 Dashboard
 
-[![Dashboard page](images/preview/dashboard.png)](images/original/dashboard.png)
-[![Dashboard - phone](images/preview/dashboard_phone.png)](images/original/dashboard_phone.png)
+[![Dashboard page](A3/preview/dashboard.png)](A3/original/dashboard.png)
+[![Dashboard - phone](A3/preview/dashboard_phone.png)](A3/original/dashboard_phone.png)
 
 Figure 18: [Dashboard page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/dashboard.php)
 
 #### UI10 Public Profile
 
-[![Public Profile page](images/preview/user_profile.png)](images/original/user_profile.png)
-[![Public Profile - phone](images/preview/user_profile_phone.png)](images/original/user_profile_phone.png)
+[![Public Profile page](A3/preview/user_profile.png)](A3/original/user_profile.png)
+[![Public Profile - phone](A3/preview/user_profile_phone.png)](A3/original/user_profile_phone.png)
 
 Figure 19: [Public Profile page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/user_profile.php)
 
 #### UI11 Settings
 
-[![Settings page](images/preview/settings.png)](images/original/settings.png)
-[![Settings - phone](images/preview/settings_phone.png)](images/original/settings_phone.png)
+[![Settings page](A3/preview/settings.png)](A3/original/settings.png)
+[![Settings - phone](A3/preview/settings_phone.png)](A3/original/settings_phone.png)
 
 Figure 20: [Settings page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/settings.php)
 
