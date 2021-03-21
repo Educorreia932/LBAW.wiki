@@ -15,7 +15,7 @@ The diagram of *Figure 1* presents the main organisational entities, the relatio
 > UML class diagram containing the classes, associations, multiplicity and roles.  
 > For each class, the attributes, associations and constraints are included in the class diagram.
 
-![](A4/A4.png)
+![Class diagram](A4/A4.png)
 
 ### 2. Additional Business Rules
  
@@ -74,140 +74,371 @@ The specification of additional domains can also be made in a compact form, usin
 
 To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.  
 
-| Table R01 (member)                        |      |
-| ----------------------------------------- | ---- |
-| **Keys:** { id }, { username }, { email } |      |
-| **Functional Dependencies**               |      |
-| FD0101                                    |      |
-| **Normal Form**                           | BCNF |
+<table>
+    <tr>
+        <th colspan="2">Table R01 (member)</th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong> { id }, { username }, { email }</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies</strong></td>
+    </tr>
+    <tr>
+        <td>FD0101</td>
+        <td>{ id } → { username, email, password, name, bio, joined, credit, profile_picture, data_consent, notifications, outbid_notifications, start_auction_notifications, followed_user_activity, bid_permission, sell_permission, banned }</td>
+    </tr>
+    <tr>
+        <td>FD0201</td>
+        <td>{ username } → { id, email, password, name, bio, joined, credit, profile_picture, data_consent, notifications, outbid_notifications, start_auction_notifications, followed_user_activity, bid_permission, sell_permission, banned }</td>
+    </tr>
+    <tr>
+        <td>FD0301</td>
+        <td>{ email } → { id, email, password, name, bio, joined, credit, profile_picture, data_consent, notifications, outbid_notifications, start_auction_notifications, followed_user_activity, bid_permission, sell_permission, banned }</td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R01 (member)                        |                                                                                                                                                                                                                                     |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Keys:** { id }, { username }, { email } |                                                                                                                                                                                                                                     |
-| **Functional Dependencies**               |                                                                                                                                                                                                                                     |
-| FD0101                                    | { id } → { username, email, password, name, bio, joined, credit, profile_picture, data_consent, notifications, outbid_notifications, start_auction_notifications, followed_user_activity, bid_permission, sell_permission, banned } |
-| FD0102                                    | { username } → { id, email, password, name, bio, joined, credit, profile_picture, data_consent, notifications, outbid_notifications, start_auction_notifications, followed_user_activity, bid_permission, sell_permission, banned } |
-| FD0103                                    | { email } → { id, username, password, name, bio, joined, credit, profile_picture, data_consent, notifications, outbid_notifications, start_auction_notifications, followed_user_activity, bid_permission, sell_permission, banned } |
-| **Normal Form**                           | BCNF                                                                                                                                                                                                                                |
+<table>
+    <tr>
+        <th colspan="2">Table R02 (auction) </th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong> { id } </td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies</strong></td>
+    </tr>
+    <tr>
+        <td>FD0201</td>
+        <td>{ id } → { title, description, starting_bid, increment_fixed, increment_percent, start_date, end_date, status, category, nsfw, seller_id }</td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R02 (auction)         |                                                                                                                                            |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Keys:** { id }            |                                                                                                                                            |
-| **Functional Dependencies** |                                                                                                                                            |
-| FD0201                      | { id } → { title, description, starting_bid, increment_fixed, increment_percent, start_date, end_date, status, category, nsfw, seller_id } |
-| **Normal Form**             | BCNF                                                                                                                                       |
+<table>
+    <tr>
+        <th colspan="2">Table R03 (follow) </th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong>{ id }</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies</strong></td>
+    </tr>
+    <tr>
+        <td>FD0301 </td>
+        <td>{ id } → { follower, followed }</td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R03 (follow)          |                                 |
-| --------------------------- | ------------------------------- |
-| **Keys:** { id }            |                                 |
-| **Functional Dependencies** |                                 |
-| FD0301                      | { id } → { follower, followed } |
-| **Normal Form**             | BCNF                            |
+<table>
+    <tr>
+        <th colspan="2">Table R04 (bid) </th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong>{ id }</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies</strong></td>
+    </tr>
+    <tr>
+        <td>FD0401</td>
+        <td>{ id } → { value, date, auction_id, bidder_id }</td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R04 (bid)             |                                                 |
-| --------------------------- | ----------------------------------------------- |
-| **Keys:** { id }            |                                                 |
-| **Functional Dependencies** |                                                 |
-| FD0401                      | { id } → { value, date, auction_id, bidder_id } |
-| **Normal Form**             | BCNF                                            |
+<table>
+    <tr>
+        <th colspan="2">Table R05 (message)</th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong>{ id }</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies</strong></td>
+    </tr>
+    <tr>
+        <td>FD0501</td>
+        <td>{ id } → { body, thread_id, sender_id, timestamp }</td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R05 (message)         |                                                    |
-| --------------------------- | -------------------------------------------------- |
-| **Keys:** { id }            |                                                    |
-| **Functional Dependencies** |                                                    |
-| FD0501                      | { id } → { body, thread_id, sender_id, timestamp } |
-| **Normal Form**             | BCNF                                               |
+<table>
+    <tr>
+        <th colspan="2">Table R06 (message_thread)</th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong>{ id }</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies</strong></td>
+    </tr>
+    <tr>
+        <td>FD0601</td>
+        <td>{ id } → { topic } </td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R06 (message_thread)  |                    |
-| --------------------------- | ------------------ |
-| **Keys:** { id }            |                    |
-| **Functional Dependencies** |                    |
-| FD0601                      | { id } → { topic } |
-| **Normal Form**             | BCNF               |
+<table>
+    <tr>
+        <th colspan="2">Table R07 (message_thread_participant)</th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong>{ thread_id, sender_id } </td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R07 (message_thread_participant) |      |
-| -------------------------------------- | ---- |
-| **Keys:** { thread_id, sender_id }     |      |
-| **Normal Form**                        | BCNF |
+<table>
+    <tr>
+        <th colspan="2">Table R08 (auction_report)</th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong>{ thread_id, sender_id }</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies</strong></td>
+    </tr>
+    <tr>
+        <td>FD0801</td>
+        <td>{ id } → { reason, description, timestamp, reporter_id }</td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R08 (auction_report)  |                                                          |
-| --------------------------- | -------------------------------------------------------- |
-| **Keys:** { id }            |                                                          |
-| **Functional Dependencies** |                                                          |
-| FD0801                      | { id } → { reason, description, timestamp, reporter_id } |
-| **Normal Form**             | BCNF                                                     |
+<table>
+    <tr>
+        <th colspan="2">Table R09 (user_report) </th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong>{ id }</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies</strong></td>
+    </tr>
+    <tr>
+        <td>FD0901</td>
+        <td>{ id } → { reason, description, timestamp, reporter_id }</td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R09 (user_report)     |                                                          |
-| --------------------------- | -------------------------------------------------------- |
-| **Keys:** { id }            |                                                          |
-| **Functional Dependencies** |                                                          |
-| FD0901                      | { id } → { reason, description, timestamp, reporter_id } |
-| **Normal Form**             | BCNF                                                     |
+<table>
+    <tr>
+        <th colspan="2">Table R10 (rating) </th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong>{ id }, { ratee_id, rater_id }</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies</strong></td>
+    </tr>
+    <tr>
+        <td>FD1001</td>
+        <td>{ id } → { value, ratee_id, rater_id }</td>
+    </tr>
+    <tr>
+        <td>FD1002</td>
+        <td>{ ratee_id, rater_id } → { id, value }</td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R10 (rating)                       |                                        |
-| ---------------------------------------- | -------------------------------------- |
-| **Keys:** { id }, { ratee_id, rater_id } |                                        |
-| **Functional Dependencies**              |                                        |
-| FD1001                                   | { id } → { value, ratee_id, rater_id } |
-| FD1002                                   | { ratee_id, rater_id } → { id, value } |
-| **Normal Form**                          | BCNF                                   |
+<table>
+    <tr>
+        <th colspan="2">Table R11 (admin) </th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong>{ id }, { username }, { email }</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies</strong></td>
+    </tr>
+    <tr>
+        <td>FD1101</td>
+        <td>{ id } → { username, email, password }</td>
+    </tr>
+    <tr>
+        <td>FD1102</td>
+        <td>{ username } → { id, email, password }</td>
+    </tr>
+    <tr>
+        <td>FD1103</td>
+        <td>{ email } → { id, username, password }</td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R11 (admin)                         |                                        |
-| ----------------------------------------- | -------------------------------------- |
-| **Keys:** { id }, { username }, { email } |                                        |
-| **Functional Dependencies**               |                                        |
-| FD1101                                    | { id } → { username, email, password } |
-| FD1102                                    | { username } → { id, email, password } |
-| FD1103                                    | { email } → { id, username, password } |
-| **Normal Form**                           | BCNF                                   |
+<table>
+    <tr>
+        <th colspan="2">Table R12 (bookmarked_auction)</th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong>{ auction_id, member_id } </td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R12 (bookmarked_auction)      |      |
-| ----------------------------------- | ---- |
-| **Keys:** { auction_id, member_id } |      |
-| **Normal Form**                     | BCNF |
+<table>
+    <tr>
+        <th colspan="2">Table R13 (notification)</th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong>{ id } </td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies</strong></td>
+    </tr>
+    <tr>
+        <td>FD1301</td>
+        <td>{ id } → { type, time, read, member_id }</td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R13 (notification)    |                                          |
-| --------------------------- | ---------------------------------------- |
-| **Keys:** { id }            |                                          |
-| **Functional Dependencies** |                                          |
-| FD1301                      | { id } → { type, time, read, member_id } |
-| **Normal Form**             | BCNF                                     |
+<table>
+    <tr>
+        <th colspan="2">Table R14 (auction_notification)</th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong>{ id } </td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies</strong></td>
+    </tr>
+    <tr>
+        <td>FD1401</td>
+        <td>{ id } → { auction_id }</td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R14 (auction_notification) |                         |
-| -------------------------------- | ----------------------- |
-| **Keys:** { id }                 |                         |
-| **Functional Dependencies**      |                         |
-| FD1401                           | { id } → { auction_id } |
-| **Normal Form**                  | BCNF                    |
+<table>
+    <tr>
+        <th colspan="2">Table R15 (user_notification)</th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong>{ id } </td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies</strong></td>
+    </tr>
+    <tr>
+        <td>FD1501</td>
+        <td>{ id } → { member_id }</td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R15 (user_notification) |                        |
-| ----------------------------- | ---------------------- |
-| **Keys:** { id }              |                        |
-| **Functional Dependencies**   |                        |
-| FD1501                        | { id } → { member_id } |
-| **Normal Form**               | BCNF                   |
+<table>
+    <tr>
+        <th colspan="2">Table R16 (message_notification)</th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong>{ id } </td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies</strong></td>
+    </tr>
+    <tr>
+        <td>FD1601</td>
+        <td>{ id } → { message_id }</td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R16 (message_notification) |                         |
-| -------------------------------- | ----------------------- |
-| **Keys:** { id }                 |                         |
-| **Functional Dependencies**      |                         |
-| FD1601                           | { id } → { message_id } |
-| **Normal Form**                  | BCNF                    |
+<table>
+    <tr>
+        <th colspan="2">Table R17 (image)</th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong>{ id }, { url }</td>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Functional Dependencies</strong></td>
+    </tr>
+    <tr>
+        <td>FD1701</td>
+        <td>{ id } → { url } </td>
+    </tr>
+    <tr>
+        <td>FD1702</td>
+        <td>{ url } → { id } </td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R17 (image)           |                  |
-| --------------------------- | ---------------- |
-| **Keys:** { id }, { url }   |                  |
-| **Functional Dependencies** |                  |
-| FD1701                      | { id } → { url } |
-| FD1702                      | { url } → { id } |
-| **Normal Form**             | BCNF             |
+<table>
+    <tr>
+        <th colspan="2">Table R18 (auction_image)</th>
+    </tr>
+    <tr>
+        <td colspan="2"><strong>Keys: </strong>{ auction_id, image_id }</td>
+    </tr>
+    <tr>
+        <td><strong>Normal Form</strong></td>
+        <td>BCNF</td>
+    </tr>
+</table>
 
-| Table R18 (auction_image)          |      |
-| ---------------------------------- | ---- |
-| **Keys:** { auction_id, image_id } |      |
-| **Normal Form**                    | BCNF |
-
-As all relations schemas are in the Boyce–Codd Normal Form (BCNF), the relational schema is also in the BCNF and therefore there is no need to be refined using normalisation.
+> If necessary, description of the changes necessary to convert the schema to BCNF.  
+> Justification of the BCNF.  
 
 ### 4. SQL Code
 
@@ -328,7 +559,7 @@ Changes made to the first submission:
 
 ***
 
-GROUP2112, 17/03/2021
+GROUP2112, 21/03/2021
 
 * Eduardo Correia, up201806433@fe.up.pt 
 * Ivo Saavedra, up201707093@fe.up.pt
