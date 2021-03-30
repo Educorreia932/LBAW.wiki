@@ -21,6 +21,7 @@ The diagram of *Figure 1* presents the main organisational entities, the relatio
  
 > Business rules can be included in the UML diagram as UML notes or in a table in this section.
 
+TODO: NULL constraints
 
 ---
 
@@ -35,26 +36,25 @@ The Relational Schema includes the relation schema, attributes, domains, primary
 
 Relation schemas are specified in the compact notation:
 
-| Relation reference | Relation Compact Notation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-|--------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| R01                | member(<ins>id</ins>, username **UK** **NN**, email **UK** **NN**, password **NN**, name **NN**, bio, joined **NN** **DF** *Today*, credit **NN** **DF** 0 **CK** *credit >= 0*, profile_picture → image, data_consent **NN** **DF** *false*, notifications **NN** **DF** *true*, outbid_notifications **NN** **DF** *true*, start_auction_notifications **NN** **DF** *true*, followed_user_activity **NN** **DF** *true*, bid_permission **NN** **DF** *true*, sell_permission **NN** **DF** *true*, banned **NN** **DF** *false*)                                                                             |
-| R02                | auction(<ins>id</ins>, title **NN**, description **NN**, starting_bid **NN** **CK** starting_bid >= 0, increment_fixed **CK** increment_fixed == NULL \|\| increment_fixed >= 0, increment_percent **CK** (*increment_fixed != NULL XOR increment_percent != NULL*) **CK** increment_percent == NULL \|\| (increment_percent >= 0 && increment_percent <= 0.5), start_date **NN**, end_date **NN** **CK** *end_date > start_date*, status **NN** **CK** status IN auction_status, category **NN** **CK** category IN auction_category, nsfw **NN** **DF** *false*, seller_id → member) |
-| R03                | follow(<ins>id</ins>, follower → member, followed → member)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| R04                | bid(<ins>id</ins>, value **NN** **CK** value >= 0, date **NN**, auction_id → auction **NN**, bidder_id → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| R05                | message(<ins>id</ins>, body **NN**, thread_id → message_thread **NN**, sender_id → member **NN**, timestamp **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| R06                | message_thread(<ins>id</ins>, topic)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| R07                | message_thread_participant(<ins>thread_id</ins> → message_thread **NN**, <ins>sender_id</ins> → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| R08                | auction_report(<ins>id</ins>, reason **NN** **CK** reason IN AuctionReport, description, timestamp **NN**, reporter_id → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| R09                | user_report(<ins>id</ins>, reason **NN** **CK** reason IN UserReport, description, timestamp **NN**, reporter_id → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| R10                | rating(<ins>id</ins>, value **CK** value == 1 \|\| value == -1, ratee_id → auction, rater_id → member **CK** ratee_id != rater_id)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| R11                | admin(<ins>id</ins>, username **UK** **NN**, email **UK** **NN**, password **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| R12                | bookmarked_auction(<ins>auction_id</ins> → auction, <ins>member_id</ins> → member)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| R13                | notification(<ins>id</ins>, type **NN**, time **NN** **DF** Today, read **DF** *false*, member_id → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| R14                | auction_notification(<ins>id</ins> → notification, auction_id → auction **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| R15                | user_notification(<ins>id</ins> → notification, member_id → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| R16                | message_notification(<ins>id</ins> → notification, message_id → message **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| R17                | image(<ins>id</ins>, url **UK** **NN** )                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| R18                | auction_image(<ins>auction_id</ins> → auction, <ins>image_id</ins> → image)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Relation reference | Relation Compact Notation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R01                | member(<ins>id</ins>, username **UK** **NN**, email **UK** **NN**, password **NN**, name **NN**, bio, joined **NN** **DF** *Today*, credit **NN** **DF** 0 **CK** *credit >= 0*, rating, profile_picture, data_consent **NN** **DF** *false*, notifications **NN** **DF** *true*, outbid_notifications **NN** **DF** *true*, start_auction_notifications **NN** **DF** *true*, followed_user_activity **NN** **DF** *true*, bid_permission **NN** **DF** *true*, sell_permission **NN** **DF** *true*, banned **NN** **DF** *false*)                                                |
+| R02                | auction(<ins>id</ins>, title **NN**, description **NN**, starting_bid **NN** **CK** starting_bid >= 0, increment_fixed **CK** increment_fixed == NULL \|\| increment_fixed >= 0, increment_percent **CK** (*increment_fixed != NULL XOR increment_percent != NULL*) **CK** increment_percent == NULL \|\| (increment_percent >= 0 && increment_percent <= 0.5), start_date **NN**, end_date **NN** **CK** *end_date > start_date*, status **NN** **CK** status IN auction_status, category **NN** **CK** category IN auction_category, nsfw **NN** **DF** *false*, seller → member) |
+| R03                | follow(<ins>follower_id</ins> → member **NN**, <ins>followed_id</ins> → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| R04                | bid(<ins>id</ins>, value **NN** **CK** value >= 0, date **NN**, auction → auction **NN**, bidder → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| R05                | message(<ins>id</ins>, body **NN**, thread_id → message_thread **NN**, sender_id → member **NN**, timestamp **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| R06                | message_thread(<ins>id</ins>, topic)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| R07                | message_thread_participant(<ins>thread_id</ins> → message_thread **NN**, <ins>participant_id</ins> → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| R08                | auction_report(<ins>id</ins>, reason **NN** **CK** reason IN AuctionReport, description, timestamp **NN**, reporter → member **NN**, reported_id → auction **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| R09                | user_report(<ins>id</ins>, reason **NN** **CK** reason IN UserReport, description, timestamp **NN**, reporter_ids → member **NN**, reported_id → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| R10                | rating(<ins>ratee_id</ins> → auction, <ins>rater_id</ins> → member **CK** ratee_id != rater_id, value **CK** value = 1 OR value = -1)                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| R11                | admin(<ins>id</ins>, username **UK** **NN**, password **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| R12                | bookmarked_auction(<ins>auction_id</ins> → auction, <ins>member_id</ins> → member)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| R13                | notification(<ins>id</ins>, notification_type **NN** **CK** notification_type IN NotificationType, time **NN** **DF** Today, read **DF** *false*, member_id → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                        |
+| R14                | auction_notification(<ins>notification_id</ins> → notification, auction_id → auction **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| R15                | user_notification(<ins>notification_id</ins> → notification, member_id → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| R16                | message_notification(<ins>notification_id</ins> → notification, message_id → message **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| R18                | auction_image(<ins>id</ins>, <ins>auction_id</ins> → auction **UK** **NN**, url **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 **Note:** ***UK*** means *Unique Key*, ***NN*** means *Not Null*, ***DF*** means *Default* and ***CK*** means *Check*
 
@@ -62,13 +62,14 @@ Relation schemas are specified in the compact notation:
 
 The specification of additional domains can also be made in a compact form, using the notation:  
 
-| Domain Name   | Domain Specification                                                                      |
-|:--------------|-------------------------------------------------------------------------------------------|
-| Today         | DATE DEFAULT CURRENT_DATE                                                                 |
-| Category      | ENUM('Games', 'Software', 'E-Books', 'Music', 'Skins', 'Others')                          |
-| Status        | ENUM('Open', 'Closed', 'Scheduled', 'Terminated', 'Cancelled')                            |
-| AuctionReport | ENUM('Fraudaulent auction', 'Improper product images', 'Improper auction title', 'Other') |
-| UserReport    | ENUM('Fraud', 'Improper profile image', 'Improper username', 'Other')                     |
+| Domain Name           | Domain Specification                                                                                 |
+| --------------------- | ---------------------------------------------------------------------------------------------------- |
+| Today                 | DATE DEFAULT CURRENT_DATE                                                                            |
+| Category              | ENUM('Games', 'Software', 'E-Books', 'Music', 'Skins', 'Others')                                     |
+| Status                | ENUM('Open', 'Closed', 'Scheduled', 'Terminated', 'Cancelled')                                       |
+| Auction Report Reason | ENUM('Fraudaulent auction', 'Improper product images', 'Improper auction title', 'Other')            |
+| User Report Reason    | ENUM('Fraud', 'Improper profile image', 'Improper username', 'Other')                                |
+| NotificationType      | ENUM('Created Auction', 'Auction Outbid', 'Bookmarked Auction', 'User Followed', 'Message Received') |
 
 ### 3. Schema validation
 
@@ -94,7 +95,7 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
     </tr>
     <tr>
         <td>FD0301</td>
-        <td>{ email } → { id, email, password, name, bio, joined, credit, profile_picture, data_consent, notifications, outbid_notifications, start_auction_notifications, followed_user_activity, bid_permission, sell_permission, banned }</td>
+        <td>{ email } → { id, username, password, name, bio, joined, credit, profile_picture, data_consent, notifications, outbid_notifications, start_auction_notifications, followed_user_activity, bid_permission, sell_permission, banned }</td>
     </tr>
     <tr>
         <td><strong>Normal Form</strong></td>
@@ -127,14 +128,7 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
         <th colspan="2">Table R03 (follow) </th>
     </tr>
     <tr>
-        <td colspan="2"><strong>Keys: </strong>{ id }</td>
-    </tr>
-    <tr>
-        <td colspan="2"><strong>Functional Dependencies</strong></td>
-    </tr>
-    <tr>
-        <td>FD0301 </td>
-        <td>{ id } → { follower, followed }</td>
+        <td colspan="2"><strong>Keys: </strong>{ follower_id, followed_id }</td>
     </tr>
     <tr>
         <td><strong>Normal Form</strong></td>
@@ -207,7 +201,7 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
         <th colspan="2">Table R07 (message_thread_participant)</th>
     </tr>
     <tr>
-        <td colspan="2"><strong>Keys: </strong>{ thread_id, sender_id } </td>
+        <td colspan="2"><strong>Keys: </strong>{ thread_id, participant_id } </td>
     </tr>
     <tr>
         <td><strong>Normal Form</strong></td>
@@ -260,18 +254,14 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
         <th colspan="2">Table R10 (rating) </th>
     </tr>
     <tr>
-        <td colspan="2"><strong>Keys: </strong>{ id }, { ratee_id, rater_id }</td>
+        <td colspan="2"><strong>Keys: </strong>{ ratee_id, rater_id }</td>
     </tr>
     <tr>
         <td colspan="2"><strong>Functional Dependencies</strong></td>
     </tr>
     <tr>
         <td>FD1001</td>
-        <td>{ id } → { value, ratee_id, rater_id }</td>
-    </tr>
-    <tr>
-        <td>FD1002</td>
-        <td>{ ratee_id, rater_id } → { id, value }</td>
+        <td>{ ratee_id, rater_id } → { value }</td>
     </tr>
     <tr>
         <td><strong>Normal Form</strong></td>
@@ -437,11 +427,15 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
     </tr>
 </table>
 
-> If necessary, description of the changes necessary to convert the schema to BCNF.  
-> Justification of the BCNF.  
+As all relations schemas are in the Boyce–Codd Normal Form (BCNF), the relational schema is also in the BCNF and therefore there is no need to be refined using normalisation.
 
 ### 4. SQL Code
+
+> SQL code necessary to build (and rebuild) the database.  
+> This code should also be included in the group's git repository as an SQL script, and a link include here.  
+
 The SQL code can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/blob/development/database/schema.sql)
+
 ```sql
 DROP TYPE IF EXISTS auction_category;
 DROP TYPE IF EXISTS auction_status;
@@ -491,6 +485,7 @@ CREATE TABLE member (
 	joined								TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
 	credit								MONEY NOT NULL CONSTRAINT credit_ck CHECK (credit >= 0::MONEY),
 	profile_picture						TEXT,
+	rating								INTEGER DEFAULT 0 NOT NULL,
 	data_consent						BOOLEAN DEFAULT FALSE NOT NULL,
 	notifications 						BOOLEAN DEFAULT TRUE NOT NULL,
 	outbid_notifications 				BOOLEAN DEFAULT TRUE NOT NULL,
@@ -514,15 +509,16 @@ CREATE TABLE auction (
 	category					auction_category NOT NULL,
 	nsfw						BOOLEAN NOT NULL DEFAULT FALSE,
 	seller_id					INTEGER REFERENCES member(id) NOT NULL,	
+	average_increment			MONEY DEFAULT 0 NOT NULL, 
 	CONSTRAINT increment_xor_ck 	CHECK ((increment_fixed IS NULL AND increment_percent IS NOT NULL) OR (increment_fixed IS NOT NULL AND increment_percent IS NULL)),
 	CONSTRAINT dates_ck 		CHECK (end_date < start_date)
 );
 
-CREATE TABLE follow (
-	id                         SERIAL PRIMARY KEY,       
+CREATE TABLE follow (       
 	follower_id                INTEGER REFERENCES member(id) NOT NULL,
 	followed_id                INTEGER REFERENCES member(id) NOT NULL,
-	CONSTRAINT member_ck CHECK (follower_id != followed_id)
+	CONSTRAINT member_ck CHECK (follower_id != followed_id),
+	PRIMARY KEY (follower_id, followed_id)
 );
 
 CREATE TABLE bid (
@@ -572,18 +568,19 @@ CREATE TABLE user_report (
 );
 
 CREATE TABLE rating (
-	id                   SERIAL PRIMARY KEY,
 	value                INTEGER NOT NULL,
 	ratee_id             INTEGER REFERENCES MEMBER(id) NOT NULL,
 	rater_id             INTEGER REFERENCES MEMBER(id) NOT NULL,
 	CONSTRAINT value_ck CHECK (value = -1 OR value = 1),
-	CONSTRAINT member_ck CHECK (ratee_id != rater_id)
+	CONSTRAINT member_ck CHECK (ratee_id != rater_id),
+	PRIMARY KEY (rater_id, ratee_id)
 );
 
 CREATE TABLE admin (
 	id			SERIAL PRIMARY KEY,
-	username	TEXT UNIQUE NOT NULL,
-	password	TEXT NOT NULL
+	username	TEXT UNIQUE,
+	email		TEXT UNIQUE,
+	password	TEXT
 );
 
 CREATE TABLE bookmarked_auction (
@@ -625,9 +622,7 @@ CREATE TABLE auction_image (
 );
 ```  
 
-
 ---
-
 
 ## A6: Indexes, triggers, user functions, transactions and population
 
@@ -641,24 +636,59 @@ CREATE TABLE auction_image (
  
 > Estimate of tuples at each relation.  
 
-| **Relation reference** | **Relation Name** | **Order of magnitude**        | **Estimated growth** |
-| ------------------ | ------------- | ------------------------- | -------- |
-| R01                | Table1        | units|dozens|hundreds|etc | order per time |
-| R02                | Table2        | units|dozens|hundreds|etc | dozens per month |
-| R03                | Table3        | units|dozens|hundreds|etc | hundreds per day |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth |
+| **Relation reference** | **Relation Name**    | **Order of magnitude** | **Estimated growth (per day)** |
+|:---------------------- |:-------------------- |:---------------------- |:------------------------------ |
+| R01                    | auction              | 100k                   | +100                           |
+| R02                    | member               | 10k                    | +10                            |
+| R03                    | follow               | 10k                    | +10                            |
+| R04                    | bid                  | 100k                   | +1000                          |
+| R05                    | message              | 1k                     | +100                           |
+| R06                    | message_thread       | 1k                     | +100                           |
+| R07                    | auction_report       | 10                     | +1                             |
+| R08                    | user_report          | 10                     | +1                             |
+| R09                    | rating               | 10k                    | +10                            |
+| R10                    | admin                | 10                     | +0                             |
+| R11                    | bookmarked_auction   | 100k                   | +100                           |
+| R12                    | notification         | 10k                    | +100                           |
+| R13                    | auction_notification | 10k                    | +100                           |
+| R14                    | user_notification    | 10k                    | +100                           |
+| R15                    | message_notification | 10k                    | +100                           |
+| R16                    | auction_image        | 100k                   | +100                           |
 
-#### 1.2. Frequent Queries
+#### 1.2. Most Frequent Queries
  
 > Most important queries (SELECT) and their frequency.  
 
-| **Query**       | SELECT01                               |
-|-----------------|----------------------------------------|
-| **Description** | One sentence describing the query goal |
-| **Frequency**   | magnitude per time                     |
-| `SQL code`      |                                        |
+| **Query**       | SELECT01                |
+| --------------- | ----------------------- |
+| **Description** | Detailed auction access |
+| **Frequency**   | 100k per day            |
 
-#### 1.3. Frequent Updates
+```sql
+SELECT auction.id, auction.title, auction.description, auction.starting_bid, auction.increment_fixed, auction.increment_percent,
+        auction.start_date, auction.end_date, auction.status, auction.nsfw, auction.latest_bid, auction.average_increment, member.name, member.rating, member.profile_picture
+FROM auction INNER JOIN user ON auction.seller_id = user.id;
+```
+
+| **Query**       | SELECT02               |
+| --------------- | ---------------------- |
+| **Description** | Recent bidded auctions |
+| **Frequency**   | 100k per day           |
+
+```sql
+SELECT auction.title, auction.latest_bid, auction.end_date, bid.value
+FROM    auction 
+        INNER JOIN
+        (bid INNER JOIN member ON bid.bidder_id = member.id)
+        ON auction.id = bid.auction_id
+
+WHERE auction.status = 'Active' AND bid."date" > now()::TIMESTAMP - INTERVAL '1 week' 
+GROUP BY auction.id
+ORDER BY bid."date" DESC
+LIMIT 5;
+```
+
+#### 1.3. Most Frequent Updates
 
 > Most important updates (INSERT, UPDATE, DELETE) and their frequency.  
 
@@ -704,9 +734,134 @@ CREATE TABLE auction_image (
 > User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.  
 
 | **Trigger**     | TRIGGER01                                                               |
-|-----------------|-------------------------------------------------------------------------|
-| **Description** | Trigger description, including reference to the business rules involved |
+| --------------- | ----------------------------------------------------------------------- |
+| **Description** | There must not exist Admins with the same username or email as a Member |
 | `SQL code`      |                                                                         |
+
+```sql=
+CREATE FUNCTION admin_member_identity() RETURNS TRIGGER AS 
+$BODY$
+BEGIN
+    IF EXISTS (SELECT * FROM admin WHERE NEW.username = id_user) THEN
+        RAISE EXCEPTION 'There must not exist Admins with the same username or email as a Member.';
+    END IF;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER admin_member_identity
+    BEFORE INSERT OR UPDATE ON admin 
+    FOR EACH ROW 
+    EXECUTE 
+```
+
+| **Trigger**     | TRIGGER02                                                                                 |
+| --------------- | ----------------------------------------------------------------------------------------- |
+| **Description** | A message's author must be a participant in the thread to which the message is being sent |
+| `SQL code`      |                                                                                           |
+
+```sql=
+CREATE FUNCTION message_sent() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF NOT EXISTS (
+        SELECT participant_id 
+        FROM message_thread_participant 
+        WHERE NEW.sender_id = participant_id AND NEW.thread_id = message_thread.id
+    ) THEN
+        RAISE EXCEPTION 'A message''s author must be a participant in the thread to which the message is being sent.';
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER message_sent
+    BEFORE INSERT ON message
+    FOR EACH ROW
+    EXECUTE PROCEDURE message_sent();
+```
+
+| **Trigger**     | TRIGGER03                                             |
+| --------------- | ----------------------------------------------------- |
+| **Description** | A member cannot bid on an auction they created (BR01) |
+| `SQL code`      |                                                       |
+
+```sql=
+CREATE FUNCTION self_bidding() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF EXISTS (SELECT * FROM bid NATURAL JOIN auction WHERE NEW.bidder_id = auction.seller_id) THEN
+        RAISE EXCEPTION 'A member cannot bid on an auction they created.';
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER self_bidding
+    BEFORE INSERT ON bid
+    FOR EACH ROW 
+    EXECUTE PROCEDURE self_bidding();
+```
+
+| **Trigger**     | TRIGGER04                                                                   |
+| --------------- | --------------------------------------------------------------------------- |
+| **Description** | A user can only rate another user after they have had an interaction (BR11) |
+| `SQL code`      |                                                                             |
+
+```sql
+CREATE FUNCTION rate_user() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF NOT EXISTS ( 
+        SELECT * 
+        FROM bid NATURAL JOIN auction 
+        WHERE 
+            (auction.seller_id = NEW.ratee_id AND bid.bidder_id = NEW.rater_id)
+            OR
+            (auction.seller_id = NEW.rater_id AND bid.bidder_id = NEW.ratee_id)
+    ) THEN
+        RAISE EXCEPTION 'A user can only rate another user after they have had an interaction.';
+    END IF;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER rate_user
+    BEFORE INSERT ON rating
+    FOR EACH ROW
+    EXECUTE PROCEDURE rate_user();
+```
+
+| **Trigger**     | TRIGGER05                                                                     |
+| --------------- | ----------------------------------------------------------------------------- |
+| **Description** | A user can only report another user after they have had an interaction (BR12) |
+| `SQL code`      |                                                                               |
+
+```sql=
+CREATE FUNCTION report_user() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    IF NOT EXISTS ( 
+        SELECT * 
+        FROM bid NATURAL JOIN auction 
+        WHERE 
+            NEW.reason = 'Fraud'::user_report_reason 
+            AND
+            (auction.seller_id = NEW.reportee_id AND bid.bidder_id = NEW.reporter_id)
+    ) THEN
+        RAISE EXCEPTION 'A user can only report another user after they have had an interaction.';
+    END IF;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER report_user
+    BEFORE INSERT ON user_report
+    FOR EACH ROW
+    EXECUTE PROCEDURE report_user();
+```
 
 ### 4. Transactions
  
@@ -718,14 +873,20 @@ CREATE TABLE auction_image (
 | Isolation level     | Isolation level of the transaction. |
 | `Complete SQL Code` |                                     |
 
-### 5. Complete SQL Code
+### 5. Views
+
+	TODO: Falar da materialized view para os featured auctions
+
+
+
+### 6. Complete SQL Code
  
 > The database script must also include the SQL to populate a database with test data with an amount of tuples suitable for testing and with plausible values for the fields of the database.  
 > This code should also be included in the group's git repository as an SQL script, and a link include here.  
 
-#### 5.1. Database schema
+#### 6.1. Database schema
 
-#### 5.2. Database population
+#### 6.2. Database population
 
 
 ---
@@ -739,7 +900,7 @@ Changes made to the first submission:
 
 ***
 
-GROUP2112, 21/03/2021
+GROUP2112, 17/03/2021
 
 * Eduardo Correia, up201806433@fe.up.pt 
 * Ivo Saavedra, up201707093@fe.up.pt
