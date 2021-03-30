@@ -549,17 +549,17 @@ LIMIT 5;
  
 > User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.  
 
-| **Trigger**     | TRIGGER01                                                               |
-| --------------- | ----------------------------------------------------------------------- |
-| **Description** | There must not exist Admins with the same username or email as a Member |
-| `SQL code`      |                                                                         |
+| **Trigger**     | TRIGGER01                                                                 |
+| --------------- | ------------------------------------------------------------------------- |
+| **Description** | There must not exist an Admin with the same username or email as a Member |
+| `SQL code`      |                                                                           |
 
 ```sql=
 CREATE FUNCTION admin_member_identity() RETURNS TRIGGER AS 
 $BODY$
 BEGIN
     IF EXISTS (SELECT * FROM admin WHERE NEW.username = id_user) THEN
-        RAISE EXCEPTION 'There must not exist Admins with the same username or email as a Member.';
+        RAISE EXCEPTION 'There must not exist an Admin with the same username or email as a Member.';
     END IF;
 END
 $BODY$
@@ -568,10 +568,32 @@ LANGUAGE plpgsql;
 CREATE TRIGGER admin_member_identity
     BEFORE INSERT OR UPDATE ON admin 
     FOR EACH ROW 
-    EXECUTE 
+    EXECUTE PROCEDURE admin_member_identity();
 ```
 
-| **Trigger**     | TRIGGER02                                                                                 |
+| **Trigger**     | TRIGGER02                                                                 |
+| --------------- | ------------------------------------------------------------------------- |
+| **Description** | There must not exist a Member with the same username or email as an Admin |
+| `SQL code`      |                                                                           |
+
+```sql=
+CREATE FUNCTION member_admin_identity() RETURNS TRIGGER AS 
+$BODY$
+BEGIN
+    IF EXISTS (SELECT * FROM admin WHERE NEW.username = id_user) THEN
+        RAISE EXCEPTION 'There must not exist a Member with the same username or email as an Admin.';
+    END IF;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER admin_member_identity
+    BEFORE INSERT OR UPDATE ON admin 
+    FOR EACH ROW 
+    EXECUTE PROCEDURE admin_member_identity();
+```
+
+| **Trigger**     | TRIGGER03                                                                                 |
 | --------------- | ----------------------------------------------------------------------------------------- |
 | **Description** | A message's author must be a participant in the thread to which the message is being sent |
 | `SQL code`      |                                                                                           |
@@ -598,7 +620,7 @@ CREATE TRIGGER message_sent
     EXECUTE PROCEDURE message_sent();
 ```
 
-| **Trigger**     | TRIGGER03                                             |
+| **Trigger**     | TRIGGER04                                             |
 | --------------- | ----------------------------------------------------- |
 | **Description** | A member cannot bid on an auction they created (BR01) |
 | `SQL code`      |                                                       |
@@ -621,12 +643,12 @@ CREATE TRIGGER self_bidding
     EXECUTE PROCEDURE self_bidding();
 ```
 
-| **Trigger**     | TRIGGER04                                                                   |
+| **Trigger**     | TRIGGER05                                                                   |
 | --------------- | --------------------------------------------------------------------------- |
 | **Description** | A user can only rate another user after they have had an interaction (BR11) |
 | `SQL code`      |                                                                             |
 
-```sql
+```sql=
 CREATE FUNCTION rate_user() RETURNS TRIGGER AS
 $BODY$
 BEGIN
@@ -650,7 +672,7 @@ CREATE TRIGGER rate_user
     EXECUTE PROCEDURE rate_user();
 ```
 
-| **Trigger**     | TRIGGER05                                                                     |
+| **Trigger**     | TRIGGER06                                                                     |
 | --------------- | ----------------------------------------------------------------------------- |
 | **Description** | A user can only report another user after they have had an interaction (BR12) |
 | `SQL code`      |                                                                               |
@@ -678,6 +700,37 @@ CREATE TRIGGER report_user
     FOR EACH ROW
     EXECUTE PROCEDURE report_user();
 ```
+
+| **Trigger**     | TRIGGER07                                                               |
+| --------------- | ----------------------------------------------------------------------- |
+| **Description** | Whenever a user rates another, its rating must be automatically updated |
+| `SQL code`      |                                                                         |
+
+```sql=
+CREATE FUNCTION update_rating() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    UPDATE member
+    SET rating = rating + NEW.value
+    WHERE member.id = NEW.ratee_id;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER update_rating
+    AFTER INSERT ON rating 
+    FOR EACH ROW
+    EXECUTE PROCEDURE update_rating()
+```
+
+```sql=
+CREATE TRIGGER 
+```
+
+| **Trigger**     | TRIGGER08                                     |
+| --------------- | --------------------------------------------- |
+| **Description** | Notifications must be automatically generated |
+| `SQL code`      |                                               |
 
 ### 4. Transactions
  
