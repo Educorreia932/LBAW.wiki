@@ -1,10 +1,8 @@
 # EBD: Database Specification Component
 
-> Project vision
+The project Trade-a-Bid is an online auction system available over the Web for users to buy and sell digital products.
 
 ## A4: Conceptual Data Model
-
-> Brief presentation of the artefact goals.
 
 The Conceptual Domain Model contains the identification and description of the entities of the domain and the relationships between them in an UML class diagram.
 
@@ -18,10 +16,20 @@ The diagram of *Figure 1* presents the main organisational entities, the relatio
 ![Class diagram](A4/A4.png)
 
 ### 2. Additional Business Rules
- 
-> Business rules can be included in the UML diagram as UML notes or in a table in this section.
 
-TODO: NULL constraints
+ - All information relative to a registered member must not be null except for his bio description which is optional.
+ - A member's name and email is unique.
+ - A user may not have a negative credit balance.
+ - All the data fields of an auction must be defined, except for the minimum increment fields where the user must decide between a fixed or percentual increment.
+ - An auction's starting bid must not be negative.
+ - The start date of an aution cannot be after the end date.
+ - All information relative to a bid must be defined.
+ - A bid must not have a negative value.
+ - A message must have a body, a target thread and a sender ID.
+ - A report, independently of its type, must have a valid reason, a description, a reporter and a reportee.
+ - A user cannot rate himself and cannot rate another user more than once.
+ - An admin must have defined password and username. The latter must be unique.
+  - A notification must have one of the predefined types, creation time and a receiver.
 
 ---
 
@@ -504,6 +512,16 @@ ORDER BY bid."date" DESC
 LIMIT 5;
 ```
 
+| **Query**       | SELECT03       |
+| --------------- | -------------- |
+| **Description** | Search results |
+| **Frequency**   |                |
+
+| **Query**       | SELECT04                 |
+| --------------- | ------------------------ |
+| **Description** | User profile information |
+| **Frequency**   |                          |
+
 #### 1.3. Most Frequent Updates
 
 > Most important updates (INSERT, UPDATE, DELETE) and their frequency.  
@@ -554,7 +572,7 @@ LIMIT 5;
 | **Description** | There must not exist an Admin with the same username or email as a Member |
 | `SQL code`      |                                                                           |
 
-```sql=
+```sql
 CREATE FUNCTION admin_member_identity() RETURNS TRIGGER AS 
 $BODY$
 BEGIN
@@ -598,7 +616,7 @@ CREATE TRIGGER admin_member_identity
 | **Description** | A message's author must be a participant in the thread to which the message is being sent |
 | `SQL code`      |                                                                                           |
 
-```sql=
+```sql
 CREATE FUNCTION message_sent() RETURNS TRIGGER AS
 $BODY$
 BEGIN
@@ -625,7 +643,7 @@ CREATE TRIGGER message_sent
 | **Description** | A member cannot bid on an auction they created (BR01) |
 | `SQL code`      |                                                       |
 
-```sql=
+```sql
 CREATE FUNCTION self_bidding() RETURNS TRIGGER AS
 $BODY$
 BEGIN
@@ -648,7 +666,7 @@ CREATE TRIGGER self_bidding
 | **Description** | A user can only rate another user after they have had an interaction (BR11) |
 | `SQL code`      |                                                                             |
 
-```sql=
+```sql
 CREATE FUNCTION rate_user() RETURNS TRIGGER AS
 $BODY$
 BEGIN
@@ -706,7 +724,7 @@ CREATE TRIGGER report_user
 | **Description** | Whenever a user rates another, its rating must be automatically updated |
 | `SQL code`      |                                                                         |
 
-```sql=
+```sql
 CREATE FUNCTION update_rating() RETURNS TRIGGER AS
 $BODY$
 BEGIN
@@ -723,14 +741,156 @@ CREATE TRIGGER update_rating
     EXECUTE PROCEDURE update_rating()
 ```
 
-```sql=
-CREATE TRIGGER 
+| **Trigger**     | TRIGGER08                                                                                                                           |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **Description** | When a new auction is created, a *Created Auction* notification is generated for each user that is following that auction's creator |
+| `SQL code`      |                                                                                                                                     |
+
+```sql
+DROP FUNCTION IF EXISTS created_auction_notification CASCADE;
+CREATE FUNCTION created_auction_notification() RETURNS TRIGGER AS
+$BODY$
+DECLARE 
+	temprow RECORD;
+BEGIN
+	FOR temprow IN
+        SELECT member_id 
+		FROM auction NATURAL JOIN member
+		WHERE seller_id = NEW.seller_id
+    LOOP
+        WITH notification_id AS (
+			INSERT INTO notification (notification_type, member_id)
+			VALUES ('Created Auction'::NotificationType, NEW.seller_id)
+			RETURNING id 
+		)
+
+		INSERT INTO auction_notification (notification_id, member_id)
+		VALUES (notification_id, member_id);
+    END LOOP;	
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER created_auction_notification
+    AFTER INSERT ON auction
+    FOR EACH ROW
+    EXECUTE PROCEDURE created_auction_notification()
 ```
 
-| **Trigger**     | TRIGGER08                                     |
-| --------------- | --------------------------------------------- |
-| **Description** | Notifications must be automatically generated |
-| `SQL code`      |                                               |
+| **Trigger**     | TRIGGER09                                                                                                          |
+| --------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Description** | When a user is outbidded in an auction they bidded on, an *Auction Outbid* notification is generated for that user |
+| `SQL code`      |                                                                                                                    |
+
+```sql
+DROP FUNCTION IF EXISTS auction_outbid_notification CASCADE;
+CREATE FUNCTION auction_outbid_notification() RETURNS TRIGGER AS
+$BODY$
+DECLARE 
+	temprow RECORD;
+BEGIN
+	FOR temprow IN
+        SELECT bidder_id, value 
+		FROM bid
+		WHERE id = NEW.id
+    LOOP
+		IF NEW.value > temprow.value AND NEW.bidder_id <> temprow.bidder_id THEN
+			WITH notification_id AS (
+				INSERT INTO notification (notification_type, member_id)
+				VALUES ('Auction Outbid'::NotificationType, NEW.seller_id)
+				RETURNING id 
+			)
+
+			INSERT INTO auction_notification (notification_id, member_id)
+			VALUES (notification_id, temprow.bidder_id);
+		END IF;
+    END LOOP;	
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER auction_outbid_notification
+    AFTER INSERT ON bid
+    FOR EACH ROW
+    EXECUTE PROCEDURE auction_outbid_notification()
+```
+
+TODO: Create trigger to change auction's state
+
+| **Trigger**     | TRIGGER10                                                                                               |
+| --------------- | ------------------------------------------------------------------------------------------------------- |
+| **Description** | When a user's bookmarked auction starts, a *Bookmarked Auction* notification is generated for that user |
+| `SQL code`      |                                                                                                         |
+
+```sql
+
+```
+
+| **Trigger**     | TRIGGER11                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------ |
+| **Description** | When a user receives a new follower, an *User Followed* notification is generated for that user |
+| `SQL code`      |                                                                                                  |
+
+```sql
+DROP FUNCTION IF EXISTS user_followed_notification CASCADE;
+CREATE FUNCTION user_followed_notification() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+	WITH notification_id AS (
+		INSERT INTO notification (notification_type, member_id)
+		VALUES ('User Followed'::NotificationType, NEW.followed_id)
+		RETURNING id 
+	)
+
+	INSERT INTO user_notification (notification_id, member_id)
+	VALUES (notification_id, NEW.follower_id);
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER user_followed_notification 
+    AFTER INSERT ON follow
+    FOR EACH ROW
+    EXECUTE PROCEDURE user_followed_notification()
+```
+
+| **Trigger**     | TRIGGER12                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------ |
+| **Description** | When a user receives a new message, a *Message Received* notification is generated for that user |
+| `SQL code`      |                                                                                                  |
+
+```sql
+DROP FUNCTION IF EXISTS message_received_notification CASCADE;
+CREATE FUNCTION message_received_notification() RETURNS TRIGGER AS
+$BODY$
+DECLARE 
+	temprow RECORD;
+BEGIN
+	FOR temprow IN
+        SELECT participant_id, value 
+		FROM message_thread_participant
+		WHERE thread_id = NEW.thread_id
+    LOOP
+		IF NEW.sender_id <> temprow.participant_id THEN
+			WITH notification_id AS (
+				INSERT INTO notification (notification_type, member_id)
+				VALUES ('Message Received'::NotificationType, temprow.participant_id)
+				RETURNING id 
+			)
+
+			INSERT INTO message_notification (notification_id, message_id)
+			VALUES (notification_id, NEW.id);
+		END IF;
+	END LOOP;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER message_received_notification 
+    AFTER INSERT ON message
+    FOR EACH ROW
+    EXECUTE PROCEDURE message_received_notification()
+```
 
 ### 4. Transactions
  
@@ -958,4 +1118,3 @@ GROUP2112, 30/03/2021
 * Ivo Saavedra, up201707093@fe.up.pt
 * Telmo Baptista, up201806554@fe.up.pt
 * Tiago Silva, up201806516@fe.up.pt
-
