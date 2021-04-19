@@ -1710,304 +1710,7 @@ CREATE INDEX bookmark_auction_index on bookmarked_auction USING hash(auction_id)
 CREATE INDEX auction_tsvector_index ON auction USING GIN(ts_search);
 CREATE INDEX member_tsvector_index ON member USING GIN(ts_search);
 CREATE INDEX message_tsvector_index ON message USING GIST(ts_search);
--- Trigger 10
--- When a user is outbidded in an auction they bidded on, an *Auction Outbid* notification is generated for that user
 
-DROP FUNCTION IF EXISTS auction_outbid_notification CASCADE;
-CREATE FUNCTION auction_outbid_notification() RETURNS TRIGGER AS
-$BODY$
-DECLARE notif_id INTEGER;
-DECLARE member_id INTEGER;
-BEGIN
-    SELECT bidder_id INTO member_id
-        FROM bid
-        WHERE bid.auction_id = NEW.auction_id
-            AND bid.bidder_id != NEW.bidder_id
-            AND "date" = (
-                SELECT MAX("date")
-                    FROM bid
-                        WHERE bid.auction_id = NEW.auction_id
-                        AND bid.bidder_id != NEW.bidder_id
-                );
-    IF member_id IS NOT NULL THEN
-		INSERT INTO notification(type, member_id)
-			VALUES ('Auction Outbid', member_id)
-            RETURNING id INTO notif_id;
-        INSERT INTO auction_notification(notification_id, auction_id)
-            VALUES (notif_id, NEW.auction_id);
-    END IF;
-	
-	RETURN NEW;
-END
-$BODY$
-LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS auction_outbid_notification on bid CASCADE;
-CREATE TRIGGER auction_outbid_notification
-    AFTER INSERT ON bid
-    FOR EACH ROW
-    EXECUTE PROCEDURE auction_outbid_notification();
--- Trigger 11
--- When a user's bookmarked auction starts, a *Bookmarked Auction* notification is generated for that user
-
-DROP FUNCTION IF EXISTS bookmarked_auction_notification CASCADE;
-CREATE FUNCTION bookmarked_auction_notification() RETURNS TRIGGER AS
-$BODY$
-DECLARE 
-	temprow RECORD;
-BEGIN
-	FOR temprow IN
-        SELECT member_id
-		FROM bookmarked_auction
-		WHERE auction_id = NEW.id
-    LOOP
-		IF NEW.status = "Open" AND OLD.status = "Scheduled" THEN
-			WITH notification_id AS (
-				INSERT INTO notification (type, member_id)
-				VALUES ('Bookmarked Auction', temprow.member_id)
-				RETURNING id 
-			)
-
-			INSERT INTO auction_notification (notification_id, auction_id)
-				VALUES (notification_id, NEW.id);
-		END IF;
-	END LOOP;
-
-	RETURN NEW;
-END
-$BODY$
-LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS bookmarked_auction_notification on auction CASCADE;
-CREATE TRIGGER bookmarked_auction_notification
-	AFTER UPDATE ON auction
-	FOR EACH ROW
-	EXECUTE PROCEDURE bookmarked_auction_notification();
--- Trigger 12
--- When a user receives a new follower, a *User Followed* notification is generated for that user
-
-DROP FUNCTION IF EXISTS user_followed_notification CASCADE;
-CREATE FUNCTION user_followed_notification() RETURNS TRIGGER AS
-$BODY$
-DECLARE notif_id INTEGER;
-BEGIN
-	INSERT INTO notification (type, member_id)
-		VALUES ('User Followed', NEW.followed_id)
-		RETURNING id INTO notif_id;
-
-	INSERT INTO user_notification (notification_id, member_id)
-		VALUES (notif_id, NEW.follower_id);
-
-	RETURN NEW;
-END
-$BODY$
-LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS user_followed_notification on follow CASCADE;
-CREATE TRIGGER user_followed_notification 
-    AFTER INSERT ON follow
-    FOR EACH ROW
-	EXECUTE PROCEDURE user_followed_notification();
--- Trigger 13
--- When a user receives a new message, a *Message Received* notification is generated for that user
-
-DROP FUNCTION IF EXISTS message_received_notification CASCADE;
-CREATE FUNCTION message_received_notification() RETURNS TRIGGER AS
-$BODY$
-DECLARE temprow RECORD;
-DECLARE notif_id INTEGER;
-BEGIN
-	FOR temprow IN
-        SELECT participant_id 
-		FROM message_thread_participant
-		WHERE thread_id = NEW.thread_id
-    LOOP
-		IF NEW.sender_id <> temprow.participant_id THEN
-			INSERT INTO notification (type, member_id)
-				VALUES ('Message Received', temprow.participant_id)
-				RETURNING id INTO notif_id; 
-
-			INSERT INTO message_notification (notification_id, message_id)
-			VALUES (notif_id, NEW.id);
-		END IF;
-	END LOOP;
-
-	RETURN NEW;
-END
-$BODY$
-LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS message_received_notification on message CASCADE;
-CREATE TRIGGER message_received_notification 
-    AFTER INSERT ON message
-    FOR EACH ROW
-    EXECUTE PROCEDURE message_received_notification();
--- Trigger 14
--- Pre-calculate auction ts vector
-DROP FUNCTION IF EXISTS auction_tsvector CASCADE;
-CREATE FUNCTION auction_tsvector() RETURNS TRIGGER AS 
-$BODY$
-DECLARE member_username TEXT;
-DECLARE member_name TEXT;
-BEGIN
-    IF TG_OP = 'UPDATE' THEN
-        IF OLD.title = NEW.title AND OLD.description = NEW.description THEN
-            RETURN NEW;
-        END IF;
-    END IF;
-
-    SELECT member.username, member.name
-        INTO member_username, member_name
-        FROM member
-        WHERE member.id = NEW.seller_id;
-
-    NEW.ts_search =
-        setweight(to_tsvector('english', coalesce(NEW.title,'')), 'A')    ||
-        setweight(to_tsvector('english', coalesce(NEW.description,'')), 'B')  ||
-        setweight(to_tsvector('english', coalesce(member_username,'')), 'C') ||
-        setweight(to_tsvector('english', coalesce(member_name,'')), 'D');
-
-    RETURN NEW;
-END
-$BODY$
-LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS auction_tsvector on auction CASCADE;
-CREATE TRIGGER auction_tsvector
-    BEFORE INSERT OR UPDATE ON auction 
-    FOR EACH ROW 
-    EXECUTE PROCEDURE auction_tsvector();
--- Trigger 15
--- Pre-calculate user ts vector
-DROP FUNCTION IF EXISTS member_tsvector CASCADE;
-CREATE FUNCTION member_tsvector() RETURNS TRIGGER AS 
-$BODY$
-DECLARE member_username TEXT;
-DECLARE member_name TEXT;
-BEGIN
-    IF TG_OP = 'UPDATE' THEN
-        IF OLD.username <> NEW.username OR OLD.name <> NEW.name OR OLD.bio <> NEW.bio THEN
-            NEW.ts_search =
-                setweight(to_tsvector('english', coalesce(NEW.username,'')), 'A') ||
-                setweight(to_tsvector('english', coalesce(NEW.name,'')), 'B') ||
-                setweight(to_tsvector('english', coalesce(NEW.bio,'')), 'C');
-        END IF;
-        IF OLD.username <> NEW.username OR OLD.name <> NEW.name THEN
-            UPDATE auction
-                SET auction.ts_search =
-                    setweight(to_tsvector('english', coalesce(auction.title,'')), 'A')    ||
-                    setweight(to_tsvector('english', coalesce(auction.description,'')), 'B')  ||
-                    setweight(to_tsvector('english', coalesce(NEW.username,'')), 'C') ||
-                    setweight(to_tsvector('english', coalesce(NEW.name,'')), 'D')
-                WHERE auction.seller_id = NEW.id;
-        END IF;
-    END IF;
-
-    IF TG_OP = 'INSERT' THEN
-        NEW.ts_search =
-            setweight(to_tsvector('english', coalesce(NEW.username,'')), 'A') ||
-            setweight(to_tsvector('english', coalesce(NEW.name,'')), 'B') ||
-            setweight(to_tsvector('english', coalesce(NEW.bio,'')), 'C');
-    END IF;
-
-    RETURN NEW;
-END
-$BODY$
-LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS member_tsvector on member CASCADE;
-CREATE TRIGGER member_tsvector
-    BEFORE INSERT OR UPDATE ON member 
-    FOR EACH ROW 
-    EXECUTE PROCEDURE member_tsvector();
--- Trigger 16
--- Pre-calculate message ts vector
-DROP FUNCTION IF EXISTS message_tsvector CASCADE;
-CREATE FUNCTION message_tsvector() RETURNS TRIGGER AS 
-$BODY$
-DECLARE member_username TEXT;
-DECLARE member_name TEXT;
-BEGIN
-    IF TG_OP = 'UPDATE' THEN
-        IF OLD.body = NEW.body THEN
-            RETURN NEW;
-        END IF;
-    END IF;
-
-    NEW.ts_search = setweight(to_tsvector('english', coalesce(NEW.body,'')), 'A');
-
-    RETURN NEW;
-END
-$BODY$
-LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS message_tsvector on message CASCADE;
-CREATE TRIGGER message_tsvector
-    BEFORE INSERT OR UPDATE ON message 
-    FOR EACH ROW 
-    EXECUTE PROCEDURE message_tsvector();
--- Trigger 17
--- A banned member or a member without sell_permission cannot post an auction
-
-DROP FUNCTION IF EXISTS member_auction_permission_check CASCADE;
-CREATE FUNCTION member_auction_permission_check() RETURNS TRIGGER AS
-$BODY$
-DECLARE banned BOOLEAN;
-DECLARE sell_permission BOOLEAN;
-BEGIN
-    SELECT member.banned, member.sell_permission
-        INTO banned, sell_permission
-        FROM member
-        WHERE member.id = NEW.seller_id;
-
-    IF banned THEN
-        RAISE EXCEPTION 'Member is banned.';
-    END IF;
-
-    IF NOT sell_permission THEN
-        RAISE EXCEPTION 'Member does not have permission to sell.';
-    END IF;
-    RETURN NEW;
-END
-$BODY$
-LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS member_auction_permission_check on auction CASCADE;
-CREATE TRIGGER member_auction_permission_check
-    BEFORE INSERT ON auction
-    FOR EACH ROW 
-    EXECUTE PROCEDURE member_auction_permission_check();
--- Trigger 17
--- A banned member or a member without bid_permission cannot post a bid
-
-DROP FUNCTION IF EXISTS member_bid_permission_check CASCADE;
-CREATE FUNCTION member_bid_permission_check() RETURNS TRIGGER AS
-$BODY$
-DECLARE banned BOOLEAN;
-DECLARE bid_permission BOOLEAN;
-BEGIN
-    SELECT member.banned, member.bid_permission
-        INTO banned, bid_permission
-        FROM member
-        WHERE member.id = NEW.bidder_id;
-
-    IF banned THEN
-        RAISE EXCEPTION 'Member is banned.';
-    END IF;
-
-    IF NOT bid_permission THEN
-        RAISE EXCEPTION 'Member does not have permission to bid.';
-    END IF;
-    RETURN NEW;
-END
-$BODY$
-LANGUAGE plpgsql;
-
-DROP TRIGGER IF EXISTS member_bid_permission_check on auction CASCADE;
-CREATE TRIGGER member_bid_permission_check
-    BEFORE INSERT ON bid
-    FOR EACH ROW 
-    EXECUTE PROCEDURE member_bid_permission_check();
 -- Trigger 1
 -- There must not exist an Admin with the same username as a Member
 
@@ -2028,8 +1731,10 @@ CREATE TRIGGER admin_member_identity
     BEFORE INSERT OR UPDATE ON admin 
     FOR EACH ROW 
     EXECUTE PROCEDURE admin_member_identity();
+
 -- Trigger 2
 -- There must not exist a Member with the same username as an Admin
+
 DROP FUNCTION IF EXISTS member_admin_identity CASCADE;
 CREATE FUNCTION member_admin_identity() RETURNS TRIGGER AS 
 $BODY$
@@ -2047,6 +1752,7 @@ CREATE TRIGGER member_admin_identity
     BEFORE INSERT OR UPDATE ON member 
     FOR EACH ROW 
     EXECUTE PROCEDURE member_admin_identity();
+
 -- Trigger 3
 -- A message's author must be a participant in the thread to which the message is being sent
 
@@ -2071,6 +1777,7 @@ CREATE TRIGGER message_sent
     BEFORE INSERT ON message
     FOR EACH ROW
     EXECUTE PROCEDURE message_sent();
+
 -- Trigger 4
 -- A member cannot bid in their own auction (BR01)
 
@@ -2091,6 +1798,7 @@ CREATE TRIGGER self_bidding
     BEFORE INSERT ON bid
     FOR EACH ROW 
     EXECUTE PROCEDURE self_bidding();
+
 -- Trigger 6
 -- Set the most recent bid reference on the auction
 
@@ -2112,10 +1820,10 @@ CREATE TRIGGER most_recent_bid
     AFTER INSERT ON bid
     FOR EACH ROW
     EXECUTE PROCEDURE most_recent_bid();
+
 -- Trigger 7
 -- Whenever a user rates another, its rating must be automatically updated
 
--- Review
 DROP FUNCTION IF EXISTS update_rating_insert CASCADE;
 CREATE FUNCTION update_rating_insert() RETURNS TRIGGER AS
 $BODY$
@@ -2170,6 +1878,7 @@ CREATE TRIGGER update_rating_delete
     AFTER DELETE ON rating
     FOR EACH ROW
     EXECUTE PROCEDURE update_rating_delete();
+
 -- Trigger 9
 -- When a new auction is created, a *Created Auction* notification is generated for each user that is following that auction's creator
 
@@ -2203,6 +1912,315 @@ CREATE TRIGGER created_auction_notification
     AFTER INSERT ON auction
     FOR EACH ROW
     EXECUTE PROCEDURE created_auction_notification();
+
+-- Trigger 10
+-- When a user is outbidded in an auction they bidded on, an *Auction Outbid* notification is generated for that user
+
+DROP FUNCTION IF EXISTS auction_outbid_notification CASCADE;
+CREATE FUNCTION auction_outbid_notification() RETURNS TRIGGER AS
+$BODY$
+DECLARE notif_id INTEGER;
+DECLARE member_id INTEGER;
+BEGIN
+    SELECT bidder_id INTO member_id
+        FROM bid
+        WHERE bid.auction_id = NEW.auction_id
+            AND bid.bidder_id != NEW.bidder_id
+            AND "date" = (
+                SELECT MAX("date")
+                    FROM bid
+                        WHERE bid.auction_id = NEW.auction_id
+                        AND bid.bidder_id != NEW.bidder_id
+                );
+    IF member_id IS NOT NULL THEN
+		INSERT INTO notification(type, member_id)
+			VALUES ('Auction Outbid', member_id)
+            RETURNING id INTO notif_id;
+        INSERT INTO auction_notification(notification_id, auction_id)
+            VALUES (notif_id, NEW.auction_id);
+    END IF;
+	
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS auction_outbid_notification on bid CASCADE;
+CREATE TRIGGER auction_outbid_notification
+    AFTER INSERT ON bid
+    FOR EACH ROW
+    EXECUTE PROCEDURE auction_outbid_notification();
+
+-- Trigger 11
+-- When a user's bookmarked auction starts, a *Bookmarked Auction* notification is generated for that user
+
+DROP FUNCTION IF EXISTS bookmarked_auction_notification CASCADE;
+CREATE FUNCTION bookmarked_auction_notification() RETURNS TRIGGER AS
+$BODY$
+DECLARE 
+	temprow RECORD;
+BEGIN
+	FOR temprow IN
+        SELECT member_id
+		FROM bookmarked_auction
+		WHERE auction_id = NEW.id
+    LOOP
+		IF NEW.status = "Open" AND OLD.status = "Scheduled" THEN
+			WITH notification_id AS (
+				INSERT INTO notification (type, member_id)
+				VALUES ('Bookmarked Auction', temprow.member_id)
+				RETURNING id 
+			)
+
+			INSERT INTO auction_notification (notification_id, auction_id)
+				VALUES (notification_id, NEW.id);
+		END IF;
+	END LOOP;
+
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS bookmarked_auction_notification on auction CASCADE;
+CREATE TRIGGER bookmarked_auction_notification
+	AFTER UPDATE ON auction
+	FOR EACH ROW
+	EXECUTE PROCEDURE bookmarked_auction_notification();
+
+-- Trigger 12
+-- When a user receives a new follower, a *User Followed* notification is generated for that user
+
+DROP FUNCTION IF EXISTS user_followed_notification CASCADE;
+CREATE FUNCTION user_followed_notification() RETURNS TRIGGER AS
+$BODY$
+DECLARE notif_id INTEGER;
+BEGIN
+	INSERT INTO notification (type, member_id)
+		VALUES ('User Followed', NEW.followed_id)
+		RETURNING id INTO notif_id;
+
+	INSERT INTO user_notification (notification_id, member_id)
+		VALUES (notif_id, NEW.follower_id);
+
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS user_followed_notification on follow CASCADE;
+CREATE TRIGGER user_followed_notification 
+    AFTER INSERT ON follow
+    FOR EACH ROW
+	EXECUTE PROCEDURE user_followed_notification();
+
+-- Trigger 13
+-- When a user receives a new message, a *Message Received* notification is generated for that user
+
+DROP FUNCTION IF EXISTS message_received_notification CASCADE;
+CREATE FUNCTION message_received_notification() RETURNS TRIGGER AS
+$BODY$
+DECLARE temprow RECORD;
+DECLARE notif_id INTEGER;
+BEGIN
+	FOR temprow IN
+        SELECT participant_id 
+		FROM message_thread_participant
+		WHERE thread_id = NEW.thread_id
+    LOOP
+		IF NEW.sender_id <> temprow.participant_id THEN
+			INSERT INTO notification (type, member_id)
+				VALUES ('Message Received', temprow.participant_id)
+				RETURNING id INTO notif_id; 
+
+			INSERT INTO message_notification (notification_id, message_id)
+			VALUES (notif_id, NEW.id);
+		END IF;
+	END LOOP;
+
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS message_received_notification on message CASCADE;
+CREATE TRIGGER message_received_notification 
+    AFTER INSERT ON message
+    FOR EACH ROW
+    EXECUTE PROCEDURE message_received_notification();
+
+-- Trigger 14
+-- Pre-calculate auction ts vector
+DROP FUNCTION IF EXISTS auction_tsvector CASCADE;
+CREATE FUNCTION auction_tsvector() RETURNS TRIGGER AS 
+$BODY$
+DECLARE member_username TEXT;
+DECLARE member_name TEXT;
+BEGIN
+    IF TG_OP = 'UPDATE' THEN
+        IF OLD.title = NEW.title AND OLD.description = NEW.description THEN
+            RETURN NEW;
+        END IF;
+    END IF;
+
+    SELECT member.username, member.name
+        INTO member_username, member_name
+        FROM member
+        WHERE member.id = NEW.seller_id;
+
+    NEW.ts_search =
+        setweight(to_tsvector('english', coalesce(NEW.title,'')), 'A')    ||
+        setweight(to_tsvector('english', coalesce(NEW.description,'')), 'B')  ||
+        setweight(to_tsvector('english', coalesce(member_username,'')), 'C') ||
+        setweight(to_tsvector('english', coalesce(member_name,'')), 'D');
+
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS auction_tsvector on auction CASCADE;
+CREATE TRIGGER auction_tsvector
+    BEFORE INSERT OR UPDATE ON auction 
+    FOR EACH ROW 
+    EXECUTE PROCEDURE auction_tsvector();
+
+-- Trigger 15
+-- Pre-calculate member ts vector
+
+DROP FUNCTION IF EXISTS member_tsvector CASCADE;
+CREATE FUNCTION member_tsvector() RETURNS TRIGGER AS 
+$BODY$
+DECLARE member_username TEXT;
+DECLARE member_name TEXT;
+BEGIN
+    IF TG_OP = 'UPDATE' THEN
+        IF OLD.username <> NEW.username OR OLD.name <> NEW.name OR OLD.bio <> NEW.bio THEN
+            NEW.ts_search =
+                setweight(to_tsvector('english', coalesce(NEW.username,'')), 'A') ||
+                setweight(to_tsvector('english', coalesce(NEW.name,'')), 'B') ||
+                setweight(to_tsvector('english', coalesce(NEW.bio,'')), 'C');
+        END IF;
+        IF OLD.username <> NEW.username OR OLD.name <> NEW.name THEN
+            UPDATE auction
+                SET auction.ts_search =
+                    setweight(to_tsvector('english', coalesce(auction.title,'')), 'A')    ||
+                    setweight(to_tsvector('english', coalesce(auction.description,'')), 'B')  ||
+                    setweight(to_tsvector('english', coalesce(NEW.username,'')), 'C') ||
+                    setweight(to_tsvector('english', coalesce(NEW.name,'')), 'D')
+                WHERE auction.seller_id = NEW.id;
+        END IF;
+    END IF;
+
+    IF TG_OP = 'INSERT' THEN
+        NEW.ts_search =
+            setweight(to_tsvector('english', coalesce(NEW.username,'')), 'A') ||
+            setweight(to_tsvector('english', coalesce(NEW.name,'')), 'B') ||
+            setweight(to_tsvector('english', coalesce(NEW.bio,'')), 'C');
+    END IF;
+
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS member_tsvector on member CASCADE;
+CREATE TRIGGER member_tsvector
+    BEFORE INSERT OR UPDATE ON member 
+    FOR EACH ROW 
+    EXECUTE PROCEDURE member_tsvector();
+
+-- Trigger 16
+-- Pre-calculate message ts vector
+
+DROP FUNCTION IF EXISTS message_tsvector CASCADE;
+CREATE FUNCTION message_tsvector() RETURNS TRIGGER AS 
+$BODY$
+DECLARE member_username TEXT;
+DECLARE member_name TEXT;
+BEGIN
+    IF TG_OP = 'UPDATE' THEN
+        IF OLD.body = NEW.body THEN
+            RETURN NEW;
+        END IF;
+    END IF;
+
+    NEW.ts_search = setweight(to_tsvector('english', coalesce(NEW.body,'')), 'A');
+
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS message_tsvector on message CASCADE;
+CREATE TRIGGER message_tsvector
+    BEFORE INSERT OR UPDATE ON message 
+    FOR EACH ROW 
+    EXECUTE PROCEDURE message_tsvector();
+
+-- Trigger 17
+-- A banned member or a member without sell_permission cannot post an auction
+
+DROP FUNCTION IF EXISTS member_auction_permission_check CASCADE;
+CREATE FUNCTION member_auction_permission_check() RETURNS TRIGGER AS
+$BODY$
+DECLARE banned BOOLEAN;
+DECLARE sell_permission BOOLEAN;
+BEGIN
+    SELECT member.banned, member.sell_permission
+        INTO banned, sell_permission
+        FROM member
+        WHERE member.id = NEW.seller_id;
+
+    IF banned THEN
+        RAISE EXCEPTION 'Member is banned.';
+    END IF;
+
+    IF NOT sell_permission THEN
+        RAISE EXCEPTION 'Member does not have permission to sell.';
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS member_auction_permission_check on auction CASCADE;
+CREATE TRIGGER member_auction_permission_check
+    BEFORE INSERT ON auction
+    FOR EACH ROW 
+    EXECUTE PROCEDURE member_auction_permission_check();
+
+-- Trigger 18
+-- A banned member or a member without bid_permission cannot post a bid
+
+DROP FUNCTION IF EXISTS member_bid_permission_check CASCADE;
+CREATE FUNCTION member_bid_permission_check() RETURNS TRIGGER AS
+$BODY$
+DECLARE banned BOOLEAN;
+DECLARE bid_permission BOOLEAN;
+BEGIN
+    SELECT member.banned, member.bid_permission
+        INTO banned, bid_permission
+        FROM member
+        WHERE member.id = NEW.bidder_id;
+
+    IF banned THEN
+        RAISE EXCEPTION 'Member is banned.';
+    END IF;
+
+    IF NOT bid_permission THEN
+        RAISE EXCEPTION 'Member does not have permission to bid.';
+    END IF;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS member_bid_permission_check on auction CASCADE;
+CREATE TRIGGER member_bid_permission_check
+    BEFORE INSERT ON bid
+    FOR EACH ROW 
+    EXECUTE PROCEDURE member_bid_permission_check();
 ```
 
 #### A.2. Database population
