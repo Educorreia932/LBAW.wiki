@@ -1529,5 +1529,5 @@ GROUP2112, 19/04/2021
 
 * Eduardo Correia, up201806433@fe.up.pt 
 * Ivo Saavedra, up201707093@fe.up.pt
-* Telmo Baptista, up201806554@fe.up.pt
+* Telmo Baptista, up201806554@fe.up.pt (editor)
 * Tiago Silva, up201806516@fe.up.pt
