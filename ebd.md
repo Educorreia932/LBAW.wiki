@@ -10,8 +10,9 @@ The diagram of *Figure 1* presents the main organisational entities, the relatio
 
 ### 1. Class diagram
 
-> UML class diagram containing the classes, associations, multiplicity and roles.  
-> For each class, the attributes, associations and constraints are included in the class diagram.
+UML class diagram containing the classes, associations, multiplicity and roles. 
+
+For each class, the attributes, associations and constraints are included in the class diagram.
 
 ![Class diagram](A4/A4.png)
 
@@ -46,12 +47,12 @@ Relation schemas are specified in the compact notation:
 
 | Relation reference | Relation Compact Notation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R01                | member(<ins>id</ins>, username **UK** **NN**, email **UK** **NN**, password **NN**, name **NN**, bio, joined **NN** **DF** *Today*, credit **NN** **DF** 0 **CK** *credit >= 0*, rating, profile_picture, data_consent **NN** **DF** *false*, notifications **NN** **DF** *true*, outbid_notifications **NN** **DF** *true*, start_auction_notifications **NN** **DF** *true*, followed_user_activity **NN** **DF** *true*, bid_permission **NN** **DF** *true*, sell_permission **NN** **DF** *true*, banned **NN** **DF** *false*)                                                |
-| R02                | auction(<ins>id</ins>, title **NN**, description **NN**, starting_bid **NN** **CK** starting_bid >= 0, increment_fixed **CK** increment_fixed == NULL \|\| increment_fixed >= 0, increment_percent **CK** (*increment_fixed != NULL XOR increment_percent != NULL*) **CK** increment_percent == NULL \|\| (increment_percent >= 0 && increment_percent <= 0.5), start_date **NN**, end_date **NN** **CK** *end_date > start_date*, status **NN** **CK** status IN auction_status, category **NN** **CK** category IN auction_category, nsfw **NN** **DF** *false*, seller → member) |
+| R01                | member(<ins>id</ins>, username **UK** **NN**, email **UK** **NN**, password **NN**, name **NN**, bio, joined **NN** **DF** *Today*, credit **NN** **DF** 0 **CK** *credit >= 0*, rating, data_consent **NN** **DF** *false*, notifications **NN** **DF** *true*, outbid_notifications **NN** **DF** *true*, start_auction_notifications **NN** **DF** *true*, followed_user_activity **NN** **DF** *true*, bid_permission **NN** **DF** *true*, sell_permission **NN** **DF** *true*, banned **NN** **DF** *false*)                                                |
+| R02                | auction(<ins>id</ins>, title **NN**, description **NN**, starting_bid **NN** **CK** starting_bid >= 0, increment_fixed **CK** increment_fixed == NULL \|\| increment_fixed >= 0, increment_percent **CK** (*increment_fixed != NULL XOR increment_percent != NULL*) **CK** increment_percent == NULL \|\| (increment_percent >= 0 && increment_percent <= 0.5), start_date **NN**, end_date **NN** **CK** *end_date > start_date*, status **NN** **CK** status IN auction_status, category **NN** **CK** category IN auction_category, nsfw **NN** **DF** *false*, seller → member, latest_bid -> bid) |
 | R03                | follow(<ins>follower_id</ins> → member **NN**, <ins>followed_id</ins> → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | R04                | bid(<ins>id</ins>, value **NN** **CK** value >= 0, date **NN**, auction → auction **NN**, bidder → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | R05                | message(<ins>id</ins>, body **NN**, thread_id → message_thread **NN**, sender_id → member **NN**, timestamp **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| R06                | message_thread(<ins>id</ins>, topic)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| R06                | message_thread(<ins>id</ins>)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | R07                | message_thread_participant(<ins>thread_id</ins> → message_thread **NN**, <ins>participant_id</ins> → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | R08                | auction_report(<ins>id</ins>, reason **NN** **CK** reason IN AuctionReport, description, timestamp **NN**, reporter → member **NN**, reported_id → auction **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | R09                | user_report(<ins>id</ins>, reason **NN** **CK** reason IN UserReport, description, timestamp **NN**, reporter_ids → member **NN**, reported_id → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                     |
@@ -62,7 +63,7 @@ Relation schemas are specified in the compact notation:
 | R14                | auction_notification(<ins>notification_id</ins> → notification, auction_id → auction **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | R15                | user_notification(<ins>notification_id</ins> → notification, member_id → member **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | R16                | message_notification(<ins>notification_id</ins> → notification, message_id → message **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| R18                | auction_image(<ins>id</ins>, <ins>auction_id</ins> → auction **UK** **NN**, url **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| R18                | auction_image(<ins>id</ins>, <ins>auction_id</ins> → auction **UK** **NN**)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 **Note:** ***UK*** means *Unique Key*, ***NN*** means *Not Null*, ***DF*** means *Default* and ***CK*** means *Check*
 
@@ -95,15 +96,15 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
     </tr>
     <tr>
         <td>FD0101</td>
-        <td>{ id } → { username, email, password, name, bio, joined, credit, profile_picture, data_consent, notifications, outbid_notifications, start_auction_notifications, followed_user_activity, bid_permission, sell_permission, banned }</td>
+        <td>{ id } → { username, email, password, name, bio, joined, credit, data_consent, notifications, outbid_notifications, start_auction_notifications, followed_user_activity, bid_permission, sell_permission, banned }</td>
     </tr>
     <tr>
         <td>FD0201</td>
-        <td>{ username } → { id, email, password, name, bio, joined, credit, profile_picture, data_consent, notifications, outbid_notifications, start_auction_notifications, followed_user_activity, bid_permission, sell_permission, banned }</td>
+        <td>{ username } → { id, email, password, name, bio, joined, credit, data_consent, notifications, outbid_notifications, start_auction_notifications, followed_user_activity, bid_permission, sell_permission, banned }</td>
     </tr>
     <tr>
         <td>FD0301</td>
-        <td>{ email } → { id, username, password, name, bio, joined, credit, profile_picture, data_consent, notifications, outbid_notifications, start_auction_notifications, followed_user_activity, bid_permission, sell_permission, banned }</td>
+        <td>{ email } → { id, username, password, name, bio, joined, credit, data_consent, notifications, outbid_notifications, start_auction_notifications, followed_user_activity, bid_permission, sell_permission, banned }</td>
     </tr>
     <tr>
         <td><strong>Normal Form</strong></td>
@@ -123,7 +124,7 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
     </tr>
     <tr>
         <td>FD0201</td>
-        <td>{ id } → { title, description, starting_bid, increment_fixed, increment_percent, start_date, end_date, status, category, nsfw, seller_id }</td>
+        <td>{ id } → { title, description, starting_bid, increment_fixed, increment_percent, start_date, end_date, status, category, nsfw, seller_id, latest_bid }</td>
     </tr>
     <tr>
         <td><strong>Normal Form</strong></td>
@@ -196,7 +197,7 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
     </tr>
     <tr>
         <td>FD0601</td>
-        <td>{ id } → { topic } </td>
+        <td>{ id } → { } </td>
     </tr>
     <tr>
         <td><strong>Normal Form</strong></td>
@@ -400,31 +401,7 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 
 <table>
     <tr>
-        <th colspan="2">Table R17 (image)</th>
-    </tr>
-    <tr>
-        <td colspan="2"><strong>Keys: </strong>{ id }, { url }</td>
-    </tr>
-    <tr>
-        <td colspan="2"><strong>Functional Dependencies</strong></td>
-    </tr>
-    <tr>
-        <td>FD1701</td>
-        <td>{ id } → { url } </td>
-    </tr>
-    <tr>
-        <td>FD1702</td>
-        <td>{ url } → { id } </td>
-    </tr>
-    <tr>
-        <td><strong>Normal Form</strong></td>
-        <td>BCNF</td>
-    </tr>
-</table>
-
-<table>
-    <tr>
-        <th colspan="2">Table R18 (auction_image)</th>
+        <th colspan="2">Table R17 (auction_image)</th>
     </tr>
     <tr>
         <td colspan="2"><strong>Keys: </strong>{ auction_id, image_id }</td>
@@ -437,28 +414,21 @@ To validate the Relational Schema obtained from the Conceptual Model, all functi
 
 As all relations schemas are in the Boyce–Codd Normal Form (BCNF), the relational schema is also in the BCNF and therefore there is no need to be refined using normalisation.
 
-### 4. SQL Code
-
-> SQL code necessary to build (and rebuild) the database.  
-> This code should also be included in the group's git repository as an SQL script, and a link include here.  
-
-The SQL code can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/blob/development/database/schema.sql)
-
-
-
 ---
 
 ## A6: Indexes, triggers, user functions, transactions and population
 
-> Brief presentation of the artefact goals.
+This artefact contains the physical schema of the database, the identification and characterisation of the indexes, the support of data integrity rules with triggers and the definition of the database user-defined functions. 
+
+This artefact also contains the database's workload as well as the complete database creation script, including all SQL necessary to define all integrity constraints, indexes and triggers.
 
 ### 1. Database Workload
  
-> A study of the predicted system load (database load), organized in subsections.  
+A study of the predicted database load.
  
 #### 1.1. Tuple Estimation
  
-> Estimate of tuples at each relation.  
+Estimate of tuples at each relation.
 
 | **Relation reference** | **Relation Name**    | **Order of magnitude** | **Estimated growth (per day)** |
 |:---------------------- |:-------------------- |:---------------------- |:------------------------------ |
@@ -481,7 +451,7 @@ The SQL code can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/b
 
 #### 1.2. Most Frequent Queries
  
-> Most important queries (SELECT) and their frequency.  
+Most important queries and their frequency.
 
 | **Query**       | SELECT01                |
 | --------------- | ----------------------- |
@@ -490,140 +460,444 @@ The SQL code can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/b
 
 ```sql
 SELECT auction.id, auction.title, auction.description, auction.starting_bid, auction.increment_fixed, auction.increment_percent,
-        auction.start_date, auction.end_date, auction.status, auction.nsfw, auction.latest_bid, auction.average_increment, member.name, member.rating, member.profile_picture
-FROM auction INNER JOIN user ON auction.seller_id = user.id;
+        auction.start_date, auction.end_date, auction.status, auction.nsfw, auction.latest_bid, member.name, member.rating
+FROM auction INNER JOIN member ON auction.seller_id = member.id WHERE auction.id = $auction_id;
 ```
 
 | **Query**       | SELECT02               |
-| --------------- | ---------------------- |
+| --------------- |:---------------------- |
 | **Description** | Recent bidded auctions |
 | **Frequency**   | 100k per day           |
 
 ```sql
-SELECT auction.title, auction.latest_bid, auction.end_date, bid.value
+SELECT auction.title, auction.latest_bid, auction.end_date, MAX(bid.value)
 FROM    auction 
         INNER JOIN
         (bid INNER JOIN member ON bid.bidder_id = member.id)
         ON auction.id = bid.auction_id
 
-WHERE auction.status = 'Active' AND bid."date" > now()::TIMESTAMP - INTERVAL '1 week' 
+WHERE $user_id = member.id AND auction.status = 'Active' AND bid."date" > now()::TIMESTAMP - INTERVAL '1 week'
 GROUP BY auction.id
-ORDER BY bid."date" DESC
+ORDER BY MAX(bid.date) DESC
 LIMIT 5;
 ```
 
 | **Query**       | SELECT03       |
-| --------------- | -------------- |
+| --------------- |:-------------- |
 | **Description** | Search results |
-| **Frequency**   |                |
+| **Frequency**   | 100k per day   |
+
+```sql
+-- User search results
+SELECT member.id, ts_rank(member.ts_search, plainto_tsquery('english', $search_text)) as "rank"
+FROM member
+	INNER JOIN follow ON follow.follower_id = $user_id AND member.id = follow.followed_id
+	INNER JOIN auction ON auction.seller_id = member.id
+WHERE
+	member.rating >= $min_rating AND
+	member.joined >= $min_join_date AND
+	member.joined <= $max_join_date AND
+	member.ts_search @@ plainto_tsquery('english', $search_text)
+GROUP BY member.id
+ORDER BY "rank" DESC;
+
+
+-- Auction search results
+SELECT auction.id, ts_rank(auction.ts_search, plainto_tsquery('english', $text_search)) as "rank"
+    FROM auction
+		INNER JOIN follow ON follow.follower_id = $user_id AND auction.seller_id = follow.followed_id
+		INNER JOIN bid ON auction.latest_bid = bid.id
+	WHERE
+		auction.category IN ($category1, $category2, ...) AND
+		auction.status IN ($status1, $status2) AND
+		bid.value >= $min_bid_value::money AND
+		bid.value <= $max_bid_value::money AND
+		auction.ts_search @@ plainto_tsquery('english', $text_search)
+	ORDER BY "rank" DESC;
+```
+
 
 | **Query**       | SELECT04                 |
-| --------------- | ------------------------ |
+| --------------- |:------------------------ |
 | **Description** | User profile information |
-| **Frequency**   |                          |
+| **Frequency**   | 10K per day              |
+
+```sql
+SELECT id, username, email, name, bio, joined, credit, rating
+    FROM member
+    WHERE $username = username;
+```
+
+| **Query**       | SELECT05                   |
+| --------------- |:-------------------------- |
+| **Description** | Auction's most recent bids |
+| **Frequency**   | 100K per day               |
+
+```sql
+-- fetch bid history for a given auction
+SELECT member.username as username, bid.value as value, bid.date as "date"
+	FROM bid 
+	INNER JOIN member 
+	ON member.id = bid.bidder_id AND bid.auction_id = $auction_id
+	ORDER BY value DESC LIMIT 10;
+```
+
+
+| **Query**       | SELECT07               |
+| --------------- |:---------------------- |
+| **Description** | Messages from a thread |
+| **Frequency**   | 10k a day              |
+
+```sql
+SELECT body, message.timestamp, member.name AS sender_name
+	FROM message
+        INNER JOIN member ON member.id = message.sender_id
+	WHERE thread_id = $thread_id
+    ORDER BY message.timestamp DESC;
+```
+
+| **Query**       | SELECT08         |
+| --------------- |:---------------- |
+| **Description** | Auction's images |
+| **Frequency**   | 100K a day       |
+
+```sql
+SELECT id
+	FROM auction_image
+	WHERE auction_image.auction_id = $auction_id;
+```
+
+| **Query**       | SELECT09                 |
+| --------------- |:------------------------ |
+| **Description** | User bookmarked auctions |
+| **Frequency**   | 100K a day               |
+
+```sql
+SELECT auction_id
+    FROM bookmarked_auction
+    WHERE bookmarked_auction.member_id = $member_id;
+```
+
+| **Query**       | SELECT10                        |
+| --------------- |:------------------------------- |
+| **Description** | Users who bookmarked an auction |
+| **Frequency**   | 100K a day                      |
+
+```sql
+SELECT member_id
+	FROM bookmarked_auction
+	WHERE bookmarked_auction.auction_id = $auction_id;
+```
+
 
 #### 1.3. Most Frequent Updates
 
-> Most important updates (INSERT, UPDATE, DELETE) and their frequency.  
+Most important updates and their frequency.  
 
 | **Query**       | UPDATE01                               |
-|-----------------|----------------------------------------|
-| **Description** | One sentence describing the query goal |
-| **Frequency**   | magnitude per time                     |
-| `SQL code`      |                                        |
+| --------------- |:-------------------------------------- |
+| **Description** | Edit user information |
+| **Frequency**   | 100 per month                  |
+
+```sql
+UPDATE member
+SET username = $username, email = $email, password = $password, name = $name, bio = $bio
+WHERE id = $id;
+```
+
+| **Query**       | UPDATE02                               |
+| --------------- |:-------------------------------------- |
+| **Description** | Edit auction information |
+| **Frequency**   | 100s per month                  |
+
+```sql
+UPDATE auction
+SET title = $tile, description = $description, increment_fixed = $increment_fixed, increment_percent = $increment_percent, start_date = $start_date, end_date = $end_date, category = $category, nsfw = $nsfw;
+WHERE id = $id;
+```
+
+| **Query**       | INSERT01                               |
+| --------------- |:-------------------------------------- |
+| **Description** | Register new user |
+| **Frequency**   | 100s per month                  |
+
+```sql
+INSERT INTO member (username, email, password, name, bio, joined, profile_picture, data_consent)
+VALUES ($username, $email, $password, $name, $bio, $joined, $profile_picture, $data_consent);
+```
+
+| **Query**       | INSERT02                               |
+| --------------- |:-------------------------------------- |
+| **Description** | Create new auction |
+| **Frequency**   | 1000s per month                  |
+
+```sql
+INSERT INTO auction (title, description, starting_bid, increment_fixed, increment_percent, start_date, end_date, status, category, nsfw, seller_id)
+VALUES ($title, $description, $starting_bid, $increment_fixed, $increment_percent, $start_date, $end_date, $status, $category, $nsfw, $seller_id);
+```
+
+| **Query**       | INSERT03                               |
+| --------------- |:-------------------------------------- |
+| **Description** | Place bid |
+| **Frequency**   | 1000 per day                  |
+
+```sql
+INSERT INTO bid (value, "date", auction_id, bidder_id)
+VALUES ($value, $date, $auction_id, $bidder_id);
+```
+
+| **Query**       | INSERT04                               |
+| --------------- |:-------------------------------------- |
+| **Description** | Follow user |
+| **Frequency**   | 10000 per day                  |
+
+```sql
+INSERT INTO follow (follower_id, followed_id)
+VALUES ($follower_id, $followed_id);
+```
+
+| **Query**       | INSERT05                               |
+| --------------- |:-------------------------------------- |
+| **Description** | Send a message to another user |
+| **Frequency**   | 1000 per day                  |
+
+```sql
+INSERT INTO message (body, thread_id, sender_id, "timestamp")
+VALUES ($body, $thread_id, $sender_id, $timestamp);
+```
+
+| **Query**       | INSERT06                               |
+| --------------- |:-------------------------------------- |
+| **Description** | Rate user |
+| **Frequency**   | 10000 per day                  |
+
+```sql
+INSERT INTO rating (value, ratee_id, rater_id)
+VALUES ($value, $ratee_id, $rater_id);
+```
+
+| **Query**       | DELETE01                               |
+| --------------- |:-------------------------------------- |
+| **Description** | Delete aution |
+| **Frequency**   | 100 per month                  |
+
+```sql
+DELETE auction where auction.id = $id;
+```
+
+| **Query**       | DELETE02                              |
+| --------------- |:-------------------------------------- |
+| **Description** | Delete auction image |
+| **Frequency**   | 10 per day                  |
+
+```sql
+DELETE auction_image where auction_image.id = $id;
+```
 
 ### 2. Proposed Indices
 
 #### 2.1. Performance Indices
 
-> Indices proposed to improve performance of the identified queries.  
+Proposed indices to improve performance of the identified queries in the previous section.
 
-| **Index**           | IDX01                                  |
-|---------------------|----------------------------------------|
-| **Related queries** | SELECT01, ...                          |
-| **Relation**        | Relation where the index is applied    |
-| **Attribute**       | Attribute where the index is applied   |
-| **Type**            | B-tree, Hash, GiST or GIN              |
-| **Cardinality**     | Attribute cardinality: low/medium/high |
-| **Clustering**      | Clustering of the index                |
-| **Justification**   | Justification for the proposed index   |
-| `SQL code`          |                                        |
+| **Index**           | IDX01                                                                                                                                                                                                             |
+| ------------------- |:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Related queries** | SELECT05, SELECT06                                                                                                                                                                                                |
+| **Relation**        | bid                                                                                                                                                                                                               |
+| **Attribute**       | auction_id                                                                                                                                                                                                        |
+| **Type**            | Hash                                                                                                                                                                                                              |
+| **Cardinality**     | high                                                                                                                                                                                                              |
+| **Clustering**      | yes                                                                                                                                                                                                               |
+| **Justification**   | Table is very large; QUERY SELECT05 is executed every time an auction's page is oppened, so it needs to be fast; Cardinality is high because each auction has multiple bids; it's a good candidate for clustering. |
+
+```sql
+CREATE INDEX bid_auction_index on bid USING hash(auction_id);
+```
+
+| **Index**           | IDX02                                                                                                                                                                                                             |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Related queries** | SELECT05                                                                                                                                                                                                          |
+| **Relation**        | bid                                                                                                                                                                                                               |
+| **Attribute**       | bidder_id                                                                                                                                                                                                         |
+| **Type**            | Hash                                                                                                                                                                                                              |
+| **Cardinality**     | high                                                                                                                                                                                                              |
+| **Clustering**      | yes                                                                                                                                                                                                               |
+| **Justification**   | Table is very large; QUERY SELECT05 is executed every time an auction's page is oppened, so it needs to be fast; Cardinality is high because each auction has multiple bids; it's a good candidate for clustering. |
+
+```sql
+CREATE INDEX bid_bidder_index on bid USING hash(bidder_id);
+```
+
+| **Index**           | IDX03                                                                                                                                                                                             |
+| ------------------- |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Related queries** | SELECT07                                                                                                                                                                                          |
+| **Relation**        | message                                                                                                                                                                                           |
+| **Attribute**       | thread_id                                                                                                                                                                                         |
+| **Type**            | Hash                                                                                                                                                                                              |
+| **Cardinality**     | medium                                                                                                                                                                                            |
+| **Clustering**      | yes                                                                                                                                                                                               |
+| **Justification**   | QUERY SELECT07 is executed every time a thread is accessed in order to fetch every message; Cardinality is medium because each thread has multiple messages; it's a good candidate for clustering. |
+
+```sql
+CREATE INDEX message_thread_index on message USING hash(thread_id);
+```
+
+| **Index**           | IDX04                                                                                                                                                                                                                                               |
+| ------------------- |:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Related queries** | SELECT08                                                                                                                                                                                                                                            |
+| **Relation**        | auction_image                                                                                                                                                                                                                                       |
+| **Attribute**       | auction_id                                                                                                                                                                                                                                          |
+| **Type**            | Hash                                                                                                                                                                                                                                                |
+| **Cardinality**     | low                                                                                                                                                                                                                                                 |
+| **Clustering**      | yes                                                                                                                                                                                                                                                 |
+| **Justification**   | Images table is ver large; QUERY SELECT08 is executed every time an auction is accessed in order to fetch every image paths; Cardinality is low because each auction only contains a limited number of images; it's a good candidate for clustering. |
+
+```sql
+CREATE INDEX image_auction_index on auction_image USING hash(auction_id);
+```
+
+| **Index**           | IDX05                                                                                                                                                                                                                        |
+| ------------------- |:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Related queries** | SELECT09                                                                                                                                                                                                                     |
+| **Relation**        | bookmarked_auction                                                                                                                                                                                                           |
+| **Attribute**       | member_id                                                                                                                                                                                                                    |
+| **Type**            | Hash                                                                                                                                                                                                                         |
+| **Cardinality**     | medium                                                                                                                                                                                                                       |
+| **Clustering**      | yes                                                                                                                                                                                                                          |
+| **Justification**   | bookmarked_auction table is very large; QUERY SELECT09 is executed every time a user's profile is accessed; Cardinality is medium because each auction can be bookmarked by many users; it's a good candidate for clustering. |
+
+```sql
+CREATE INDEX bookmark_member_index on bookmarked_auction USING hash(member_id);
+```
+
+| **Index**           | IDX06                                                                                                                                                                                                                                                             |
+| ------------------- |:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Related queries** | SELECT10                                                                                                                                                                                                                                                          |
+| **Relation**        | bookmarked_auction                                                                                                                                                                                                                                                |
+| **Attribute**       | auction_id                                                                                                                                                                                                                                                        |
+| **Type**            | Hash                                                                                                                                                                                                                                                              |
+| **Cardinality**     | medium                                                                                                                                                                                                                                                            |
+| **Clustering**      | yes                                                                                                                                                                                                                                                               |
+| **Justification**   | bookmarked_auction table is very large; QUERY SELECT10 is executed every time a notification is sent to each user who has bookmarked an auction; Cardinality is medium because each auction can be bookmarked by many users; it's a good candidate for clustering |
+
+```sql
+CREATE INDEX bookmark_auction_index on bookmarked_auction USING hash(auction_id);
+```
  
 #### 2.2. Full-text Search Indices 
 
-> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.  
+The developed system will provide full-text search features supported by PostgreSQL. 
 
-| **Index**           | IDX01                                |
-|---------------------|--------------------------------------|
-| **Related queries** | SELECT01, ...                        |
-| **Relation**        | Relation where the index is applied  |
-| **Attribute**       | Attribute where the index is applied |
-| **Type**            | B-tree, Hash, GiST or GIN            |
-| **Clustering**      | Clustering of the index              |
-| **Justification**   | Justification for the proposed index |
-| `SQL code`          |                                      |
+Thus, the fields where full-text search will be available and the associated setup (all necessary configurations, indexes definitions and other relevant details) are here specified.
+
+| **Index**           | IDX07                                |
+| ------------------- | ------------------------------------ |
+| **Related queries** | SELECT03                             |
+| **Relation**        | auction, member  |
+| **Attribute**       | title, description, username, name |
+| **Type**            | GIN            |
+| **Clustering**      | no                                   |
+| **Justification**   | To improve the performance and results of full text searches while searching for auctions (alonside their sellers); GIN because it will be accessed very frequently and rarely updated. |
+
+```sql
+CREATE INDEX auction_tsvector_index ON auction USING GIN(ts_search);
+```
+
+
+| **Index**           | IDX08                                |
+| ------------------- | ------------------------------------ |
+| **Related queries** | SELECT03                             |
+| **Relation**        | member  |
+| **Attribute**       | username, name, bio |
+| **Type**            | GIN            |
+| **Clustering**      | no                                   |
+| **Justification**   | To improve the performance and results of full text searches while searching for members;GIN because it will be accessed very frequently and rarely updated. |
+
+```sql
+CREATE INDEX member_tsvector_index ON member USING GIN(ts_search);
+``` 
+
+| **Index**           | IDX09                                 |
+| ------------------- | ------------------------------------- |
+| **Related queries** | Message searches (not included above) |
+| **Relation**        | message                               |
+| **Attribute**       | body                                  |
+| **Type**            | GiST                                  |
+| **Clustering**      | no                                    |
+| **Justification**   | To improve the performance of full text searches while searching for messages; GiST is slower to search but it's faster to create, thus as the insertion rate of messages is high, it's preferrable to have faster creation rather than faster search, as the later is also at a lower rate. |
+
+```sql
+CREATE INDEX message_tsvector_index ON message USING GIST(ts_search);
+```
+
 
 ### 3. Triggers
  
-> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.  
+User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server.
 
 | **Trigger**     | TRIGGER01                                                                 |
 | --------------- | ------------------------------------------------------------------------- |
 | **Description** | There must not exist an Admin with the same username or email as a Member |
-| `SQL code`      |                                                                           |
 
 ```sql
+DROP FUNCTION IF EXISTS admin_member_identity CASCADE;
 CREATE FUNCTION admin_member_identity() RETURNS TRIGGER AS 
 $BODY$
 BEGIN
-    IF EXISTS (SELECT * FROM admin WHERE NEW.username = id_user) THEN
-        RAISE EXCEPTION 'There must not exist an Admin with the same username or email as a Member.';
+    IF EXISTS (SELECT username FROM member WHERE NEW.username = member.username) THEN
+        RAISE EXCEPTION 'There must not exist an Admin with the same username as a Member.';
     END IF;
+    RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS admin_member_identity on admin CASCADE;
 CREATE TRIGGER admin_member_identity
     BEFORE INSERT OR UPDATE ON admin 
     FOR EACH ROW 
     EXECUTE PROCEDURE admin_member_identity();
+
 ```
 
 | **Trigger**     | TRIGGER02                                                                 |
 | --------------- | ------------------------------------------------------------------------- |
 | **Description** | There must not exist a Member with the same username or email as an Admin |
-| `SQL code`      |                                                                           |
 
 ```sql=
+DROP FUNCTION IF EXISTS member_admin_identity CASCADE;
 CREATE FUNCTION member_admin_identity() RETURNS TRIGGER AS 
 $BODY$
 BEGIN
-    IF EXISTS (SELECT * FROM admin WHERE NEW.username = id_user) THEN
-        RAISE EXCEPTION 'There must not exist a Member with the same username or email as an Admin.';
+    IF EXISTS (SELECT username FROM admin WHERE NEW.username = admin.username) THEN
+        RAISE EXCEPTION 'There must not exist a Member with the same username as an Admin.';
     END IF;
+    RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
 
-CREATE TRIGGER admin_member_identity
-    BEFORE INSERT OR UPDATE ON admin 
+DROP TRIGGER IF EXISTS member_admin_identity on member CASCADE;
+CREATE TRIGGER member_admin_identity
+    BEFORE INSERT OR UPDATE ON member 
     FOR EACH ROW 
-    EXECUTE PROCEDURE admin_member_identity();
+    EXECUTE PROCEDURE member_admin_identity();
+
 ```
 
 | **Trigger**     | TRIGGER03                                                                                 |
 | --------------- | ----------------------------------------------------------------------------------------- |
 | **Description** | A message's author must be a participant in the thread to which the message is being sent |
-| `SQL code`      |                                                                                           |
 
 ```sql
+DROP FUNCTION IF EXISTS message_sent CASCADE;
 CREATE FUNCTION message_sent() RETURNS TRIGGER AS
 $BODY$
 BEGIN
     IF NOT EXISTS (
         SELECT participant_id 
         FROM message_thread_participant 
-        WHERE NEW.sender_id = participant_id AND NEW.thread_id = message_thread.id
+        WHERE NEW.sender_id = message_thread_participant.participant_id AND NEW.thread_id = message_thread_participant.thread_id
     ) THEN
         RAISE EXCEPTION 'A message''s author must be a participant in the thread to which the message is being sent.';
     END IF;
@@ -632,113 +906,163 @@ END
 $BODY$
 LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS message_sent on message CASCADE;
 CREATE TRIGGER message_sent
     BEFORE INSERT ON message
     FOR EACH ROW
     EXECUTE PROCEDURE message_sent();
+
 ```
 
 | **Trigger**     | TRIGGER04                                             |
 | --------------- | ----------------------------------------------------- |
 | **Description** | A member cannot bid on an auction they created (BR01) |
-| `SQL code`      |                                                       |
 
 ```sql
+DROP FUNCTION IF EXISTS self_bidding CASCADE;
 CREATE FUNCTION self_bidding() RETURNS TRIGGER AS
 $BODY$
 BEGIN
-    IF EXISTS (SELECT * FROM bid NATURAL JOIN auction WHERE NEW.bidder_id = auction.seller_id) THEN
-        RAISE EXCEPTION 'A member cannot bid on an auction they created.';
+    IF EXISTS (SELECT seller_id FROM auction WHERE NEW.bidder_id = auction.seller_id AND NEW.auction_id = auction.id ) THEN
+        RAISE EXCEPTION 'A member cannot bid in their own auction.';
     END IF;
     RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS self_bidding on bid CASCADE;
 CREATE TRIGGER self_bidding
     BEFORE INSERT ON bid
     FOR EACH ROW 
     EXECUTE PROCEDURE self_bidding();
+
 ```
 
-| **Trigger**     | TRIGGER05                                                                   |
-| --------------- | --------------------------------------------------------------------------- |
-| **Description** | A user can only rate another user after they have had an interaction (BR11) |
-| `SQL code`      |                                                                             |
+| **Trigger**     | TRIGGER05                                        |
+| --------------- | ------------------------------------------------ |
+| **Description** | Set the most recent bid reference on the auction |
 
 ```sql
-CREATE FUNCTION rate_user() RETURNS TRIGGER AS
+DROP FUNCTION IF EXISTS most_recent_bid CASCADE;
+CREATE FUNCTION most_recent_bid() RETURNS TRIGGER AS
 $BODY$
 BEGIN
-    IF NOT EXISTS ( 
-        SELECT * 
-        FROM bid NATURAL JOIN auction 
-        WHERE 
-            (auction.seller_id = NEW.ratee_id AND bid.bidder_id = NEW.rater_id)
-            OR
-            (auction.seller_id = NEW.rater_id AND bid.bidder_id = NEW.ratee_id)
-    ) THEN
-        RAISE EXCEPTION 'A user can only rate another user after they have had an interaction.';
-    END IF;
+    UPDATE auction
+        SET latest_bid = NEW.id
+        WHERE auction.id = NEW.auction_id;
+
+    RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
 
-CREATE TRIGGER rate_user
-    BEFORE INSERT ON rating
+DROP TRIGGER IF EXISTS most_recent_bid on bid CASCADE;
+CREATE TRIGGER most_recent_bid
+    AFTER INSERT ON bid
     FOR EACH ROW
-    EXECUTE PROCEDURE rate_user();
+    EXECUTE PROCEDURE most_recent_bid();
+
 ```
 
-| **Trigger**     | TRIGGER06                                                                     |
-| --------------- | ----------------------------------------------------------------------------- |
-| **Description** | A user can only report another user after they have had an interaction (BR12) |
-| `SQL code`      |                                                                               |
-
-```sql=
-CREATE FUNCTION report_user() RETURNS TRIGGER AS
-$BODY$
-BEGIN
-    IF NOT EXISTS ( 
-        SELECT * 
-        FROM bid NATURAL JOIN auction 
-        WHERE 
-            NEW.reason = 'Fraud'::user_report_reason 
-            AND
-            (auction.seller_id = NEW.reportee_id AND bid.bidder_id = NEW.reporter_id)
-    ) THEN
-        RAISE EXCEPTION 'A user can only report another user after they have had an interaction.';
-    END IF;
-END
-$BODY$
-LANGUAGE plpgsql;
-
-CREATE TRIGGER report_user
-    BEFORE INSERT ON user_report
-    FOR EACH ROW
-    EXECUTE PROCEDURE report_user();
-```
-
-| **Trigger**     | TRIGGER07                                                               |
+| **Trigger**     | TRIGGER06                                                               |
 | --------------- | ----------------------------------------------------------------------- |
 | **Description** | Whenever a user rates another, its rating must be automatically updated |
-| `SQL code`      |                                                                         |
 
 ```sql
-CREATE FUNCTION update_rating() RETURNS TRIGGER AS
+DROP FUNCTION IF EXISTS update_rating_insert CASCADE;
+CREATE FUNCTION update_rating_insert() RETURNS TRIGGER AS
 $BODY$
 BEGIN
     UPDATE member
-    SET rating = rating + NEW.value
-    WHERE member.id = NEW.ratee_id;
+        SET rating = rating + NEW.value
+        WHERE member.id = NEW.ratee_id;
+    RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
 
-CREATE TRIGGER update_rating
-    AFTER INSERT ON rating 
+DROP TRIGGER IF EXISTS update_rating_insert on rating CASCADE;
+CREATE TRIGGER update_rating_insert
+    AFTER INSERT ON rating
     FOR EACH ROW
-    EXECUTE PROCEDURE update_rating()
+    EXECUTE PROCEDURE update_rating_insert();
+
+DROP FUNCTION IF EXISTS update_rating_update CASCADE;
+CREATE FUNCTION update_rating_update() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    UPDATE member
+        SET rating = rating - OLD.value + NEW.value
+        WHERE member.id = NEW.ratee_id;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS update_rating_update on rating CASCADE;
+CREATE TRIGGER update_rating_update
+    AFTER UPDATE ON rating
+    FOR EACH ROW
+    EXECUTE PROCEDURE update_rating_update();
+
+
+DROP FUNCTION IF EXISTS update_rating_delete CASCADE;
+CREATE FUNCTION update_rating_delete() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    UPDATE member
+        SET rating = rating - OLD.value
+        WHERE member.id = OLD.ratee_id;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS update_rating_delete on rating CASCADE;
+CREATE TRIGGER update_rating_delete
+    AFTER DELETE ON rating
+    FOR EACH ROW
+    EXECUTE PROCEDURE update_rating_delete();
+
+```
+
+| **Trigger**     | TRIGGER07                                                                                                                           |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **Description** | When a new auction is created, a *Created Auction* notification is generated for each user that is following that auction's creator |
+
+```sql
+DROP FUNCTION IF EXISTS created_auction_notification CASCADE;
+CREATE FUNCTION created_auction_notification() RETURNS TRIGGER AS
+$BODY$
+DECLARE temprow RECORD;
+DECLARE notif_id INTEGER;
+BEGIN
+	FOR temprow IN
+        (SELECT follower_id 
+		    FROM follow
+                INNER JOIN auction ON follow.followed_id = auction.seller_id
+		    WHERE follow.followed_id = NEW.seller_id)
+    LOOP
+		INSERT INTO notification (type, member_id)
+			VALUES ('Created Auction', temprow.follower_id)
+			RETURNING id INTO notif_id;
+
+		INSERT INTO auction_notification (notification_id, auction_id)
+		VALUES (notif_id, NEW.id);
+    END LOOP;
+
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS created_auction_notification on auction CASCADE;
+CREATE TRIGGER created_auction_notification
+    AFTER INSERT ON auction
+    FOR EACH ROW
+    EXECUTE PROCEDURE created_auction_notification();
+
 ```
 
 | **Trigger**     | TRIGGER08                                                                                                                           |
@@ -750,369 +1074,371 @@ CREATE TRIGGER update_rating
 DROP FUNCTION IF EXISTS created_auction_notification CASCADE;
 CREATE FUNCTION created_auction_notification() RETURNS TRIGGER AS
 $BODY$
-DECLARE 
-	temprow RECORD;
+DECLARE temprow RECORD;
+DECLARE notif_id INTEGER;
 BEGIN
 	FOR temprow IN
-        SELECT member_id 
-		FROM auction NATURAL JOIN member
-		WHERE seller_id = NEW.seller_id
+        (SELECT follower_id 
+		    FROM follow
+                INNER JOIN auction ON follow.followed_id = auction.seller_id
+		    WHERE follow.followed_id = NEW.seller_id)
     LOOP
-        WITH notification_id AS (
-			INSERT INTO notification (notification_type, member_id)
-			VALUES ('Created Auction'::NotificationType, NEW.seller_id)
-			RETURNING id 
-		)
+		INSERT INTO notification (type, member_id)
+			VALUES ('Created Auction', temprow.follower_id)
+			RETURNING id INTO notif_id;
 
-		INSERT INTO auction_notification (notification_id, member_id)
-		VALUES (notification_id, member_id);
-    END LOOP;	
+		INSERT INTO auction_notification (notification_id, auction_id)
+		VALUES (notif_id, NEW.id);
+    END LOOP;
+
+	RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS created_auction_notification on auction CASCADE;
 CREATE TRIGGER created_auction_notification
     AFTER INSERT ON auction
     FOR EACH ROW
-    EXECUTE PROCEDURE created_auction_notification()
+    EXECUTE PROCEDURE created_auction_notification();
 ```
 
-| **Trigger**     | TRIGGER09                                                                                                          |
+| **Trigger**     | TRIGGER10                                                                                                          |
 | --------------- | ------------------------------------------------------------------------------------------------------------------ |
 | **Description** | When a user is outbidded in an auction they bidded on, an *Auction Outbid* notification is generated for that user |
-| `SQL code`      |                                                                                                                    |
 
 ```sql
 DROP FUNCTION IF EXISTS auction_outbid_notification CASCADE;
 CREATE FUNCTION auction_outbid_notification() RETURNS TRIGGER AS
 $BODY$
-DECLARE 
-	temprow RECORD;
+DECLARE notif_id INTEGER;
+DECLARE member_id INTEGER;
 BEGIN
-	FOR temprow IN
-        SELECT bidder_id, value 
-		FROM bid
-		WHERE id = NEW.id
-    LOOP
-		IF NEW.value > temprow.value AND NEW.bidder_id <> temprow.bidder_id THEN
-			WITH notification_id AS (
-				INSERT INTO notification (notification_type, member_id)
-				VALUES ('Auction Outbid'::NotificationType, NEW.seller_id)
-				RETURNING id 
-			)
-
-			INSERT INTO auction_notification (notification_id, member_id)
-			VALUES (notification_id, temprow.bidder_id);
-		END IF;
-    END LOOP;	
+    SELECT bidder_id INTO member_id
+        FROM bid
+        WHERE bid.auction_id = NEW.auction_id
+            AND bid.bidder_id != NEW.bidder_id
+            AND "date" = (
+                SELECT MAX("date")
+                    FROM bid
+                        WHERE bid.auction_id = NEW.auction_id
+                        AND bid.bidder_id != NEW.bidder_id
+                );
+    IF member_id IS NOT NULL THEN
+		INSERT INTO notification(type, member_id)
+			VALUES ('Auction Outbid', member_id)
+            RETURNING id INTO notif_id;
+        INSERT INTO auction_notification(notification_id, auction_id)
+            VALUES (notif_id, NEW.auction_id);
+    END IF;
+	
+	RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS auction_outbid_notification on bid CASCADE;
 CREATE TRIGGER auction_outbid_notification
     AFTER INSERT ON bid
     FOR EACH ROW
-    EXECUTE PROCEDURE auction_outbid_notification()
+    EXECUTE PROCEDURE auction_outbid_notification();
 ```
 
-TODO: Create trigger to change auction's state
-
-| **Trigger**     | TRIGGER10                                                                                               |
+| **Trigger**     | TRIGGER11                                                                                               |
 | --------------- | ------------------------------------------------------------------------------------------------------- |
 | **Description** | When a user's bookmarked auction starts, a *Bookmarked Auction* notification is generated for that user |
-| `SQL code`      |                                                                                                         |
 
 ```sql
+DROP FUNCTION IF EXISTS bookmarked_auction_notification CASCADE;
+CREATE FUNCTION bookmarked_auction_notification() RETURNS TRIGGER AS
+$BODY$
+DECLARE 
+	temprow RECORD;
+BEGIN
+	FOR temprow IN
+        SELECT member_id
+		FROM bookmarked_auction
+		WHERE auction_id = NEW.id
+    LOOP
+		IF NEW.status = "Open" AND OLD.status = "Scheduled" THEN
+			WITH notification_id AS (
+				INSERT INTO notification (type, member_id)
+				VALUES ('Bookmarked Auction', temprow.member_id)
+				RETURNING id 
+			)
 
+			INSERT INTO auction_notification (notification_id, auction_id)
+				VALUES (notification_id, NEW.id);
+		END IF;
+	END LOOP;
+
+	RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS bookmarked_auction_notification on auction CASCADE;
+CREATE TRIGGER bookmarked_auction_notification
+	AFTER UPDATE ON auction
+	FOR EACH ROW
+	EXECUTE PROCEDURE bookmarked_auction_notification();
 ```
 
-| **Trigger**     | TRIGGER11                                                                                        |
+| **Trigger**     | TRIGGER12                                                                                        |
 | --------------- | ------------------------------------------------------------------------------------------------ |
 | **Description** | When a user receives a new follower, an *User Followed* notification is generated for that user |
-| `SQL code`      |                                                                                                  |
 
 ```sql
 DROP FUNCTION IF EXISTS user_followed_notification CASCADE;
 CREATE FUNCTION user_followed_notification() RETURNS TRIGGER AS
 $BODY$
+DECLARE notif_id INTEGER;
 BEGIN
-	WITH notification_id AS (
-		INSERT INTO notification (notification_type, member_id)
-		VALUES ('User Followed'::NotificationType, NEW.followed_id)
-		RETURNING id 
-	)
+	INSERT INTO notification (type, member_id)
+		VALUES ('User Followed', NEW.followed_id)
+		RETURNING id INTO notif_id;
 
 	INSERT INTO user_notification (notification_id, member_id)
-	VALUES (notification_id, NEW.follower_id);
+		VALUES (notif_id, NEW.follower_id);
+
+	RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS user_followed_notification on follow CASCADE;
 CREATE TRIGGER user_followed_notification 
     AFTER INSERT ON follow
     FOR EACH ROW
-    EXECUTE PROCEDURE user_followed_notification()
+	EXECUTE PROCEDURE user_followed_notification();
 ```
 
-| **Trigger**     | TRIGGER12                                                                                        |
+| **Trigger**     | TRIGGER13                                                                                        |
 | --------------- | ------------------------------------------------------------------------------------------------ |
 | **Description** | When a user receives a new message, a *Message Received* notification is generated for that user |
-| `SQL code`      |                                                                                                  |
 
 ```sql
 DROP FUNCTION IF EXISTS message_received_notification CASCADE;
 CREATE FUNCTION message_received_notification() RETURNS TRIGGER AS
 $BODY$
-DECLARE 
-	temprow RECORD;
+DECLARE temprow RECORD;
+DECLARE notif_id INTEGER;
 BEGIN
 	FOR temprow IN
-        SELECT participant_id, value 
+        SELECT participant_id 
 		FROM message_thread_participant
 		WHERE thread_id = NEW.thread_id
     LOOP
 		IF NEW.sender_id <> temprow.participant_id THEN
-			WITH notification_id AS (
-				INSERT INTO notification (notification_type, member_id)
-				VALUES ('Message Received'::NotificationType, temprow.participant_id)
-				RETURNING id 
-			)
+			INSERT INTO notification (type, member_id)
+				VALUES ('Message Received', temprow.participant_id)
+				RETURNING id INTO notif_id; 
 
 			INSERT INTO message_notification (notification_id, message_id)
-			VALUES (notification_id, NEW.id);
+			VALUES (notif_id, NEW.id);
 		END IF;
 	END LOOP;
+
+	RETURN NEW;
 END
 $BODY$
 LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS message_received_notification on message CASCADE;
 CREATE TRIGGER message_received_notification 
     AFTER INSERT ON message
     FOR EACH ROW
-    EXECUTE PROCEDURE message_received_notification()
+    EXECUTE PROCEDURE message_received_notification();
+```
+
+| **Trigger**     | TRIGGER14                       |
+| --------------- | ------------------------------- |
+| **Description** | Pre-calculate Auction TS vector |
+
+```sql
+DROP FUNCTION IF EXISTS auction_tsvector CASCADE;
+CREATE FUNCTION auction_tsvector() RETURNS TRIGGER AS 
+$BODY$
+DECLARE member_username TEXT;
+DECLARE member_name TEXT;
+BEGIN
+    IF TG_OP = 'UPDATE' THEN
+        IF OLD.title = NEW.title AND OLD.description = NEW.description THEN
+            RETURN NEW;
+        END IF;
+    END IF;
+
+    SELECT member.username, member.name
+        INTO member_username, member_name
+        FROM member
+        WHERE member.id = NEW.seller_id;
+
+    NEW.ts_search =
+        setweight(to_tsvector('english', coalesce(NEW.title,'')), 'A')    ||
+        setweight(to_tsvector('english', coalesce(NEW.description,'')), 'B')  ||
+        setweight(to_tsvector('english', coalesce(member_username,'')), 'C') ||
+        setweight(to_tsvector('english', coalesce(member_name,'')), 'D');
+
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS auction_tsvector on auction CASCADE;
+CREATE TRIGGER auction_tsvector
+    BEFORE INSERT OR UPDATE ON auction 
+    FOR EACH ROW 
+    EXECUTE PROCEDURE auction_tsvector();
+```
+
+| **Trigger**     | TRIGGER15                      |
+| --------------- | ------------------------------- |
+| **Description** | Pre-calculate Member TS vector |
+
+```sql
+DROP FUNCTION IF EXISTS member_tsvector CASCADE;
+CREATE FUNCTION member_tsvector() RETURNS TRIGGER AS 
+$BODY$
+DECLARE member_username TEXT;
+DECLARE member_name TEXT;
+BEGIN
+    IF TG_OP = 'UPDATE' THEN
+        IF OLD.username <> NEW.username OR OLD.name <> NEW.name OR OLD.bio <> NEW.bio THEN
+            NEW.ts_search =
+                setweight(to_tsvector('english', coalesce(NEW.username,'')), 'A') ||
+                setweight(to_tsvector('english', coalesce(NEW.name,'')), 'B') ||
+                setweight(to_tsvector('english', coalesce(NEW.bio,'')), 'C');
+        END IF;
+        IF OLD.username <> NEW.username OR OLD.name <> NEW.name THEN
+            UPDATE auction
+                SET auction.ts_search =
+                    setweight(to_tsvector('english', coalesce(auction.title,'')), 'A')    ||
+                    setweight(to_tsvector('english', coalesce(auction.description,'')), 'B')  ||
+                    setweight(to_tsvector('english', coalesce(NEW.username,'')), 'C') ||
+                    setweight(to_tsvector('english', coalesce(NEW.name,'')), 'D')
+                WHERE auction.seller_id = NEW.id;
+        END IF;
+    END IF;
+
+    IF TG_OP = 'INSERT' THEN
+        NEW.ts_search =
+            setweight(to_tsvector('english', coalesce(NEW.username,'')), 'A') ||
+            setweight(to_tsvector('english', coalesce(NEW.name,'')), 'B') ||
+            setweight(to_tsvector('english', coalesce(NEW.bio,'')), 'C');
+    END IF;
+
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS member_tsvector on member CASCADE;
+CREATE TRIGGER member_tsvector
+    BEFORE INSERT OR UPDATE ON member 
+    FOR EACH ROW 
+    EXECUTE PROCEDURE member_tsvector();
+```
+
+| **Trigger**     | TRIGGER16                       |
+| --------------- | ------------------------------- |
+| **Description** | Pre-calculate Message TS vector |
+
+```sql
+DROP FUNCTION IF EXISTS message_tsvector CASCADE;
+CREATE FUNCTION message_tsvector() RETURNS TRIGGER AS 
+$BODY$
+DECLARE member_username TEXT;
+DECLARE member_name TEXT;
+BEGIN
+    IF TG_OP = 'UPDATE' THEN
+        IF OLD.body = NEW.body THEN
+            RETURN NEW;
+        END IF;
+    END IF;
+
+    NEW.ts_search = setweight(to_tsvector('english', coalesce(NEW.body,'')), 'A');
+
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS message_tsvector on message CASCADE;
+CREATE TRIGGER message_tsvector
+    BEFORE INSERT OR UPDATE ON message 
+    FOR EACH ROW 
+    EXECUTE PROCEDURE message_tsvector();
 ```
 
 ### 4. Transactions
  
-> Transactions needed to assure the integrity of the data.  
+Transactions needed to assure the integrity of the data.
 
-| SQL Reference       | Transaction Name                    |
-|---------------------|-------------------------------------|
-| Justification       | Justification for the transaction.  |
-| Isolation level     | Isolation level of the transaction. |
-| `Complete SQL Code` |                                     |
+| T01             | Place Auction Bid                                                                                                                                                                                                                                                |
+| --------------- |:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Justification   | If an error occurs during the insertion of a new bid, a ROLLBACK is called in order to prevent the removal of funds from the bidder. The isolation level is REPEATABLE READ, because a concurrent insertion in the bid's table could lead to data inconsistency. |
+| Isolation level | REPEATABLE READ                                                                                                                                                                                                                                                  |
 
-### 5. Views
+```sql
+BEGIN TRANSACTION;
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
 
-TODO: Falar da materialized view para os featured auctions
+-- update member credit
+UPDATE member SET credit = credit - $value WHERE id = $bidder_id;
+
+-- insert bid 
+INSERT INTO bid(value, "date", auction_id, bidder_id);
+VALUES ($value, $date, $auction_id, $bidder_id);
+
+COMMIT;
+```
+
+| T02             | Get an auction's bid history and highest bid                                                                                                                                                                                                |
+|:--------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Justification   | During this transaction new bids can be introduced in the bid's table, leading to the retrieval of different values on both selects  resulting in a Phantom read. The isolation level is SERIALIZED READ ONLY because it only uses SELECTs. |
+| Isolation level | SERIALIZED READ ONLY                                                                                                                                                                                                                        |
+
+```sql
+BEGIN TRANSACTION;
+SET TRANSACTION SERIALIZED READ ONLY;
+
+-- fetch bid history for a given auction
+SELECT member.username as username, bid.value as value, bid.date as "date"
+	FROM bid 
+	INNER JOIN member 
+	ON member.id = bid.bidder_id AND bid.auction_id = $auction_id
+	ORDER BY value DESC LIMIT 10;
+
+-- get highest bid for a given auction
+SELECT bid.value as value
+	FROM bid
+	WHERE auction.id = bid.auction_id
+	ORDER BY value DESC LIMIT 1;
+
+COMMIT;
+```
+
 
 ### Annex A. SQL Code
  
-> The database script must also include the SQL to populate a database with test data with an amount of tuples suitable for testing and with plausible values for the fields of the database.  
-> This code should also be included in the group's git repository as an SQL script, and a link include here.  
-
 #### A.1. Database schema
 
-```sql
-DROP TYPE IF EXISTS auction_category;
-DROP TYPE IF EXISTS auction_status;
-DROP TYPE IF EXISTS auction_report_reason;
-DROP TYPE IF EXISTS user_report_reason;
-DROP TYPE IF EXISTS notification_type;
-
-DROP TABLE IF EXISTS member;
-DROP TABLE IF EXISTS auction;
-DROP TABLE IF EXISTS follow;
-DROP TABLE IF EXISTS bid;
-DROP TABLE IF EXISTS message_thread;
-DROP TABLE IF EXISTS message_thread_participant;
-DROP TABLE IF EXISTS message;
-DROP TABLE IF EXISTS auction_report;
-DROP TABLE IF EXISTS user_report;
-DROP TABLE IF EXISTS rating;
-DROP TABLE IF EXISTS admin;
-DROP TABLE IF EXISTS bookmarked_auction;
-DROP TABLE IF EXISTS notification;
-DROP TABLE IF EXISTS auction_notification;
-DROP TABLE IF EXISTS user_notification;
-DROP TABLE IF EXISTS message_notification;
-DROP TABLE IF EXISTS auction_image;
-
--- Types
-
-CREATE TYPE auction_category AS ENUM ( 'Games', 'Software', 'E-Books', 'Skins', 'Music', 'Others' );
-
-CREATE TYPE auction_status AS ENUM ( 'Active', 'Closed', 'Scheduled', 'Canceled', 'Frozen', 'Terminated' );
-
-CREATE TYPE auction_report_reason AS ENUM ( 'Fraudalent Auction', 'Improper product pictures', 'Improper auction title', 'Other' );
-
-CREATE TYPE user_report_reason AS ENUM ( 'Fraud', 'Improper profile image', 'Improper username', 'Other' );
-
-CREATE TYPE notification_type AS ENUM ( 'User Followed', 'Message Received', 'Created Auction', 'Auction Outbid', 'Bookmarked Auction' );
-
--- Tables
-
-CREATE TABLE member (
-	id 									SERIAL PRIMARY KEY,
-	username 							TEXT UNIQUE,
-	email								TEXT UNIQUE,
-	password							TEXT,
-	name								TEXT,
-	bio									TEXT,
-	joined								TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
-	credit								MONEY NOT NULL CONSTRAINT credit_ck CHECK (credit >= 0::MONEY),
-	profile_picture						TEXT,
-	rating								INTEGER DEFAULT 0 NOT NULL,
-	data_consent						BOOLEAN DEFAULT FALSE NOT NULL,
-	notifications 						BOOLEAN DEFAULT TRUE NOT NULL,
-	outbid_notifications 				BOOLEAN DEFAULT TRUE NOT NULL,
-	start_auction_notifications 		BOOLEAN DEFAULT TRUE NOT NULL,
-	followed_user_activity 				BOOLEAN DEFAULT TRUE NOT NULL,
-	bid_permission 						BOOLEAN DEFAULT TRUE NOT NULL,
-	sell_permission 					BOOLEAN DEFAULT TRUE NOT NULL,
-	banned 								BOOLEAN DEFAULT FALSE NOT NULL
-);
-
-CREATE TABLE auction (
-	id							SERIAL PRIMARY KEY,
-	title						TEXT NOT NULL,
-	description			    	TEXT NOT NULL,
-	starting_bid				MONEY NOT NULL CONSTRAINT starting_bid_ck CHECK (starting_bid >= 0::MONEY),
-	increment_fixed				MONEY CONSTRAINT increment_fixed_ck CHECK (increment_fixed IS NULL OR increment_fixed > 0::MONEY),
-	increment_percent			REAL CONSTRAINT increment_percent_ck CHECK (increment_percent IS NULL OR (increment_percent > 0 AND increment_percent <= 0.5)),
-	start_date					TIMESTAMP WITH TIME ZONE NOT NULL,
-	end_date					TIMESTAMP WITH TIME ZONE NOT NULL,
-	status						auction_status NOT NULL,
-	category					auction_category NOT NULL,
-	nsfw						BOOLEAN NOT NULL DEFAULT FALSE,
-	seller_id					INTEGER REFERENCES member(id) NOT NULL,	
-	average_increment			MONEY DEFAULT 0 NOT NULL, 
-	CONSTRAINT increment_xor_ck 	CHECK ((increment_fixed IS NULL AND increment_percent IS NOT NULL) OR (increment_fixed IS NOT NULL AND increment_percent IS NULL)),
-	CONSTRAINT dates_ck 		CHECK (end_date < start_date)
-);
-
-CREATE TABLE follow (       
-	follower_id                INTEGER REFERENCES member(id) NOT NULL,
-	followed_id                INTEGER REFERENCES member(id) NOT NULL,
-	CONSTRAINT member_ck CHECK (follower_id != followed_id),
-	PRIMARY KEY (follower_id, followed_id)
-);
-
-CREATE TABLE bid (
-    id						SERIAL PRIMARY KEY,
-    value					MONEY NOT NULL CONSTRAINT value CHECK (value >= 0::MONEY),
-    "date"					TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
-    auction_id				INTEGER REFERENCES auction(id) NOT NULL,
-	bidder_id 				INTEGER REFERENCES member(id) NOT NULL
-);
-
-CREATE TABLE message_thread (
-	id 				SERIAL PRIMARY KEY,
-	topic			TEXT
-);
-
-CREATE TABLE message_thread_participant (
-	thread_id			INTEGER REFERENCES message_thread(id) NOT NULL,
-	participant_id		INTEGER REFERENCES member(id) NOT NULL,
-	PRIMARY KEY (thread_id, participant_id)
-);
-
-CREATE TABLE message (
-	id                     SERIAL PRIMARY KEY,
-	body                   TEXT NOT NULL,
-	thread_id	           INTEGER REFERENCES message_thread(id) NOT NULL,
-	sender_id              INTEGER REFERENCES member(id) NOT NULL,
-	"timestamp"            TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL
-);
-
-CREATE TABLE auction_report (
-	id					    SERIAL PRIMARY KEY,
-	reason                  auction_report_reason NOT NULL,
-	description             TEXT,
-	"timestamp"             TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
-	reporter_id             INTEGER REFERENCES member(id) NOT NULL,
-	reported_id     		INTEGER REFERENCES auction(id) NOT NULL
-);
-
-CREATE TABLE user_report (
-	id					SERIAL PRIMARY KEY,
-	reason				user_report_reason NOT NULL,
-	description			TEXT,
-	"timestamp"			TIMESTAMP WITH TIME ZONE DEFAULT now() NOT NULL,
-	reporter_id			INTEGER REFERENCES member(id) NOT NULL,
-	reported_id			INTEGER REFERENCES member(id) NOT NULL,
-	CONSTRAINT same_user_ck CHECK (reporter_id != reported_id)
-);
-
-CREATE TABLE rating (
-	value                INTEGER NOT NULL,
-	ratee_id             INTEGER REFERENCES MEMBER(id) NOT NULL,
-	rater_id             INTEGER REFERENCES MEMBER(id) NOT NULL,
-	CONSTRAINT value_ck CHECK (value = -1 OR value = 1),
-	CONSTRAINT member_ck CHECK (ratee_id != rater_id),
-	PRIMARY KEY (rater_id, ratee_id)
-);
-
-CREATE TABLE admin (
-	id			SERIAL PRIMARY KEY,
-	username	TEXT UNIQUE,
-	email		TEXT UNIQUE,
-	password	TEXT
-);
-
-CREATE TABLE bookmarked_auction (
-	auction_id       INTEGER REFERENCES auction(id) NOT NULL,
-	member_id        INTEGER REFERENCES member(id) NOT NULL,
-	PRIMARY KEY (auction_id, member_id)
-);
-
-CREATE TABLE notification (
-	id              SERIAL PRIMARY KEY,
-	type            notification_type NOT NULL,
-	time            TIMESTAMP NOT NULL,
-	read            BOOLEAN NOT NULL DEFAULT FALSE,
-	member_id       INTEGER REFERENCES member(id)
-);
-
-CREATE TABLE auction_notification (
-	notification_id 	INTEGER REFERENCES notification(id),
-	auction_id 			INTEGER REFERENCES auction(id),
-	PRIMARY KEY (notification_id, auction_id)
-);
-
-CREATE TABLE user_notification (
-	notification_id      INTEGER REFERENCES notification(id),
-	member_id            INTEGER REFERENCES member(id),
-	PRIMARY KEY (notification_id, member_id)
-);
-
-CREATE TABLE message_notification (
-	notification_id      INTEGER REFERENCES notification(id),
-	message_id           INTEGER REFERENCES message(id),
-	PRIMARY KEY (notification_id, message_id)
-);
-
-CREATE TABLE auction_image (
-	id 					SERIAL PRIMARY KEY,
-	auction_id			INTEGER REFERENCES auction(id) NOT NULL,
-	url					TEXT NOT NULL
-);
-```  
+The SQL code for the database schema, triggers, indexes and functions can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/blob/development/database/init.sql).
 
 #### A.2. Database population
 
----
+The SQL code to populate the database can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/blob/development/database/population/example.sql).
 
+---
 
 ## Revision history
 
 Changes made to the first submission:
-1. Item 1
-1. ..
+- None so far
 
 ***
 
-GROUP2112, 30/03/2021
+GROUP2112, 19/04/2021
 
 * Eduardo Correia, up201806433@fe.up.pt 
 * Ivo Saavedra, up201707093@fe.up.pt
