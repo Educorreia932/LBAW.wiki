@@ -14,7 +14,7 @@ UML class diagram containing the classes, associations, multiplicity and roles.
 
 For each class, the attributes, associations and constraints are included in the class diagram.
 
-![Class diagram](A4/A4.png)
+![Class diagram](A4/A4.svg)
 
 ### 2. Additional Business Rules
 
@@ -432,22 +432,22 @@ Estimate of tuples at each relation.
 
 | **Relation reference** | **Relation Name**    | **Order of magnitude** | **Estimated growth (per day)** |
 |:---------------------- |:-------------------- |:---------------------- |:------------------------------ |
-| R01                    | auction              | 100k                   | +100                           |
-| R02                    | member               | 10k                    | +10                            |
-| R03                    | follow               | 10k                    | +10                            |
+| R01                    | auction              | 10k                    | +100                           |
+| R02                    | member               | 10k                    | +100                           |
+| R03                    | follow               | 100k                   | +100                           |
 | R04                    | bid                  | 100k                   | +1000                          |
-| R05                    | message              | 1k                     | +100                           |
-| R06                    | message_thread       | 1k                     | +100                           |
+| R05                    | message              | 10k                    | +100                           |
+| R06                    | message_thread       | 1k                     | +10                            |
 | R07                    | auction_report       | 10                     | +1                             |
 | R08                    | user_report          | 10                     | +1                             |
 | R09                    | rating               | 10k                    | +10                            |
 | R10                    | admin                | 10                     | +0                             |
 | R11                    | bookmarked_auction   | 100k                   | +100                           |
-| R12                    | notification         | 10k                    | +100                           |
-| R13                    | auction_notification | 10k                    | +100                           |
+| R12                    | notification         | 100k                   | +1000                          |
+| R13                    | auction_notification | 10k                    | +1000                          |
 | R14                    | user_notification    | 10k                    | +100                           |
 | R15                    | message_notification | 10k                    | +100                           |
-| R16                    | auction_image        | 100k                   | +100                           |
+| R16                    | auction_image        | 10k                    | +100                           |
 
 #### 1.2. Most Frequent Queries
  
