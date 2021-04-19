@@ -14,7 +14,7 @@ UML class diagram containing the classes, associations, multiplicity and roles.
 
 For each class, the attributes, associations and constraints are included in the class diagram.
 
-![Class diagram](A4/A4.svg)
+![Class diagram](A4/A4.png)
 
 ### 2. Additional Business Rules
 
