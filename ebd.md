@@ -2227,7 +2227,7 @@ CREATE TRIGGER member_bid_permission_check
 
 The SQL code to populate the database can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/blob/EBD/database/population/example_populate.sql).
 
-**Note:** Since the population script was too big for us to include here, we decided to leave as an attachment.
+**Note:** Since the population script was too big for us to include here, we decided to leave it as an attachment.
 
 ---
 
