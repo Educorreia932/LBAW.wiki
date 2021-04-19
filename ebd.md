@@ -1510,7 +1510,7 @@ COMMIT;
  
 #### A.1. Database schema
 
-The SQL code for the database schema, triggers, indexes and functions can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/blob/development/database/init.sql).
+The SQL code for the database schema, triggers, indexes and functions can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/blob/EBD/database/init.sql).
 
 ```sql
 DROP TYPE IF EXISTS auction_category CASCADE;
@@ -2225,7 +2225,7 @@ CREATE TRIGGER member_bid_permission_check
 
 #### A.2. Database population
 
-The SQL code to populate the database can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/blob/development/database/population/example.sql).
+The SQL code to populate the database can be found [here](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/blob/EBD/database/population/example_populate.sql).
 
 **Note:** Since the population script was too big for us to include here, we decided to leave as an attachment.
 
