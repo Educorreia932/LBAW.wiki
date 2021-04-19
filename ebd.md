@@ -459,6 +459,7 @@ Most important queries and their frequency.
 | **Frequency**   | 100k per day            |
 
 ```sql
+-- Detailed auction access
 SELECT auction.id, auction.title, auction.description, auction.starting_bid, auction.increment_fixed, auction.increment_percent,
         auction.start_date, auction.end_date, auction.status, auction.nsfw, auction.latest_bid, member.name, member.rating
 FROM auction INNER JOIN member ON auction.seller_id = member.id WHERE auction.id = $auction_id;
@@ -470,6 +471,7 @@ FROM auction INNER JOIN member ON auction.seller_id = member.id WHERE auction.id
 | **Frequency**   | 100k per day           |
 
 ```sql
+-- Recently biddded auctions
 SELECT auction.title, auction.latest_bid, auction.end_date, MAX(bid.value)
 FROM    auction 
         INNER JOIN
@@ -523,6 +525,7 @@ SELECT auction.id, ts_rank(auction.ts_search, plainto_tsquery('english', $text_s
 | **Frequency**   | 10K per day              |
 
 ```sql
+-- User profile information
 SELECT id, username, email, name, bio, joined, credit, rating
     FROM member
     WHERE $username = username;
@@ -543,12 +546,13 @@ SELECT member.username as username, bid.value as value, bid.date as "date"
 ```
 
 
-| **Query**       | SELECT07               |
+| **Query**       | SELECT06               |
 | --------------- |:---------------------- |
 | **Description** | Messages from a thread |
 | **Frequency**   | 10k a day              |
 
 ```sql
+-- Messages from a thread
 SELECT body, message.timestamp, member.name AS sender_name
 	FROM message
         INNER JOIN member ON member.id = message.sender_id
@@ -556,34 +560,37 @@ SELECT body, message.timestamp, member.name AS sender_name
     ORDER BY message.timestamp DESC;
 ```
 
-| **Query**       | SELECT08         |
+| **Query**       | SELECT07         |
 | --------------- |:---------------- |
 | **Description** | Auction's images |
 | **Frequency**   | 100K a day       |
 
 ```sql
+-- Auction's images
 SELECT id
 	FROM auction_image
 	WHERE auction_image.auction_id = $auction_id;
 ```
 
-| **Query**       | SELECT09                 |
+| **Query**       | SELECT08                 |
 | --------------- |:------------------------ |
 | **Description** | User bookmarked auctions |
 | **Frequency**   | 100K a day               |
 
 ```sql
+-- User bookmarked auctions
 SELECT auction_id
     FROM bookmarked_auction
     WHERE bookmarked_auction.member_id = $member_id;
 ```
 
-| **Query**       | SELECT10                        |
+| **Query**       | SELECT09                        |
 | --------------- |:------------------------------- |
 | **Description** | Users who bookmarked an auction |
 | **Frequency**   | 100K a day                      |
 
 ```sql
+-- Users who bookmarked an auction
 SELECT member_id
 	FROM bookmarked_auction
 	WHERE bookmarked_auction.auction_id = $auction_id;
@@ -600,6 +607,7 @@ Most important updates and their frequency.
 | **Frequency**   | 100 per month                  |
 
 ```sql
+-- Edit user information
 UPDATE member
 SET username = $username, email = $email, password = $password, name = $name, bio = $bio
 WHERE id = $id;
@@ -611,6 +619,7 @@ WHERE id = $id;
 | **Frequency**   | 100s per month                  |
 
 ```sql
+-- Edit auction information
 UPDATE auction
 SET title = $tile, description = $description, increment_fixed = $increment_fixed, increment_percent = $increment_percent, start_date = $start_date, end_date = $end_date, category = $category, nsfw = $nsfw;
 WHERE id = $id;
@@ -622,8 +631,9 @@ WHERE id = $id;
 | **Frequency**   | 100s per month                  |
 
 ```sql
-INSERT INTO member (username, email, password, name, bio, joined, profile_picture, data_consent)
-VALUES ($username, $email, $password, $name, $bio, $joined, $profile_picture, $data_consent);
+-- Register new user
+INSERT INTO member (username, email, password, name, bio, joined, data_consent)
+VALUES ($username, $email, $password, $name, $bio, $joined, $data_consent);
 ```
 
 | **Query**       | INSERT02                               |
@@ -632,6 +642,7 @@ VALUES ($username, $email, $password, $name, $bio, $joined, $profile_picture, $d
 | **Frequency**   | 1000s per month                  |
 
 ```sql
+-- Create new auction
 INSERT INTO auction (title, description, starting_bid, increment_fixed, increment_percent, start_date, end_date, status, category, nsfw, seller_id)
 VALUES ($title, $description, $starting_bid, $increment_fixed, $increment_percent, $start_date, $end_date, $status, $category, $nsfw, $seller_id);
 ```
@@ -642,6 +653,7 @@ VALUES ($title, $description, $starting_bid, $increment_fixed, $increment_percen
 | **Frequency**   | 1000 per day                  |
 
 ```sql
+-- Place bid
 INSERT INTO bid (value, "date", auction_id, bidder_id)
 VALUES ($value, $date, $auction_id, $bidder_id);
 ```
@@ -652,6 +664,7 @@ VALUES ($value, $date, $auction_id, $bidder_id);
 | **Frequency**   | 10000 per day                  |
 
 ```sql
+-- Follow user
 INSERT INTO follow (follower_id, followed_id)
 VALUES ($follower_id, $followed_id);
 ```
@@ -662,6 +675,7 @@ VALUES ($follower_id, $followed_id);
 | **Frequency**   | 1000 per day                  |
 
 ```sql
+-- Send a message to another user
 INSERT INTO message (body, thread_id, sender_id, "timestamp")
 VALUES ($body, $thread_id, $sender_id, $timestamp);
 ```
@@ -672,16 +686,18 @@ VALUES ($body, $thread_id, $sender_id, $timestamp);
 | **Frequency**   | 10000 per day                  |
 
 ```sql
+-- Rate user
 INSERT INTO rating (value, ratee_id, rater_id)
 VALUES ($value, $ratee_id, $rater_id);
 ```
 
 | **Query**       | DELETE01                               |
 | --------------- |:-------------------------------------- |
-| **Description** | Delete aution |
+| **Description** | Delete auction |
 | **Frequency**   | 100 per month                  |
 
 ```sql
+-- Delete auction
 DELETE auction where auction.id = $id;
 ```
 
@@ -691,6 +707,7 @@ DELETE auction where auction.id = $id;
 | **Frequency**   | 10 per day                  |
 
 ```sql
+-- Delete auction image
 DELETE auction_image where auction_image.id = $id;
 ```
 
@@ -702,7 +719,7 @@ Proposed indices to improve performance of the identified queries in the previou
 
 | **Index**           | IDX01                                                                                                                                                                                                             |
 | ------------------- |:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Related queries** | SELECT05, SELECT06                                                                                                                                                                                                |
+| **Related queries** | SELECT05                                                                                                                                                                                                |
 | **Relation**        | bid                                                                                                                                                                                                               |
 | **Attribute**       | auction_id                                                                                                                                                                                                        |
 | **Type**            | Hash                                                                                                                                                                                                              |
@@ -730,13 +747,13 @@ CREATE INDEX bid_bidder_index on bid USING hash(bidder_id);
 
 | **Index**           | IDX03                                                                                                                                                                                             |
 | ------------------- |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Related queries** | SELECT07                                                                                                                                                                                          |
+| **Related queries** | SELECT06                                                                                                                                                                                          |
 | **Relation**        | message                                                                                                                                                                                           |
 | **Attribute**       | thread_id                                                                                                                                                                                         |
 | **Type**            | Hash                                                                                                                                                                                              |
 | **Cardinality**     | medium                                                                                                                                                                                            |
 | **Clustering**      | yes                                                                                                                                                                                               |
-| **Justification**   | QUERY SELECT07 is executed every time a thread is accessed in order to fetch every message; Cardinality is medium because each thread has multiple messages; it's a good candidate for clustering. |
+| **Justification**   | QUERY SELECT06 is executed every time a thread is accessed in order to fetch every message; Cardinality is medium because each thread has multiple messages; it's a good candidate for clustering. |
 
 ```sql
 CREATE INDEX message_thread_index on message USING hash(thread_id);
@@ -744,13 +761,13 @@ CREATE INDEX message_thread_index on message USING hash(thread_id);
 
 | **Index**           | IDX04                                                                                                                                                                                                                                               |
 | ------------------- |:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Related queries** | SELECT08                                                                                                                                                                                                                                            |
+| **Related queries** | SELECT07                                                                                                                                                                                                                                            |
 | **Relation**        | auction_image                                                                                                                                                                                                                                       |
 | **Attribute**       | auction_id                                                                                                                                                                                                                                          |
 | **Type**            | Hash                                                                                                                                                                                                                                                |
 | **Cardinality**     | low                                                                                                                                                                                                                                                 |
 | **Clustering**      | yes                                                                                                                                                                                                                                                 |
-| **Justification**   | Images table is ver large; QUERY SELECT08 is executed every time an auction is accessed in order to fetch every image paths; Cardinality is low because each auction only contains a limited number of images; it's a good candidate for clustering. |
+| **Justification**   | Images table is ver large; QUERY SELECT07 is executed every time an auction is accessed in order to fetch every image paths; Cardinality is low because each auction only contains a limited number of images; it's a good candidate for clustering. |
 
 ```sql
 CREATE INDEX image_auction_index on auction_image USING hash(auction_id);
@@ -758,13 +775,13 @@ CREATE INDEX image_auction_index on auction_image USING hash(auction_id);
 
 | **Index**           | IDX05                                                                                                                                                                                                                        |
 | ------------------- |:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Related queries** | SELECT09                                                                                                                                                                                                                     |
+| **Related queries** | SELECT08                                                                                                                                                                                                                     |
 | **Relation**        | bookmarked_auction                                                                                                                                                                                                           |
 | **Attribute**       | member_id                                                                                                                                                                                                                    |
 | **Type**            | Hash                                                                                                                                                                                                                         |
 | **Cardinality**     | medium                                                                                                                                                                                                                       |
 | **Clustering**      | yes                                                                                                                                                                                                                          |
-| **Justification**   | bookmarked_auction table is very large; QUERY SELECT09 is executed every time a user's profile is accessed; Cardinality is medium because each auction can be bookmarked by many users; it's a good candidate for clustering. |
+| **Justification**   | bookmarked_auction table is very large; QUERY SELECT08 is executed every time a user's profile is accessed; Cardinality is medium because each auction can be bookmarked by many users; it's a good candidate for clustering. |
 
 ```sql
 CREATE INDEX bookmark_member_index on bookmarked_auction USING hash(member_id);
@@ -772,13 +789,13 @@ CREATE INDEX bookmark_member_index on bookmarked_auction USING hash(member_id);
 
 | **Index**           | IDX06                                                                                                                                                                                                                                                             |
 | ------------------- |:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Related queries** | SELECT10                                                                                                                                                                                                                                                          |
+| **Related queries** | SELECT09                                                                                                                                                                                                                                                          |
 | **Relation**        | bookmarked_auction                                                                                                                                                                                                                                                |
 | **Attribute**       | auction_id                                                                                                                                                                                                                                                        |
 | **Type**            | Hash                                                                                                                                                                                                                                                              |
 | **Cardinality**     | medium                                                                                                                                                                                                                                                            |
 | **Clustering**      | yes                                                                                                                                                                                                                                                               |
-| **Justification**   | bookmarked_auction table is very large; QUERY SELECT10 is executed every time a notification is sent to each user who has bookmarked an auction; Cardinality is medium because each auction can be bookmarked by many users; it's a good candidate for clustering |
+| **Justification**   | bookmarked_auction table is very large; QUERY SELECT09 is executed every time a notification is sent to each user who has bookmarked an auction; Cardinality is medium because each auction can be bookmarked by many users; it's a good candidate for clustering |
 
 ```sql
 CREATE INDEX bookmark_auction_index on bookmarked_auction USING hash(auction_id);
