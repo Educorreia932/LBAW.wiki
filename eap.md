@@ -53,11 +53,14 @@ Permissions used by each module, necessary to access its data and features.
 
 ### 3. OpenAPI Specification
 
-OpenAPI specification in YAML format to describe the web application's web resources.
+This section includes the complete API specification in OpenAPI (YAML).
 
-Link to the `.yaml` file in the group's repository.
+Additionally there is a link to the OpenAPI YAML file in the group's repository.
 
-Link to the Swagger generated documentation (e.g. `https://app.swaggerhub.com/apis-docs/...`).
+Also included is a link to the Swagger generated documentation (for easy navigation).
+
+[Trade-a-Bid Open API specification in Gitlab repository](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/blob/master/openapi.yaml)
+[Trade-a-Bid Open API specification in Swagger](https://app.swaggerhub.com/apis/lbaw2112/Trade-a-Bid/1.0)
 
 ```yaml
 openapi: 3.0.0
@@ -922,7 +925,9 @@ paths:
 
 ## A8: Vertical prototype
 
-> Brief presentation of the artefact goals.
+The Vertical Prototype includes the implementation of two or more user stories (the simplest) and aims to validate the architecture presented, also serving to gain familiarity with the technologies used in the project.
+
+The implementation is based on the [LBAW Framework](https://git.fe.up.pt/lbaw/template-laravel) and include work on all layers of the architecture of the solution to implement: user interface, business logic and data access. The prototype includes the implementation of pages of visualization, insertion, edition and removal of information; the control of permissions in the access to the implemented pages; and a presentation of error and success messages.
 
 ### 1. Implemented Features
 
@@ -931,8 +936,27 @@ paths:
 > Identify the user stories that were implemented in the prototype.  
 
 | User Story reference | Name                   | Priority                   | Description                   |
-|----------------------|------------------------|----------------------------|-------------------------------|
-| US01                 | Name of the user story | Priority of the user story | Description of the user story |
+| -------------------- | ---------------------- | -------------------------- | ----------------------------- |
+| US001                | See Home               | High                       | As a *User*, I want to access the home page, so I can have a general view of the website|
+| US005      | View auction                  | High     | As a *User*, I want to check auctions' information, so that I'm informed in greater detail about it|
+| US006      | View user profile             | High     | As a *User*, I want to check a user's profile, so that I'm informed about their rating, name, description, and auctions|
+| US007      | See About                     | Medium   | As a *User*, I want to access the About page, so I can see the website's complete description|
+| US010      | See FAQ                       | Low      | As a *User*, I want to access the FAQ, so that I can see the frequently asked questions to clarify common issues|
+| US101      | Sign-up       | High     | As a *Guest*, I want to register a new account, so I can authenticate myself|
+| US102      | Sign-in       | High     | As a *Guest*, I_ want to authenticate into the system, so that I access privileged information and participate in auctions|
+| US207      | Sign-out                          | High     | As an *Authenticated Member*, I want to log out from the system, so that my session is terminated |
+| US208      | Consult bookmarked auctions       | High     | As an *Authenticated Member*, I want to consult my bookmarked auctions, so that I can easily remember what auctions I saved|
+| US210      | Consult auctions history          | High     | As an *Authenticated Member*, I want to consult previous auctions I created, so that I can easily revisit them|
+| US213      | Follow User                       | Medium   | As an *Authenticated Member*, I want to follow a user, so that I can reach their profile easier and stay informed about their auctions                                       |
+| US214      | Unfollow User                     | Medium   | As an *Authenticated Member*, I want to unfollow a user, so that I'm no longer notified about their activity                                                                |
+| US303      | Bookmark add           | High     | As a *Bidder*, I want to add auctions to my bookmarks, so I can easily keep track of their updates           |
+| US304      | Bookmark remove        | High     | As a *Bidder*, I want to remove auctions from my bookmarks, so I can stop keeping track of their updates     |
+| US401      | Create an auction                             | High     | As a *Seller*, I want to create an auction, so that I can sell my product             |
+| US402      | Set base price for auction                    | High     | As a *Seller*, I want to set the base price for an auction, so the product doesn't get lowballed|
+| US403      | Delete auction                                | High     | As a *Seller*, I want to delete an auction, so that it isn't available anymore        |
+| US506      | Sign-out                | High     | As an *Admin*, I want to log out from the system, so that my session is terminated                          |
+
+
 
 ...
 
@@ -940,23 +964,66 @@ paths:
 
 > Identify the web resources that were implemented in the prototype.  
 
-> Module M01: Module Name  
+> Module M01: Module Name
 
-| Web Resource Reference | URL                            |
-|------------------------|--------------------------------|
-| R01: Web resource name | URL to access the web resource |
+| Web Resource Reference      | URL                          |
+| --------------------------- | ---------------------------- | 
+| R101: Login Form            | /login                       |
+| R102: Login Action          | /POST/login                  |
+| R103: Logout                | logout                       | 
+| R104: Register Form         | /register                    |
+| R105: Register Action       | /POST/register               | 
+| R106: View your profile     | /users/me                    | 
+| R201: Create Auction        | /auction/create_auction      | 
+| R202: Create Auction Action | /POST/auction/create_auction | 
+| R203: View an Auction       | /auction/{id}                |
+| R205: Delete an Auction     | /auction/{id}/delete         | 
+| R206: Edit Auction Form     | /auction/{id}/edit           |
+| R207: Edit Auction Action   | /POST/auction/{id}/edit      |
+| R208: Report Auction Form   | /auction{id}/report          |
+| R209: Report Auction Action | /auction/{id}/report         | 
 
-...
 
-> Module M02: Module Name  
+> Module M02: Auctions
 
-...
+| Web Resource Reference      | URL                          |
+| --------------------------- | ---------------------------- | 
+| R201: Create Auction        | /auction/create_auction      | 
+| R202: Create Auction Action | /POST/auction/create_auction | 
+| R203: View an Auction       | /auction/{id}                |
+| R205: Delete an Auction     | /auction/{id}/delete         | 
+| R206: Edit Auction Form     | /auction/{id}/edit           |
+| R207: Edit Auction Action   | /POST/auction/{id}/edit      |
+| R208: Report Auction Form   | /auction{id}/report          |
+| R209: Report Auction Action | /auction/{id}/report         |
+
+
+> Module M03: Auctions
+
+| Web Resource Reference      | URL                          |
+| --------------------------- | ---------------------------- | 
+| R201: Create Auction        | /auction/create_auction      | 
+
+
+
+> Module M04: User Administration and Static pages
+
+| Web Resource Reference      | URL                          |
+| --------------------------- | ---------------------------- | 
+| R301: User Public Profile   | /faq      | 
+| R406: About                 | /about | 
+
 
 ### 2. Prototype
 
-> URL of the prototype plus user credentials necessary to test all features.  
-> Link to the prototype source code in the group's git repository.  
+The prototype is available at http://lbaw2112-piu.lbaw-prod.fe.up.pt/
 
+Credentials:
+
+**Admin user:** admin@fe.up.pt/password 
+**Regular user:** userx@fe.up.pt/password 
+
+The code is available at https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112
 
 ---
 
