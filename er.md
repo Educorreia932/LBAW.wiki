@@ -151,7 +151,7 @@ Table 7: Administrator's user stories
 | BR09       | Auction time limit | The auction duration must be within certain minimal and maximum limits                                                                                                                                                                                                                    |
 | BR10       | Auction overtime   | To prevent auction sniping, when a bid is done the duration of the auction is extended                                                                                                                                                                                                    |
 | BR11       | Rating users       | A user can only rate another user after they have had an interaction                                                                                                                                                                                                                      |
-| BR12       | Reporting users    | A user can only be reported after they have had an interaction                                                                                                                                                                                                                            |
+| BR12       | Reporting users    | A user can report every user he deems inappropriate                                                                                                                                                                                                                            |
 | BR13       | Reporting auctions | A user can report every auction he deems inappropriate                                                                                                                                                                                                                                    |
 
 
@@ -338,6 +338,8 @@ Figure 20: [Settings page](http://lbaw2112-piu.lbaw-prod.fe.up.pt/pages/settings
 ---
 
 ## Revision history
+
+ - BR12 Users can now report anyone without having done any interaction
 
 ***
 

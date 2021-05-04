@@ -98,8 +98,8 @@
 | US403         | Delete auction                                | Auctions                              | Mandatory | **IS**, EC         | 70%   |
 | US213         | Follow User                                   | Users                                 | Important | **TS**             | 100%  |
 | US214         | Unfollow User                                 | Users                                 | Important | **TS**             | 100%  |
-| US013         | Send message                                  | Users                                 | Important | **EC**             | 20%   |
-| US014         | Receive message                               | Users                                 | Important | **EC**             | 20%   |
+| **US013**     | Send message                                  | Users                                 | Important | **EC**             | 20%   |
+| **US014**     | Receive message                               | Users                                 | Important | **EC**             | 20%   |
 | US215         | Consult notifications                         | Authentication and Individual Profile | Important | **EC**, IS         | 0%    |
 | US302         | Notify outbid                                 | Auctions                              | Important | **EC**             | 50%   |
 | US305         | Notify auction opening                        | Auctions                              | Important | **EC**             | 0%    |
