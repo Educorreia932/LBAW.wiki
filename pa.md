@@ -76,35 +76,35 @@
 | US101         | Sign-up                                       | Authentication and Individual Profile | Mandatory | **IS**, EC, TS     | 100%  |
 | US207         | Sign-out                                      | Authentication and Individual Profile | Mandatory | **IS**, EC, TS     | 100%  |
 | US506         | Sign-out (Admin)                              | Administration                        | Mandatory | **IS**, EC, TS     | 50%   |
-| US005         | View auction                                  | Auctions                              | Mandatory | **TS**, EC, IS     | 80%   |
+| US005         | View auction                                  | Auctions                              | Mandatory | **TS**, EC, IS     | 100%  |
 | US401         | Create an auction                             | Auctions                              | Mandatory | **IS**             | 100%  |
 | US404         | Schedule auctions                             | Auctions                              | Mandatory | **IS**             | 100%  |
 | US402         | Set base price for auction                    | Auctions                              | Mandatory | **IS**             | 100%  |
-| US301         | Bid                                           | Auctions                              | Mandatory | **TS**             | 10%   |
+| US301         | Bid                                           | Auctions                              | Mandatory | **TS**             | 100%  |
 | US201         | See Dashboard                                 | Authentication and Individual Profile | Mandatory | **EC**             | 70%   |
 | US208         | Consult bookmarked auctions                   | Auctions                              | Mandatory | **EC**             | 100%  |
 | US209         | Consult bidding history                       | Auctions                              | Mandatory | **EC**             | 100%  |
 | US210         | Consult auctions history                      | Auctions                              | Mandatory | **EC**, IS         | 80%   |
 | US006         | View user profile                             | Users                                 | Mandatory | **TB**             | 50%   |
 | US205         | Rate user                                     | Users                                 | Mandatory | **EC**             | 10%   |
-| US002         | Search by keywords                            | Users and Auctions                    | Mandatory | **IS**             | 20%   |
-| US003         | Filter search results                         | Users and Auctions                    | Mandatory | **IS**             | 20%   |
-| US004         | Sort search results                           | Users and Auctions                    | Important | **IS**             | 20%   |
+| US002         | Search by keywords                            | Users and Auctions                    | Mandatory | **IS**, TS         | 100%  |
+| US003         | Filter search results                         | Users and Auctions                    | Mandatory | **IS**, TS         | 100%  |
+| US004         | Sort search results                           | Users and Auctions                    | Important | **IS**, TS         | 60%   |
 | US203         | Report user                                   | Users                                 | Mandatory | **TB**             | 20%   |
 | US204         | Report auction                                | Auctions                              | Mandatory | **EC**             | 80%   |
-| US012         | View auction bidding history                  | Auctions                              | Mandatory | **EC**, TS         | 100%  |
+| US012         | View auction bidding history                  | Auctions                              | Mandatory | **TS**, EC         | 100%  |
 | US303         | Bookmark add                                  | Auctions                              | Important | **TS**             | 100%  |
 | US304         | Bookmark remove                               | Auctions                              | Important | **TS**             | 100%  |
 | US403         | Delete auction                                | Auctions                              | Mandatory | **IS**, EC         | 70%   |
 | US213         | Follow User                                   | Users                                 | Important | **TS**             | 100%  |
 | US214         | Unfollow User                                 | Users                                 | Important | **TS**             | 100%  |
-| **US013**     | Send message                                  | Users                                 | Important | **EC**             | 20%   |
-| **US014**     | Receive message                               | Users                                 | Important | **EC**             | 20%   |
+| US013         | Send message                                  | Users                                 | Important | **EC**             | 80%   |
+| US014         | Receive message                               | Users                                 | Important | **EC**             | 80%   |
 | US215         | Consult notifications                         | Authentication and Individual Profile | Important | **EC**, IS         | 0%    |
 | US302         | Notify outbid                                 | Auctions                              | Important | **EC**             | 50%   |
 | US305         | Notify auction opening                        | Auctions                              | Important | **EC**             | 0%    |
 | US202         | Edit profile                                  | Authentication and Individual Profile | Mandatory | **TB**             | 60%   |
-| US406         | Edit auction                                  | Authentication and Individual Profile | Important | **EC**, IS         | 80%   |
+| US406         | Edit auction                                  | Authentication and Individual Profile | Important | **EC**, IS, TS     | 80%   |
 | US206         | Delete account                                | Authentication and Individual Profile | Mandatory | **TB**             | 20%   |
 | US011         | View top auctions                             | Other                                 | Important | **TB**             | 20%   |
 | US405         | Get notification about the auctions I created | Auctions                              | Important | **EC**             | 10%   |
@@ -115,7 +115,7 @@
 | US507         | Check reported auctions                       | Administration                        | Important | **EC**             | 20%   |
 | US508         | Check reported users                          | Administration                        | Important | **TB**             | 20%   |
 | US505         | Terminate auction                             | Administration                        | Mandatory | **EC**             | 20%   |
-| US216         | Filter inappropriate auctions                 | Auctions                              | Important | **IS**             | 10%   |
+| US216         | Filter inappropriate auctions                 | Auctions                              | Important | **TS**, IS         | 100%  |
 | US007         | See About                                     | Other                                 | Important | **TS**             | 100%  |
 | US008         | See Contact                                   | Other                                 | Important | **TS**             | 100%  |
 | US010         | See FAQ                                       | Other                                 | Important | **TS**             | 100%  |
@@ -155,12 +155,14 @@ US0013 and US0014 are new User stories US406
 ## Revision history
 
 Changes made to the first submission:
-1. Item 1
-1. ..
+
+- None so far
 
 ***
-GROUP21gg, DD/MM/2021
 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+GROUP2112, 08/05/2021
+
+* Eduardo Correia, up201806433@fe.up.pt
+* Ivo Saavedra, up201707093@fe.up.pt
+* Telmo Baptista, up201806554@fe.up.pt
+* Tiago Silva, up201806516@fe.up.pt
