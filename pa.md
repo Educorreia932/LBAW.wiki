@@ -82,6 +82,7 @@
 | US402         | Set base price for auction                    | Auctions                              | Mandatory | **IS**             | 100%  |
 | US301         | Bid                                           | Auctions                              | Mandatory | **TS**             | 100%  |
 | US201         | See Dashboard                                 | Authentication and Individual Profile | Mandatory | **EC**             | 70%   |
+| US202         | Edit profile                                  | Authentication and Individual Profile | Mandatory | **TB**             | 90%   |
 | US208         | Consult bookmarked auctions                   | Auctions                              | Mandatory | **EC**             | 100%  |
 | US209         | Consult bidding history                       | Auctions                              | Mandatory | **EC**             | 100%  |
 | US210         | Consult auctions history                      | Auctions                              | Mandatory | **EC**, IS         | 80%   |
@@ -103,7 +104,6 @@
 | US215         | Consult notifications                         | Authentication and Individual Profile | Important | **EC**, IS         | 0%    |
 | US302         | Notify outbid                                 | Auctions                              | Important | **EC**             | 50%   |
 | US305         | Notify auction opening                        | Auctions                              | Important | **EC**             | 0%    |
-| US202         | Edit profile                                  | Authentication and Individual Profile | Mandatory | **TB**             | 60%   |
 | US406         | Edit auction                                  | Authentication and Individual Profile | Important | **EC**, IS, TS     | 80%   |
 | US206         | Delete account                                | Authentication and Individual Profile | Mandatory | **TB**             | 20%   |
 | US011         | View top auctions                             | Other                                 | Important | **TB**             | 20%   |
