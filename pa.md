@@ -11,9 +11,14 @@
 > Link to the release with the final version of the source code in the group's git repository.  
 > Full Docker command to test the group's Docker Hub image using the DBM database.  
 
+> Source code of the final version of the project: https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/tree/PA
+
+
+> docker run -it -p 8000:80 -e DB_DATABASE="lbaw21gg" -e DB_USERNAME="lbaw21gg" -e DB_PASSWORD="PASSWORD" <DOCKER_USERNAME>/lbaw21gg
+
 ### 2. Usage
 
-> URL to the product: http://lbaw21gg.lbaw-prod.fe.up.pt  
+> URL to the product: http://lbaw2112.lbaw-prod.fe.up.pt  
 
 #### 2.1. Administration Credentials
 
@@ -21,7 +26,7 @@
 
 | Username | Password |
 | -------- | -------- |
-| admin    | password |
+| toilmo   | gacha    |
 
 #### 2.2. User Credentials
 
@@ -61,6 +66,12 @@
 > Include reference to all the libraries and frameworks used in the product.  
 > Include library name and reference, description of the use, and link to the example where it's used in the product.  
 
+Pusher, Anchor.js, Chart.js, NoUISlider.js
+Throughout our application, 4 extra libraries were used:
+- Anchor.js
+  - 
+
+
 #### 8.2 User Stories
 
 > This subsection should include all high and medium priority user stories, sorted by order of implementation. Implementation should be sequential according to the order identified below. 
@@ -71,7 +82,7 @@
 
 | US Identifier | Name                                          | Module                                | Priority  | Team Members       | State |
 | ------------- | --------------------------------------------- | ------------------------------------- | --------- | ------------------ | ----- |
-| US001         | See Home                                      | Other                                 | Mandatory | **TS**, EC, TB, IS | 100%   |
+| US001         | See Home                                      | Other                                 | Mandatory | **TS**, EC, TB, IS | 100%  |
 | US102         | Sign-in                                       | Authentication and Individual Profile | Mandatory | **IS**, EC, TS     | 100%  |
 | US101         | Sign-up                                       | Authentication and Individual Profile | Mandatory | **IS**, EC, TS     | 100%  |
 | US207         | Sign-out                                      | Authentication and Individual Profile | Mandatory | **IS**, EC, TS     | 100%  |
