@@ -2,19 +2,15 @@
 
 This project consists of an online auction platform for users to buy and sell all kinds of digital products, such as *Games*, *Series & Movies*, *Software* and others, through a bidding system.
 
-Currently, most websites that provide auction services focus on physical items that must be transported from the seller to the buyer, which entails various complications such as creating false addresses to bypass shipping costs and using built-in or third-party messaging applications to transfer the item bought. Therefore we seek to explore this untapped market by creating a web platform to auction exclusively digital products.
-
-Our platform provides a wide array of useful features for both users and administrators. We have implemented systems and workflows to facilitate tracking, saving, planning and creating auctions. 
-
-
-
-All our design is fluid and responsive, with usability in mind to prioritize the ease of use and the UX in our website, be it through their smartphone or their desktop.
-
-Our platform provides an array of useful features for the users, such as tracking, saving, planning, searching (with different criteria), and creating auctions, with a fluent, responsive, straightforward design in mind, focusing on the ease of use and the general user experience. Users are able to rate and review each other to build their reputations and allow other users to feel safer on the platform.
-
 ## A9: Product
 
-Brief presentation of the product developed.  
+Currently, most websites that provide auction services focus on physical items that must be transported from the seller to the buyer, which entails various complications such as creating false addresses to bypass shipping costs and using built-in or third-party messaging applications to transfer the item bought. Therefore we seek to explore this untapped market by creating a web platform to auction exclusively digital products.
+
+Our platform provides a wide array of useful features for both users and administrators. We have implemented systems and workflows to facilitate tracking, saving, planning and creating auctions. User can intuitively rate and review each other to build their reputation on the website and allow other users to feel more safe in the platform. If a user has any doubts about an auction they can directly contact the seller through our platform using our live messaging service.
+
+To facilitate the maintenance of the platform, we offer the tools required for a moderation team to manage user's permissions and to terminate any auctions that go  against the terms of service users previously agreed upon.
+
+The design developed is fluid and responsive, with usability in mind to prioritize the ease of use and the user experience in our website, be it through a smartphone, a tablet or a laptop.
 
 ### 1. Installation
 
