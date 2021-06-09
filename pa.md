@@ -266,13 +266,21 @@ URL to the product: http://lbaw2112.lbaw-prod.fe.up.pt
 
 URL to the video: https://drive.google.com/file/d/1Kgi2tDyDU2JAhm6ZieTUtu2zNeh3yfcs
 
+### 3. Known bugs
+
+ - Real time messages only work locally as we couldn't configure the Pusher in the production server. 
+ - Email verification and password recovery only work locally because the openssl module requires secure connections which the production server does not provide.
+ - On user registration a server error is shown because of the afformentioned problem. The registration works though and the user can then login after signing up. 
+ - We forgot to specify one route in the homepage's frontend.
+ - We forgot to check for terminated status when displaying an auction. In the cases where an administrator forces the closing of an auction.
+
 ---
 
 ## Revision history
 
 Changes made to the first submission:
 
-- None so far
+- We only added/changed 3 lines after the final deadline because our production image wasn't working due to minor errors. After having fixed this problems we pushed the new image which worked as intended.
 
 ***
 
