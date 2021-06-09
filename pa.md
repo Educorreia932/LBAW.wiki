@@ -26,7 +26,7 @@ URL to the product: http://lbaw2112.lbaw-prod.fe.up.pt
 
 #### 2.1. Administration Credentials
 
-> Administration Login: http://lbaw2112.lbaw-prod.fe.up.pt/admin/login  
+**Important:** Administration login is hidden by default, accessed through this link: http://lbaw2112.lbaw-prod.fe.up.pt/admin/login  
 
 | Username | Password |
 | -------- | -------- |
@@ -124,9 +124,8 @@ public function bid(Member $member, Auction $auction) {
 
 ### 5. Check Accessibility and Usability
 
-> Provide the results of accessibility and usability tests (as PDF files included in the submitted ZIP file on Moodle), using respectively the following checklists:  
-> [Accessibility](A9/Accessibility.pdf)   
-> [Usability](A9/Usability.pdf)   
+- [Accessibility](A9/Accessibility.pdf)   
+- [Usability](A9/Usability.pdf)   
 
 ### 6. HTML & CSS Validation
 
