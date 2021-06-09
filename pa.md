@@ -1,87 +1,199 @@
 # PA: Product and Presentation
 
-> Project vision
+This project consists of an online auction platform for users to buy and sell all kinds of digital products, such as *Games*, *Series & Movies*, *Software* and others, through a bidding system.
+
+Currently, most websites that provide auction services focus on physical items that must be transported from the seller to the buyer, which entails various complications such as creating false addresses to bypass shipping costs and using built-in or third-party messaging applications to transfer the item bought. Therefore we seek to explore this untapped market by creating a web platform to auction exclusively digital products.
+
+Our platform provides a wide array of useful features for both users and administrators. We have implemented systems and workflows to facilitate tracking, saving, planning and creating auctions. 
+
+
+
+All our design is fluid and responsive, with usability in mind to prioritize the ease of use and the UX in our website, be it through their smartphone or their desktop.
+
+Our platform provides an array of useful features for the users, such as tracking, saving, planning, searching (with different criteria), and creating auctions, with a fluent, responsive, straightforward design in mind, focusing on the ease of use and the general user experience. Users are able to rate and review each other to build their reputations and allow other users to feel safer on the platform.
 
 ## A9: Product
 
-> Brief presentation of the product developed.  
+Brief presentation of the product developed.  
 
 ### 1. Installation
 
-> Link to the release with the final version of the source code in the group's git repository.  
-> Full Docker command to test the group's Docker Hub image using the DBM database.  
+Source code of the final version of the project: https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/tree/PA
 
-> Source code of the final version of the project: https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/tree/PA
-
-
-> docker run -it -p 8000:80 -e DB_DATABASE="lbaw21gg" -e DB_USERNAME="lbaw21gg" -e DB_PASSWORD="PASSWORD" <DOCKER_USERNAME>/lbaw21gg
+```shell
+docker-compose up && docker run -it -p 8000:80 -e DB_DATABASE="postgres" -e DB_USERNAME="postgres" -e DB_PASSWORD="pg!lol!2021" lbaw2112/lbaw2112
+```
 
 ### 2. Usage
 
-> URL to the product: http://lbaw2112.lbaw-prod.fe.up.pt  
+URL to the product: http://lbaw2112.lbaw-prod.fe.up.pt  
 
 #### 2.1. Administration Credentials
 
-> Administration URL: URL  
+> Administration Login: http://lbaw2112.lbaw-prod.fe.up.pt/admin/login  
 
 | Username | Password |
 | -------- | -------- |
+| iargo    | mosco    |
+| oivo     | saav     |
+| skelo    | gizzard  |
 | toilmo   | gacha    |
 
 #### 2.2. User Credentials
 
-| Type          | Username | Password |
-| ------------- | -------- | -------- |
-| basic account | user 1   | password |
-| news editor   | user 1   | password |
+The password to all the user accounts in the population is 'zawarudo'.
+
+| Type           | Username         | E-mail                    | Password |
+| -------------- | ---------------- | ------------------------- | -------- |
+| Basic account  | Jonathan_Joestar | Jonathan_Joestar@jojo.com | zawarudo |
+| Banned account | Jesus            | Jesus@jojo.com            | zawarudo |
 
 ### 3. Application Help
 
-> Describe where help has been implemented, pointing to working examples.  
+We have tooltips around the website to help users understand better what the element means, for example, in the auction page we can hover on the colored circle to see the tooltip explaining the status of the auction.
+
+That can be checked on the page of an [auction](http://lbaw2112.lbaw-prod.fe.up.pt/auction/456-terraria).
+
+There's also visual feedback on actions to help the user understand the status of the action, for example, in the settings page, there will be alerts to inform the server response to the user, that can be checked in the settings page given that you're logged in.
+
+Check the following link to go to your [profile page](http://lbaw2112.lbaw-prod.fe.up.pt/users/me), you must be logged in.
+
+We also implemented a [FAQ page](http://lbaw2112.lbaw-prod.fe.up.pt/faq) where the most general questions can be answered.
+
+We also have an [About page](http://lbaw2112.lbaw-prod.fe.up.pt/about) where more information about our site and its developers is provided.
 
 ### 4. Input Validation
 
-> Describe how input data was validated, and provide examples to scenarios using HTML validation and server-side validation.  
+#### 4.1 HTML
+
+- Used "required" tag on every input field that was obligatory in each form.
+- Data types for form input fields.
+
+**Eg.:** [login.blade.php](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/blob/master/resources/views/auth/login.blade.php)
+
+```html
+<label for="inputEmail" class="sr-only float-start">Email/Username</label>
+<input type="text" id="inputEmail" class="form-control" name="email" value="{{ old('email') }}" required>
+
+<label for="inputPassword" class="sr-only float-start">Password</label>
+<input type="password" id="inputPassword" class="form-control" name="password" required>
+```
+ 
+ - Integer limits and step values for integer input fields.
+ - Converting all applicable characters to HTML entities using Blade's autoescape `{{ }}`. 
+
+#### 4.2 Server-side
+
+ - Created custom requests and constructed validation rules so as to validate all user input.
+
+**Eg.:** [CreateAuctionRequest.php](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/blob/master/app/Http/Requests/CreateAuctionRequest.php)
+
+```php
+public function rules() {
+    return [
+        'title' => 'required|min:5|max:50',
+        'description' => 'required|min:10|max:255',
+        'start_date' => ['required', 'date', new AfterToday],
+        'end_date' => 'required|date|after:start_date',
+        'starting_bid' => 'required|integer',
+        'increment_percent' => 'required_without:increment_fixed|numeric|integer|min:1|max:50',
+        'increment_fixed' => 'required_without:increment_percent|numeric|integer|min:1',
+        'category' => ['required', 'string', Rule::in(Auction::CATEGORY)],
+        'nsfw' => 'nullable',
+        'image' => 'required',
+        'image.*' => 'required|image|mimes:jpeg,jpg,png'
+    ];
+}
+```
+
+ - Used Laravel's query builder as it doesn't allow SQL injections.
+ - Avoided using user input data on "raw" queries as they don't have any native protection.
+ - Added constraints to the database to prevent invalid operations.
+ - Added default values to the database, wherever needed.
+ - Used policies to check whether a user may perform an action or not.
+
+**Eg.:** [AuctionPolicy.php](https://git.fe.up.pt/lbaw/lbaw2021/lbaw2112/-/blob/master/app/Policies/AuctionPolicy.php)
+
+```php
+public function bid(Member $member, Auction $auction) {
+    return $member->sell_permission
+        && !$member->banned
+        && $auction->open
+        && $member->id != $auction->seller_id
+        && !$auction->holdsLatestBid($member->id);
+}
+```
+
+ - Used middleware groups in routes to prevent unauthorized users to access certain parts of the website.
 
 ### 5. Check Accessibility and Usability
 
 > Provide the results of accessibility and usability tests (as PDF files included in the submitted ZIP file on Moodle), using respectively the following checklists:  
-> https://ux.sapo.pt/checklists/acessibilidade/  
-> https://ux.sapo.pt/checklists/usabilidade/  
+> [Accessibility](A9/Accessibility.pdf)   
+> [Usability](A9/Usability.pdf)   
 
 ### 6. HTML & CSS Validation
 
-> Provide the results (as PDF files included in the submitted ZIP file on Moodle) of the validation of the HTML and CSS code using the following tools:  
-> HTML: https://validator.w3.org/nu/  
-> CSS: https://jigsaw.w3.org/css-validator/  
+#### 6.1 HTML
+
+Some reports on pages that have paginators have an `aria-label` warning, which falls out of our control because it is handled by Laravel. 
+
+- [Home](A9/reports/html/home.pdf)  
+- [Message Inbox](A9/reports/html/message_inbox.pdf)  
+- [User Profile](A9/reports/html/user_profile.pdf)  
+- [Account Settings](A9/reports/html/account_settings.pdf)  
+- [Privacy Settings](A9/reports/html/privacy_settings.pdf)  
+- [Security Settings](A9/reports/html/security_settings.pdf)  
+- [Signin](A9/reports/html/signin.pdf)  
+- [Signup](A9/reports/html/signup.pdf)  
+- [Search Auctions](A9/reports/html/search_auctions.pdf)  
+- [Search Users](A9/reports/html/search_users.pdf)  
+- [Create Auction](A9/reports/html/create_auction.pdf)  
+- [User Dashboard Followed](A9/reports/html/user_dashboard_followed.pdf)  
+- [User Dashboard Bidded](A9/reports/html/user_dashboard_bidded.pdf)  
+- [User Dashboard Bookmarked](A9/reports/html/user_dashboard_bookmarked.pdf)  
+- [Auction page](A9/reports/html/auction_page.pdf)  
+- [Admin Dashboard Auction Management](A9/reports/html/admin_dash_auction.pdf)  
+- [Admin Dashboard Reported Auctions](A9/reports/html/admin_dash_reported_auctions.pdf)  
+- [Admin Dashboard User Management](A9/reports/html/admin_dash_user_manage.pdf)  
+- [Admin Dashboard Reported Users](A9/reports/html/admin_dash_reported_users.pdf)  
+
+#### 6.2 CSS
+
+This validator does not support variables or any of the primary webkits, resulting is several warnings relative to valid CSS code.
+
+- [Main Stylesheet](A9/reports/css/style.pdf)  
+- [Authentication](A9/reports/css/authentication.pdf)  
+- [User profile](A9/reports/css/user_profile.pdf)  
+- [Sidebar](A9/reports/css/sidebar.pdf)  
+- [Scrollbar](A9/reports/css/scrollbar.pdf)  
+- [Print auction](A9/reports/css/print_auction.pdf)  
 
 ### 7. Revisions to the Project
 
-> Describe the revisions made to the project since the requirements specification stage.  
+- Replaced top auctions with site banner
+- Introduced a real time messaging system
+- Merged auction details page and auction page into one
 
 ### 8. Implementation Details
 
 #### 8.1. Libraries Used
 
-> Include reference to all the libraries and frameworks used in the product.  
-> Include library name and reference, description of the use, and link to the example where it's used in the product.  
-
-Pusher, Anchor.js, Chart.js, NoUISlider.js
 Throughout our application, 4 extra libraries were used:
-- Anchor.js
-  - 
 
+- [AnchorJS](https://www.bryanbraun.com/anchorjs/) - JavaScript utility for adding deep anchor links
+    - Used in FAQ page
+- [Pusher](https://pusher.com/) - Hosted API service which makes adding real-time data and functionality to web and mobile applications seamless
+    - Used to make realtime messaging possible
+- [Chart.js](https://www.chartjs.org/) - JavaScript charting
+    - Used to display bid history of an auction
+- [noUiSlider](https://refreshless.com/nouislider/) - JavaScript Range Slider
+    - Used in search results to improve the UX of controlling the price range and user rating
 
 #### 8.2 User Stories
 
-> This subsection should include all high and medium priority user stories, sorted by order of implementation. Implementation should be sequential according to the order identified below. 
-
-> If there are new user stories, also include them in this table. 
-> The owner of the user story should have the name in **bold**.
-> This table should be updated when a user story is completed and another one started. 
-
 | US Identifier | Name                                          | Module                                | Priority  | Team Members       | State |
-| ------------- | --------------------------------------------- | ------------------------------------- | --------- | ------------------ | ----- |
+| ------------- |:--------------------------------------------- | ------------------------------------- | --------- | ------------------ | ----- |
 | US001         | See Home                                      | Other                                 | Mandatory | **TS**, EC, TB, IS | 100%  |
 | US102         | Sign-in                                       | Authentication and Individual Profile | Mandatory | **IS**, EC, TS     | 100%  |
 | US101         | Sign-up                                       | Authentication and Individual Profile | Mandatory | **IS**, EC, TS     | 100%  |
@@ -96,28 +208,28 @@ Throughout our application, 4 extra libraries were used:
 | US202         | Edit profile                                  | Authentication and Individual Profile | Mandatory | **TB**             | 100%  |
 | US208         | Consult bookmarked auctions                   | Auctions                              | Mandatory | **EC**             | 100%  |
 | US209         | Consult bidding history                       | Auctions                              | Mandatory | **EC**             | 100%  |
-| US210         | Consult auctions history                      | Auctions                              | Mandatory | **EC**, IS         | 80%   |
+| US210         | Consult auctions history                      | Auctions                              | Mandatory | **EC**, IS         | 100%  |
 | US006         | View user profile                             | Users                                 | Mandatory | **TB**, TS         | 100%  |
 | US205         | Rate user                                     | Users                                 | Mandatory | **EC**             | 100%  |
 | US002         | Search by keywords                            | Users and Auctions                    | Mandatory | **IS**, TS         | 100%  |
 | US003         | Filter search results                         | Users and Auctions                    | Mandatory | **IS**, TS         | 100%  |
-| US004         | Sort search results                           | Users and Auctions                    | Important | **IS**, TS         | 60%   |
-| US203         | Report user                                   | Users                                 | Mandatory | **TB**             | 20%   |
-| US204         | Report auction                                | Auctions                              | Mandatory | **EC**             | 80%   |
+| US004         | Sort search results                           | Users and Auctions                    | Important | **IS**, TS         | 100%  |
+| US203         | Report user                                   | Users                                 | Mandatory | **TB**             | 90%   |
+| US204         | Report auction                                | Auctions                              | Mandatory | **EC**, TS         | 100%  |
 | US012         | View auction bidding history                  | Auctions                              | Mandatory | **TS**, EC         | 100%  |
 | US303         | Bookmark add                                  | Auctions                              | Important | **TS**             | 100%  |
 | US304         | Bookmark remove                               | Auctions                              | Important | **TS**             | 100%  |
-| US403         | Cancel auction                                | Auctions                              | Mandatory | **IS**, EC         | 70%   |
+| US403         | Cancel auction                                | Auctions                              | Mandatory | **IS**, EC         | 0%    |
 | US213         | Follow User                                   | Users                                 | Important | **TS**             | 100%  |
 | US214         | Unfollow User                                 | Users                                 | Important | **TS**             | 100%  |
 | US013         | Send message                                  | Users                                 | Important | **TS**, EC         | 100%  |
 | US014         | Receive message                               | Users                                 | Important | **TS**, EC         | 100%  |
-| US215         | Consult notifications                         | Authentication and Individual Profile | Important | **EC**, IS, TS     | 0%    |
-| US302         | Notify outbid                                 | Auctions                              | Important | **EC**, TS         | 50%   |
-| US305         | Notify auction opening                        | Auctions                              | Important | **EC**, TS         | 0%    |
-| US406         | Edit auction                                  | Authentication and Individual Profile | Important | **EC**, IS, TS     | 90%   |
-| US206         | Delete account                                | Authentication and Individual Profile | Mandatory | **TB**             | 20%   |
-| US011         | View top auctions                             | Other                                 | --------- | -----------------  | ----  |
+| US215         | Consult notifications                         | Authentication and Individual Profile | Important | **EC**, IS, TS     | 100%  |
+| US302         | Notify outbid                                 | Auctions                              | Important | **EC**, TS         | 100%  |
+| US305         | Notify auction opening                        | Auctions                              | Important | **EC**, TS         | 100%  |
+| US406         | Edit auction                                  | Authentication and Individual Profile | Important | **EC**, IS, TS     | 100%  |
+| US206         | Delete account                                | Authentication and Individual Profile | Mandatory | **TB**             | 100%  |
+| US011         | View top auctions                             | Other                                 | -         | -                  | -     |
 | US405         | Get notification about the auctions I created | Auctions                              | Important | **EC**, TS         | 0%    |
 | US501         | Restrict user                                 | Administration                        | Mandatory | **IS**             | 100%  |
 | US502         | Unrestrict user                               | Administration                        | Mandatory | **IS**             | 100%  |
@@ -135,33 +247,31 @@ Throughout our application, 4 extra libraries were used:
 | US103         | OAuth Sign-up                                 | Authentication and Individual Profile | Optional  | **EC**             | 100%  |
 | US104         | OAuth Sign-in                                 | Authentication and Individual Profile | Optional  | **EC**             | 100%  |
 | US009         | See statistics                                | Other                                 | Optional  | **TS**             | 0%    |
+| US217         | Consult today's auctions                      | Auctions                              | Optional  | **TS**             | 100%  |
 
-
-US0013 and US0014 are new User stories US406
+**Note:** US0013, US0014 and US217 are new User stories. 
 
 ---
 
-
 ## A10: Presentation
- 
-> This artefact (A10 - Product Presentation) must be submitted as a PDF on Moodle.
 
+This artefact (A10) provides a presentation of our product and its main features.
+ 
 ### 1. Product presentation
 
-> Brief presentation of the product and its main features (2 paragraphs max).  
+The purpose of this project was to develop a web application for an online auction system, called **Trade-a-Bid**.
 
-> URL to the product: http://lbaw21gg.lbaw-prod.fe.up.pt  
+Some our main features include creating and bidding on auctions, bookmarking them, checking relevant information about them, search for users and auctions, consult a user's profile, follow them, contact them through a messaging system and consult our notifications.
+
+URL to the product: http://lbaw2112.lbaw-prod.fe.up.pt  
 
 ### 2. Video presentation
 
-> Screenshot of the video plus the link to the lbaw21gg.mp4 file  
+![Video screenshot](A9/video_thumbnail.png)
 
-> - Upload the lbaw21gg.mp4 file to the video uploads' [Google folder](https://drive.google.com/drive/folders/1HDNOZ4y834m7pXgJ0XjNa_ZC26e9-Xge?usp=sharing "Videos folder"). You need to use a Google U.Porto account to upload the video.   
-> - The video must not exceed 2 minutes.  
-
+URL to the video: https://drive.google.com/file/d/1Kgi2tDyDU2JAhm6ZieTUtu2zNeh3yfcs
 
 ---
-
 
 ## Revision history
 
@@ -171,9 +281,9 @@ Changes made to the first submission:
 
 ***
 
-GROUP2112, 08/05/2021
+GROUP2112, 09/06/2021
 
-* Eduardo Correia, up201806433@fe.up.pt
-* Ivo Saavedra, up201707093@fe.up.pt
-* Telmo Baptista, up201806554@fe.up.pt
-* Tiago Silva, up201806516@fe.up.pt
+* Eduardo Correia, up201806433@edu.fe.up.pt
+* Ivo Saavedra, up201707093@edu.fe.up.pt
+* Telmo Baptista, up201806554@edu.fe.up.pt
+* Tiago Silva, up201806516@edu.fe.up.pt (Editor)
